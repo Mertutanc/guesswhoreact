@@ -249,7 +249,7 @@ export const footballers: GuessItem[] = [
     ["Brezilyalı"],
     ["10 Numara", "Sol Kanat", "Forvet Arkası"],
     ["21 Mart 1980"],
-    ["Ballon d'Or kazandı", "Dünya Kupası kazandı", "Elastico", "Barcelona efsanesi"]
+    ["Ballon d'Or kazandı", "Dünya Kupası kazandı", "joga bonito" , "Elastico", "Barcelona efsanesi"]
   ),
 
   f(
@@ -260,7 +260,7 @@ export const footballers: GuessItem[] = [
     ["Fransız"],
     ["10 Numara", "Merkez Orta Saha", "Ofansif Orta Saha"],
     ["23 Haziran 1972"],
-    ["Ballon d'Or kazandı", "Dünya Kupası kazandı", "Zizou lakabı", "Şampiyonlar Ligi final golü"]
+    ["Ballon d'Or kazandı", "Materazzi'nin \"yenge de erik gibiymiş söylemi\" sonrası ona attığı kafa ile hatırlanır", "Zizou lakabı", "Şampiyonlar Ligi final golü"]
   ),
 
   f(
@@ -656,7 +656,7 @@ export const footballers: GuessItem[] = [
     ["Brezilyalı"],
     ["10 Numara", "Forvet Arkası", "Kanat"],
     ["19 Nisan 1972"],
-    ["Ballon d'Or kazandı", "Dünya Kupası kazandı ama kendini yere atması yakışmadı, alpayın tek haklı olduğu konunun müsebbibi", "Sol ayak", "Röveşata"]
+    ["Ballon d'Or kazandı", "Dünya Kupası kazandı ama kendini yere atması yakışmadı, alpay'ın tek haklı olduğu konunun müsebbibi", "Sol ayak", "Efsane Röveşata Golü"]
   ),
 
   f(
@@ -1371,7 +1371,7 @@ export const footballers: GuessItem[] = [
     ["Türk"],
     ["Kaleci"],
     ["10 Mayıs 1973"],
-    ["2002 Dünya Kupası yıldızı", "Milli kaleci", "Fenerbahçe efsanesi", "Yüz boyasıyla hatırlanır"]
+    ["2002 Dünya Kupası yıldızı", "Her yerinden öpüyorummmm :)", "Fenerbahçe efsanesi", "Yüz boyasıyla hatırlanır"]
   ),
 
   f(
