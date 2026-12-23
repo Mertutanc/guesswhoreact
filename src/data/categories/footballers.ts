@@ -19,6 +19,7 @@ const TURKISH_LEGEND_IDS = new Set<number>([
   501, 502, 503, 504, 505, 506, 507, 508, 509, 510,
   511, 512, 513, 514, 515, 516, 517, 518, 519, 520,
   521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542,
+  634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651,
 ]);
 
 const FOREIGN_LEGEND_IDS = new Set<number>([
@@ -5718,6 +5719,24 @@ export const footballers: GuessItem[] = [
   f(631, "Altay Bayındır", ["altay bayındır", "bayındır"], ["Ankaragücü", "Fenerbahçe", "Manchester United", "Celta Vigo"], ["Türk"], ["Kaleci"], ["1998 doğumlu"], ["Bursa'da doğdu", "2025'te Arsenal'e karşı FA Cup'ta penaltı kurtardı"]),
   f(632, "Okay Yokuşlu", ["okay yokuşlu", "yokuşlu"], ["Altay", "Kayserispor", "Trabzonspor", "Celta Vigo", "West Bromwich"], ["Türk"], ["Defansif orta saha"], ["1994 doğumlu"], ["İspanya ve İngiltere'de oynadı", "Uzun boylu bir ön liberodur"]),
   f(633, "Salih Özcan", ["salih özcan"], ["Köln", "Borussia Dortmund", "Beşiktaş"], ["Türk"], ["Defansif orta saha"], ["1998 doğumlu"], ["2021'de Almanya ile U21 Avrupa şampiyonu oldu", "2017'de Altın Fritz Walter Madalyası aldı"]),
+  f(634, "Samet Aybaba", ["samet aybaba", "aybaba"], ["İskenderunspor", "Beşiktaş"], ["Türk"], ["Defans"], ["1955 doğumlu"], ["Adana'da doğdu", "1982 ve 1986'da lig şampiyonu oldu"]),
+  f(635, "Cevat Prekazi", ["cevat prekazi", "prekazi", "cevad prekazi"], ["Partizan", "Galatasaray"], ["Kosovalı"], ["Orta saha"], ["1957 doğumlu"], ["Mitroviça'da doğdu", "Frikikten attığı uzun mesafeli gollerle hatırlanır"]),
+  f(636, "Uğur Tütüneker", ["uğur tütüneker", "tütüneker"], ["Galatasaray"], ["Türk"], ["Orta saha"], ["1963 doğumlu"], ["Bursa'da doğdu", "Futbolu bıraktıktan sonra teknik direktör oldu"]),
+  f(637, "Yusuf Altıntaş", ["yusuf altıntaş", "rambo yusuf"], ["Kocaelispor", "Galatasaray"], ["Türk"], ["Defans"], ["1961 doğumlu"], ["Futbolcu bir aileden gelir", "Babası Mustafa Bursaspor'da oynadı"]),
+  f(638, "Zafer Biryol", ["zafer biryol", "biryol"], ["Konyaspor", "Fenerbahçe"], ["Türk"], ["Forvet"], ["1976 doğumlu"], ["Rize'de doğdu", "Konyaspor formasıyla gol kralı oldu"]),
+  f(639, "Erhan Önal", ["erhan önal", "papaz erhan"], ["Bayern Münih", "Galatasaray"], ["Türk"], ["Libero"], ["1957 doğumlu"], ["Lakabını uzun sakalından aldı", "2021'de İzmir'de öldü"]),
+  f(640, "Metin Kurt", ["metin kurt"], ["Galatasaray"], ["Türk"], ["Sağ açık"], ["1948 doğumlu"], ["Futbolcuları sendikalaştırmaya çalıştı", "2012'de öldü"]),
+  f(641, "Hasan Vezir", ["hasan vezir", "vezir"], ["Trabzonspor", "Fenerbahçe"], ["Türk"], ["Forvet"], ["1962 doğumlu"], ["Rize'de doğdu", "Futbolu bıraktıktan sonra teknik direktör oldu"]),
+  f(642, "Mutlu Topçu", ["mutlu topçu"], ["Beşiktaş"], ["Türk"], ["Sol bek"], ["1970 doğumlu"], ["Bursa'da doğdu", "Sonradan teknik direktörlük yaptı"]),
+  f(643, "Alpaslan Eratlı", ["alpaslan eratlı", "alpaslan eradlı"], ["Fenerbahçe"], ["Türk"], ["Defans"], ["1948 doğumlu"], ["Hem kulüpte hem millî takımda kaptanlık yaptı", "İstanbul'da doğdu"]),
+  f(644, "Şeref Has", ["şeref has"], ["Fenerbahçe"], ["Türk"], ["Orta saha"], ["1936 doğumlu"], ["1955-1969 arasında aynı formayı giydi", "2019'da öldü"]),
+  f(645, "Naci Erdem", ["naci erdem"], ["Fenerbahçe", "Galatasaray"], ["Türk"], ["Defans"], ["1931 doğumlu"], ["1954 Dünya Kupası kadrosundaydı", "2022'de öldü"]),
+  f(646, "Ergun Öztuna", ["ergun öztuna"], ["Fenerbahçe"], ["Türk"], ["Orta saha"], ["1937 doğumlu"], ["Puşkaş lakabıyla anıldı", "Manisa'da doğdu"]),
+  f(647, "Necati Özçağlayan", ["necati özçağlayan"], ["Trabzonspor"], ["Türk"], ["Libero"], ["1953 doğumlu"], ["Takımının ilk altı lig şampiyonluğunun hepsinde kadrodaydı", "Trabzon'da doğdu"]),
+  f(648, "Fatih Uraz", ["fatih uraz"], ["Samsunspor"], ["Türk"], ["Kaleci"], ["1960 doğumlu"], ["Adana'da doğdu", "Köşe yazarlığı da yaptı"]),
+  f(649, "Eşfak Aykaç", ["eşfak aykaç"], ["Galatasaray"], ["Türk"], ["Forvet"], ["1918 doğumlu"], ["Kınalıada'da doğdu", "Teknik direktörlük de yaptı"]),
+  f(650, "Necdet Ergün", ["necdet ergün"], ["Trabzonspor", "Beşiktaş"], ["Türk"], ["Sağ açık"], ["1954 doğumlu"], ["Sivas'ta doğdu", "Gırgır dergisinde karikatürü çizildi"]),
+  f(651, "Lemi Çelik", ["lemi çelik"], ["Trabzonspor"], ["Türk"], ["Defans"], ["1966 doğumlu"], ["Özer Hurmacı'nın dayısıdır", "Trabzon'da doğdu"]),
 ];
 
 restoreNaturalAliases(footballers, {
