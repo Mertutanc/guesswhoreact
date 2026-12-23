@@ -907,7 +907,7 @@ const curatedGameCharacterAdditions: CuratedGameCharacterAddition[] = [
   curatedGameCharacter("game:strategyMoba", "Leona", "League of Legends", "Altın zırh, kılıç ve kalkan", "Targon Dağı", "Güneşin savaşçısıdır", "Diana ile karşı karşıya gelir"),
   curatedGameCharacter("game:strategyMoba", "Pantheon", "League of Legends", "Miğfer, kalkan ve mızrak", "Targon Dağı", "Gökyüzünden düşerek saldırır", "Asıl adı Atreus'tur"),
   curatedGameCharacter("game:strategyMoba", "Aatrox", "League of Legends", "Kırmızı kanatlı dev iblis", "Shurima ve Runeterra", "Kılıcın içine hapsolmuş Darkin'dir", "Dünyayı yok ederek kendi varlığına son vermek ister"),
-  curatedGameCharacter("game:strategyMoba", "Nidalee", "League of Legends", "Puma kürkü ve mızrak", "Kumungu ormanı", "Pumaya dönüşür", "Isabet eden uzun mesafeli mızrağıyla korkutur"),
+  curatedGameCharacter("game:strategyMoba", "Nidalee", "League of Legends", "Puma kürkü ve mızrak", "Kumungu ormanı", "Pumaya dönüşür", "İsabet eden uzun mesafeli mızrağıyla korkutur"),
   curatedGameCharacter("game:strategyMoba", "Malphite", "League of Legends", "Taştan dev beden", "Ixtal ve Runeterra", "Durdurulamaz bir atılışla herkesi havaya kaldırır", "Bir monolitin parçasıdır"),
   curatedGameCharacter("game:strategyMoba", "Rammus", "League of Legends", "Dikenli zırhlı armadillo", "Shurima çölü", "Yuvarlanarak hızlanır", "Tek kelimelik cevaplar verir"),
   curatedGameCharacter("game:strategyMoba", "Ziggs", "League of Legends", "Gözlüklü, patlayıcı seven yordle", "Piltover ve Zaun", "Her sorunu bombayla çözer", "Kuleleri fünyeyle yıkabilir"),
@@ -923,7 +923,7 @@ const curatedGameCharacterAdditions: CuratedGameCharacterAddition[] = [
   curatedGameCharacter("game:strategyMoba", "Ornn", "League of Legends", "Koç boynuzlu dev demirci", "Freljord", "Dükkâna dönmeden eşya yapar", "Volibear ve Anivia'nın kardeşidir"),
   curatedGameCharacter("game:strategyMoba", "Lion", "Dota 2", "Boynuzlu, dev elli iblis büyücü", "Kadimlerin Savaşı", "Parmağıyla ölümcül büyü yapar", "Rakibini kurbağaya çevirir"),
   curatedGameCharacter("game:strategyMoba", "Riki", "Dota 2", "Mor tenli, hançerli küçük suikastçı", "Kadimlerin Savaşı", "Kalıcı görünmezliği vardır", "Duman bombasıyla susturur"),
-  curatedGameCharacter("game:strategyMoba", "Dazzle", "Dota 2", "Renkli saçlı şifacı trol", "Kadimlerin Savaşı", "Müttefiklerinin ölmesini kısa süre engeller", "Zıt Nothl âleminden güç alır"),
+  curatedGameCharacter("game:strategyMoba", "Dazzle", "Dota 2", "Renkli saçlı şifacı trol", "Kadimlerin Savaşı", "Müttefiklerinin ölmesini kısa süre engeller", "Nothl âleminden güç alır"),
   curatedGameCharacter("game:strategyMoba", "Huskar", "Dota 2", "Alevli mızraklı savaşçı", "Kadimlerin Savaşı", "Canı azaldıkça hızlanır", "Dazzle tarafından ölümden döndürülmüştür"),
   // adventureStory: +12
   curatedGameCharacter("game:adventureStory", "Sam Drake", "Uncharted 4: A Thief's End", "Dövmeli boyun ve kot ceket", "Korsan hazinesinin izindeki dünya", "Nathan'ın ağabeyidir", "Panama'da hapiste öldü sanılmıştı", ["samuel drake"]),
