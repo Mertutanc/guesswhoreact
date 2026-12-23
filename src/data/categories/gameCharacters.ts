@@ -1009,6 +1009,17 @@ const curatedGameCharacterAdditions: CuratedGameCharacterAddition[] = [
   curatedGameCharacter("game:openWorld", "Zeke Dunbar", "inFamous", "Güneş gözlüğü ve göbekli gömlek", "Empire City", "Cole'un en yakın arkadaşıdır", "Güç uğruna dostuna ihanet eder", ["zeke"]),
   curatedGameCharacter("game:openWorld", "Heartman", "Death Stranding", "Gözlük ve göğsünde defibrilatör", "Bölünmüş Amerika", "Her 21 dakikada bir kalbi durur", "Ailesini öteki tarafta arar"),
   curatedGameCharacter("game:openWorld", "Deadman", "Death Stranding", "Alnında dikiş izi, gözlük", "Bölünmüş Amerika", "BB uzmanı doktordur", "Yüzü yönetmen Guillermo del Toro'ya aittir"),
+  // strategyMoba: +5
+  curatedGameCharacter("game:strategyMoba", "Arcturus Mengsk", "StarCraft", "Gri saç, sakal ve imparator üniforması", "Koprulu sektörü", "Terran Hâkimiyeti'nin imparatorudur", "Kerrigan'ı Tarsonis'te terk eder", ["mengsk"]),
+  curatedGameCharacter("game:strategyMoba", "Tassadar", "StarCraft", "Protoss zırhı ve mavi enerji", "Aiur", "Yüksek Tapınakçı ve filo komutanıdır", "Üstakıl'ı yok etmek için kendini feda eder"),
+  curatedGameCharacter("game:strategyMoba", "Maiev Shadowsong", "Warcraft III: The Frozen Throne", "Baykuş biçimli miğfer ve pelerin", "Azeroth", "Illidan'ın gardiyanıdır", "Bekçilerin lideridir", ["maiev"]),
+  curatedGameCharacter("game:strategyMoba", "Medivh", "Warcraft III", "Karga tüylü cüppe ve asa", "Azeroth", "Kuzguna dönüşen kâhindir", "Karanlık Portal'ın açılmasına yardım etmiştir"),
+  curatedGameCharacter("game:strategyMoba", "Swain", "League of Legends", "Omzunda kuzgun ve pelerin", "Noxus", "Noxus'un büyük generalidir", "Kaybettiği kolunun yerinde şeytani bir güç vardır"),
+  // console: +1
+  curatedGameCharacter("game:console", "Cappy", "Super Mario Odyssey", "Gözlü beyaz şapka", "Şapka Krallığı", "Fırlatılınca canlıların kontrolünü almayı sağlar", "Kız kardeşi Tiara kaçırılmıştır"),
+  // adventureStory: +2
+  curatedGameCharacter("game:adventureStory", "Kate Marsh", "Life is Strange", "Topuz saç ve haç kolye", "Blackwell Akademisi", "Yayılan bir video yüzünden zorbalığa uğrar", "Keman çalar"),
+  curatedGameCharacter("game:adventureStory", "Nathan Prescott", "Life is Strange", "Kırmızı okul ceketi", "Blackwell Akademisi", "Kasabanın zengin ailesinin oğludur", "Chloe'yi silahla vurur"),
 ];
 
 export const gameCharacters: GuessItem[] = [

@@ -59,6 +59,7 @@ const ACTIVE_PLAYER_IDS = new Set<number>([
   390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 465, 466, 467, 468, 469,
   543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585,
   586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633,
+  652, 653, 654, 655, 656, 657, 658, 659, 660, 661,
 ]);
 
 const getFootballerTags = (id: number): FootballerTag[] => {
@@ -5737,6 +5738,16 @@ export const footballers: GuessItem[] = [
   f(649, "Eşfak Aykaç", ["eşfak aykaç"], ["Galatasaray"], ["Türk"], ["Forvet"], ["1918 doğumlu"], ["Kınalıada'da doğdu", "Teknik direktörlük de yaptı"]),
   f(650, "Necdet Ergün", ["necdet ergün"], ["Trabzonspor", "Beşiktaş"], ["Türk"], ["Sağ açık"], ["1954 doğumlu"], ["Sivas'ta doğdu", "Gırgır dergisinde karikatürü çizildi"]),
   f(651, "Lemi Çelik", ["lemi çelik"], ["Trabzonspor"], ["Türk"], ["Defans"], ["1966 doğumlu"], ["Özer Hurmacı'nın dayısıdır", "Trabzon'da doğdu"]),
+  f(652, "Alejandro Balde", ["alejandro balde", "balde"], ["Barcelona"], ["İspanyol"], ["Sol bek"], ["2003 doğumlu"], ["La Masia'da yetişti", "Hızıyla tanınır"]),
+  f(653, "Ferland Mendy", ["ferland mendy", "mendy"], ["Le Havre", "Lyon", "Real Madrid"], ["Fransız"], ["Sol bek"], ["1995 doğumlu"], ["Çocukken kalça sorunu yüzünden tekerlekli sandalye kullandı", "2019'da İspanya'ya geçti"]),
+  f(654, "Moise Kean", ["moise kean", "kean"], ["Juventus", "Everton", "Paris Saint-Germain", "Fiorentina"], ["İtalyan"], ["Forvet"], ["2000 doğumlu"], ["Serie A'da oynayan ilk 2000'li futbolcudur", "Vercelli'de doğdu"]),
+  f(655, "Rúben Neves", ["rúben neves", "ruben neves"], ["Porto", "Wolves", "Al Hilal"], ["Portekizli"], ["Orta saha"], ["1997 doğumlu"], ["Şampiyonlar Ligi'nde kaptanlık yapan en genç oyuncu oldu", "Uzaktan golleriyle tanınır"]),
+  f(656, "Diogo Dalot", ["diogo dalot", "dalot"], ["Porto", "Milan", "Manchester United"], ["Portekizli"], ["Bek"], ["1999 doğumlu"], ["Braga'da doğdu", "2018'de İngiltere'ye geçti"]),
+  f(657, "Micky van de Ven", ["micky van de ven", "van de ven"], ["Volendam", "Wolfsburg", "Tottenham"], ["Hollandalı"], ["Stoper"], ["2001 doğumlu"], ["2025 Avrupa Ligi finalinde çizgiden top çıkardı", "Çok hızlı bir savunmacıdır"]),
+  f(658, "Lisandro Martínez", ["lisandro martínez", "lisandro martinez"], ["Defensa y Justicia", "Ajax", "Manchester United"], ["Arjantinli"], ["Stoper"], ["1998 doğumlu"], ["Kasap lakabını aldı", "2022'de dünya şampiyonu oldu"]),
+  f(659, "André Onana", ["andré onana", "andre onana", "onana"], ["Ajax", "Inter", "Manchester United", "Trabzonspor"], ["Kamerunlu"], ["Kaleci"], ["1996 doğumlu"], ["2023 Şampiyonlar Ligi finalinde oynadı", "La Masia'da yetişti"]),
+  f(660, "Yoane Wissa", ["yoane wissa", "wissa"], ["Lorient", "Brentford", "Newcastle"], ["Kongolu"], ["Forvet"], ["1996 doğumlu"], ["Épinay-sous-Sénart'ta doğdu", "2025'te Londra'dan kuzeye transfer oldu"]),
+  f(661, "Rayan Cherki", ["rayan cherki", "cherki"], ["Lyon", "Manchester City"], ["Fransız"], ["Ofansif orta saha"], ["2003 doğumlu"], ["İki ayağını da ustalıkla kullanır", "Lyon'da doğdu"]),
 ];
 
 restoreNaturalAliases(footballers, {
