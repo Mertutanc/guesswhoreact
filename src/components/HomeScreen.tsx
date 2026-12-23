@@ -1,7 +1,9 @@
 import logo from "../assets/brand/hint-raider-logo.png";
 import { gameModes } from "../data/maindata/gamemodes";
 import { getCategoryCard } from "../games/artwork";
+import type { Round } from "../games/round";
 import type { Session } from "../games/session";
+import { getSubModeLabel } from "../games/subModes";
 import type { GuessMode } from "../types/game";
 
 type HomePanel = "howTo" | "report" | "leaderboard" | "settings";
@@ -15,11 +17,15 @@ const dockItems: { panel: HomePanel; icon: string; label: string }[] = [
 
 export function HomeScreen({
   session,
+  resumableRound,
+  onResume,
   onSelectMode,
   onEndSession,
   onOpenPanel,
 }: {
   session: Session;
+  resumableRound: Round | null;
+  onResume: () => void;
   onSelectMode: (mode: GuessMode) => void;
   onEndSession: () => void;
   onOpenPanel: (panel: HomePanel) => void;
@@ -30,6 +36,19 @@ export function HomeScreen({
         <img src={logo} width={512} height={512} alt="Hint Raider" />
       </h1>
       <p className="subtitle">Bir kategori seç ve tahmin etmeye başla.</p>
+
+      {resumableRound && (
+        <button className={`resume-button mode-${resumableRound.item.mode}`} onClick={onResume}>
+          <b aria-hidden="true">{"▶\uFE0E"}</b>
+          <span>
+            <strong>Oyuna Dön</strong>
+            <small>
+              {resumableRound.item.modeLabel} •{" "}
+              {getSubModeLabel(resumableRound.item.mode, resumableRound.subMode)}
+            </small>
+          </span>
+        </button>
+      )}
 
       {session.gamesPlayed > 0 && (
         <div className="session-strip">

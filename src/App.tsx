@@ -63,6 +63,8 @@ function App() {
   const [summary, setSummary] = useState<Summary>(null);
   const [menuMode, setMenuMode] = useState<GuessMode | null>(null);
   const [round, setRound] = useState<Round | null>(null);
+  // Ana ekrandaki "Oyuna Dön" düğmesinin götüreceği yarım kalmış soru.
+  const [resumableRound, setResumableRound] = useState<Round | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [session, setSession] = useState(emptySession);
   const [message, setMessage] = useState("");
@@ -112,6 +114,10 @@ function App() {
     loadGuessItems(mode).catch(() => undefined);
   };
 
+  // Birden çok yarım soru varsa en son bırakılan önerilir.
+  const updateResumableRound = () =>
+    setResumableRound([...pendingRoundsRef.current.values()].at(-1) ?? null);
+
   const startRound = async (mode: GuessMode, subMode: SubModeKey, isNextQuestion = false) => {
     loadRequestRef.current += 1;
     const requestId = loadRequestRef.current;
@@ -149,6 +155,7 @@ function App() {
 
     const pendingRound = pendingRoundsRef.current.get(poolKey);
     pendingRoundsRef.current.delete(poolKey);
+    updateResumableRound();
 
     if (isTimeAttackSubMode(subMode)) {
       // Süre seri başına bir kez verilir: menüye çıkıp dönmek saati sıfırlamaz.
@@ -195,12 +202,20 @@ function App() {
     // Zor sorudan menüye çıkarak bedelsiz kaçılamasın diye soru saklanır.
     if (round?.status === "playing") {
       pendingRoundsRef.current.set(getPoolKey(round.item.mode, round.subMode), round);
+      updateResumableRound();
     }
 
     loadRequestRef.current += 1;
     setIsLoading(false);
     setRound(null);
     setMessage("");
+  };
+
+  const resumeRound = () => {
+    if (resumableRound) {
+      setMenuMode(resumableRound.item.mode);
+      void startRound(resumableRound.item.mode, resumableRound.subMode);
+    }
   };
 
   const goHome = () => {
@@ -212,6 +227,7 @@ function App() {
     loadRequestRef.current += 1;
     askedIdsRef.current.clear();
     pendingRoundsRef.current.clear();
+    setResumableRound(null);
     timeAttackEndsAtRef.current = null;
     setIsLoading(false);
     setSession(emptySession);
@@ -548,6 +564,8 @@ function App() {
     return (
       <HomeScreen
         session={session}
+        resumableRound={resumableRound}
+        onResume={resumeRound}
         onSelectMode={openMenu}
         onEndSession={endSession}
         onOpenPanel={openPanel}
