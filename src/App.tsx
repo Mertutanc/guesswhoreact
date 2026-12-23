@@ -1123,11 +1123,11 @@ function App() {
   };
 
   const sendFeedbackEmail = () => {
-    const subject = encodeURIComponent("GuessWho Geri Bildirim");
+    const subject = encodeURIComponent("Hint Raider Geri Bildirim");
     const body = encodeURIComponent([
       "Merhaba Mert,",
       "",
-      "GuessWho için geri bildirimim:",
+      "Hint Raider için geri bildirimim:",
       feedbackText.trim() || "-",
       "",
       "İletişim / isim:",
@@ -1629,7 +1629,7 @@ function App() {
 
           <div className="result-actions summary-actions">
             {isSessionEnded && <button onClick={() => setIsLeaderboardOpen(false)}>Sonuca Dön</button>}
-            <button onClick={resetSession}>Yeni Seri Başlat</button>
+            <button onClick={resetSession}>Ana Sayfaya Dön</button>
           </div>
         </section>
       </main>
@@ -1874,14 +1874,11 @@ function App() {
     return (
       <main className="page home-page">
         <section className="game-card home-card">
-          <h1 className="title">🧠 GuessWho</h1>
+          <h1 className="title">Hint Raider</h1>
           <p className="subtitle">Kategori seç, alt moda gir, seriyi başlat.</p>
 
-          <div className="home-info-strip">
-            <span>6 kategori</span>
-            <span>4 oyun modu</span>
-            <span>Skor / combo / leaderboard</span>
-          </div>
+
+
 
           {gamesPlayed > 0 && (
             <div className="mini-score-card">
@@ -1910,7 +1907,7 @@ function App() {
             <button className="feedback-menu-button" onClick={openFeedbackPanel}>Bildir</button>
           </div>
 
-          <div className="public-footer">GuessWho • beta test</div>
+          <div className="public-footer">Hint Raider • beta test</div>
           {feedbackDialog}
         </section>
       </main>
@@ -1927,7 +1924,7 @@ function App() {
             <h2 className="play-section-title">İpucu Seç</h2>
 
             <div className="play-brand">
-              <h1 className="title compact-title">🧠 GuessWho</h1>
+              <h1 className="title compact-title">Hint Raider</h1>
               <p className="subtitle play-subtitle">İpuçlarını aç, cevabı bul.</p>
             </div>
           </div>
