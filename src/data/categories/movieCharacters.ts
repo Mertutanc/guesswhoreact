@@ -631,16 +631,6 @@ m(
   ),
 
   m(
-    3042,
-    "Gimli'nin Baltası",
-    ["gimlinin baltası", "gimli baltası", "gimli'nin baltası"],
-    ["Fantastik epik seri", "Orta Dünya eşyası (Mizahi karakter unsuru)"],
-    ["Çift taraflı büyük metal bıçak", "Ahşap kalın sap", "Üzerinde cüce rünleri var"],
-    ["Silah", "İkonik eşya"],
-    ["'Ve benim baltam!' (And my axe) sahnesiyle internet memesi olmuştur", "Orkları keser", "Cüce yapımıdır"]
-  ),
-
-  m(
     3043,
     "Bane",
     ["bane"],
@@ -861,16 +851,6 @@ m(
   ),
 
   m(
-    3065,
-    "Kaptan Amerika'nın Kalkanı",
-    ["kaptan amerikanın kalkanı", "kalkan", "kaptan amerika'nın kalkanı"],
-    ["Süper kahraman evreni", "Marvel eşyası (Mizahi karakter unsuru)"],
-    ["Yuvarlak disk şeklinde", "Mavi kırmızı beyaz renkler", "Ortasında büyük beyaz yıldız"],
-    ["Silah / Savunma aracı", "Sembol nesne"],
-    ["Vibranyum madeninden yapılmıştır", "Fırlatılınca bumerang gibi geri döner", "Fizik kurallarına aykırı seker"]
-  ),
-
-  m(
     3066,
     "Sloth",
     ["sloth", "sloth (goonies)"],
@@ -878,16 +858,6 @@ m(
     ["Deforme olmuş kafa ve göz yapısı", "Süpermen tişörtü", "Devasa cüsse"],
     ["Dışlanmış kardeş", "Kurtarıcı dev"],
     ["'Hey you guys!' diye bağırır", "Çocuklara defineyi bulmada yardım eder", "Çikolatayı çok sever"]
-  ),
-
-  m(
-    3067,
-    "Marty McFly'ın Uçan Kaykayı",
-    ["uçan kaykay", "hoverboard", "marty mcfly'ın uçan kaykayı"],
-    ["Bilim kurgu komedi", "Zaman yolculuğu eşyası"],
-    ["Tekerleği olmayan pembe yeşil tasarım kaykay", "Altında mıknatıslı paneller"],
-    ["Ulaşım aracı", "Gelecek teknolojisi"],
-    ["Gelecekte (2015'te) çocuklardan ödünç alınmıştır", "Su üzerinde çalışmaz (Çekiş gücü biter)", "Serinin ikinci filminde ikoniktir"]
   ),
 
   m(
@@ -1776,26 +1746,6 @@ m(
   ),
 
   m(
-    3156,
-    "Gandalf'ın Asası",
-    ["gandalfın asası", "asa", "gandalf'ın asası"],
-    ["Fantastik seri", "Orta Dünya eşyası"],
-    ["Uzun, kıvrımlı ahşap", "Üstünde kristal/ışık taşır"],
-    ["Büyü aracı", "Sembol"],
-    ["Balrog ile dövüşürken kullanır", "Işık saçar", "Gandalf'ın ayrılmaz parçasıdır"]
-  ),
-
-  m(
-    3157,
-    "Gollum'un Balığı",
-    ["çiğ balık", "balık", "fish", "gollum'un balığı"],
-    ["Fantastik seri", "Orta Dünya yemeği"],
-    ["Çiğ, vıcık vıcık balık"],
-    ["Yiyecek", "İkonik Gollum yemeği"],
-    ["Gollum'un favorisidir", "'Çok sulu ve lezzetli' der", "Yüzükten daha çok sever"]
-  ),
-
-  m(
     3158,
     "Smaug",
     ["smaug"],
@@ -1926,16 +1876,6 @@ m(
   ),
 
   m(
-    3171,
-    "Sirius'un Motoru",
-    ["siriusun motoru", "motor", "sirius'un motoru"],
-    ["Fantastik büyücülük serisi", "Hagrid'in aracı"],
-    ["Uçan motosiklet", "Yan sepetli"],
-    ["Araç", "Eşya"],
-    ["Harry'yi bebekken taşır", "Sirius'a aittir", "Büyülü uçuş özelliği vardır"]
-  ),
-
-  m(
     3172,
     "Draco Malfoy",
     ["draco", "draco malfoy"],
@@ -1976,16 +1916,6 @@ m(
   ),
 
   m(
-    3176,
-    "Dobby'nin Çorabı",
-    ["çorap", "dobby'nin çorabı"],
-    ["Fantastik büyücülük serisi", "Dobby eşyası"],
-    ["Eski kirli çorap"],
-    ["Sembol", "Özgürlük aracı"],
-    ["Dobby'yi özgürleştirir", "Harry onu Tom Riddle’ın günlüğünün içine gizler ve Lucius fark etmeden elfe verir", "Kült bir nesnedir"]
-  ),
-
-  m(
     3177,
     "Buckbeak",
     ["buckbeak", "hipogrif"],
@@ -2003,26 +1933,6 @@ m(
     ["Eski yamalı şapka", "Yüz hatları"],
     ["Karar verici", "Nesne"],
     ["Öğrencileri binalara ayırır", "Hogwarts kurucularına aittir", "Konuşabilir"]
-  ),
-
-  m(
-    3179,
-    "Golden Snitch",
-    ["altın snitch", "snitch", "golden snitch", "altın muhbir"],
-    ["Fantastik büyücülük serisi", "Quidditch oyunu"],
-    ["Altın renkli top", "Ufak kanatlar"],
-    ["Oyun aracı", "Zor yakalanan nesne"],
-    ["Quidditch maçının kaderini belirler", "Çok hızlıdır", "Harry ilk Quidditch maçında onu ağzıyla yakalar"]
-  ),
-
-  m(
-    3180,
-    "Firebolt",
-    ["firebolt", "ateş oku"],
-    ["Fantastik büyücülük serisi", "Süpürge"],
-    ["Modern, hızlı görünümlü süpürge"],
-    ["Ulaşım aracı", "Spor aracı"],
-    ["Harry'nin en iyi süpürgesidir", "Çok pahalıdır", "Quidditch için idealdir"]
   ),
 
   m(
@@ -2046,46 +1956,6 @@ m(
   ),
 
   m(
-    3183,
-    "Borgin and Burkes",
-    ["borgin ve burkes", "borgin and burkes"],
-    ["Fantastik büyücülük serisi", "Karanlık sanatlar dükkanı"],
-    ["Karanlık ve tozlu ortam"],
-    ["Mekan", "Ticaret noktası"],
-    ["Karanlık objeler satılır", "Draco sık gider", "Hırsızlar uğrak yeridir"]
-  ),
-
-  m(
-    3184,
-    "Diagon Alley",
-    ["diagon yolu", "diagon alley"],
-    ["Fantastik büyücülük serisi", "Büyülü sokak"],
-    ["Hareketli dükkanlar", "Büyülü atmosfer"],
-    ["Alışveriş alanı", "Pazar"],
-    ["Asa buradan alınır", "Hogwarts hazırlığı burada yapılır", "Gizli geçitlerden girilir"]
-  ),
-
-  m(
-    3185,
-    "Privet Drive 4",
-    ["privet drive", "privet drive 4"],
-    ["Fantastik büyücülük serisi", "Harry'nin evi"],
-    ["Sıradan banliyö evi"],
-    ["Mekan", "Düşman evi"],
-    ["Dursley'ler yaşar", "Harry burada mutsuzdur", "Kupkuru bir yerdir"]
-  ),
-
-  m(
-    3186,
-    "Hogwarts Express",
-    ["hogwarts express"],
-    ["Fantastik büyücülük serisi", "Tren"],
-    ["Kırmızı buharlı tren"],
-    ["Araç", "Okul yolu"],
-    ["9 3/4 peronundan kalkar", "Öğrencileri okula taşır", "Sürekli aksiyon yaşanır"]
-  ),
-
-  m(
     3187,
     "Fenrir Greyback",
     ["fenrir greyback", "fenrir", "greyback"],
@@ -2093,26 +1963,6 @@ m(
     ["Uzun saçlı, sert görünümlü adam", "Kurt adam biçimi"],
     ["Kurt adam", "Ölüm Yiyen"],
     ["Remus Lupin'i çocukken ısırıp kurt adama dönüştürdü", "Şiddetiyle tanınan bir kurt adamdır", "Voldemort'un tarafında yer alır"]
-  ),
-
-  m(
-    3188,
-    "Marauder's Map",
-    ["çapulcu haritası", "marauder's map"],
-    ["Fantastik büyücülük serisi", "Büyülü harita"],
-    ["Eski parşömen", "Hareketli mürekkep izleri"],
-    ["Nesne", "Gizli harita"],
-    ["'Yemin ederim ki hayırlı bir işim yok' repliği", "Hogwarts'ı gösterir", "James ve arkadaşlarına aittir"]
-  ),
-
-  m(
-    3189,
-    "Polyjuice Potion",
-    ["çok özlü iksir", "polyjuice potion"],
-    ["Fantastik büyücülük serisi", "Harry Potter ve Sırlar Odası"],
-    ["Çamurlu renkli sıvı"],
-    ["İksir", "Dönüşüm aracı"],
-    ["Başkasına dönüşmeye yarar", "Kötü tadı vardır", "Saç teli gerekir"]
   ),
 
   m(
