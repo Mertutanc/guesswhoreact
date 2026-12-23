@@ -1,4 +1,5 @@
 import type { GuessItem } from "../../types/game";
+import { restoreNaturalAliases } from "./restoreNaturalAliases";
 
 type FootballerTag =
   | "football:turkishLegend"
@@ -37,19 +38,21 @@ const FOREIGN_LEGEND_IDS = new Set<number>([
   273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286,
   287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300,
   301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314,
-  315, 321, 322, 323, 328, 329, 330, 332, 333,
+  315, 321, 322, 323, 328, 329, 330, 332, 333, 460, 461, 462, 463, 464,
+  470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483,
+  484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497,
+  498, 499, 500,
 ]);
 
 const ACTIVE_PLAYER_IDS = new Set<number>([
   9, 10, 54, 91, 94, 95, 96, 97, 98, 99, 100, 120, 191, 192,
-  193, 194, 205, 206, 207, 208, 213, 216, 217, 218, 221, 222, 223, 224,
-  225, 226, 227, 228, 230, 245, 251, 252, 262, 264, 265, 266, 268, 269,
-  270, 299, 300, 301, 316, 317, 318, 319, 320, 324, 325, 326, 327, 331,
+  193, 194, 205, 206, 207, 208, 216, 217, 218, 221, 222, 223, 224,
+  225, 226, 227, 228, 230, 245, 251, 252, 262, 264, 265, 266, 268, 270, 299, 300, 301, 316, 317, 318, 319, 320, 324, 325, 326, 327, 331,
   334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347,
   348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361,
   362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375,
   376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389,
-  390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400,
+  390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 465, 466, 467, 468, 469,
 ]);
 
 const getFootballerTags = (id: number): FootballerTag[] => {
@@ -203,7 +206,7 @@ export const footballers: GuessItem[] = [
     ["İsveçli"],
     ["Forvet", "Santrfor"],
     ["3 Ekim 1981"],
-    ["Akrobatik goller", "Güçlü fizik", "Serie A şampiyonlukları", "Tanrı Sendromu :)"]
+    ["Akrobatik goller", "Güçlü fizik", "Serie A şampiyonlukları", "2013 Puskás Ödülü’nü İngiltere’ye attığı röveşata golüyle kazandı"]
   ),
 
   f(
@@ -531,9 +534,9 @@ export const footballers: GuessItem[] = [
     ["pirlo", "andrea pirlo"],
     ["Brescia", "Inter", "Milan", "Juventus", "New York City FC"],
     ["İtalyan"],
-    ["Merkez Orta Saha", "Regista", "Ön Libero"],
+    ["Merkez Orta Saha", "Derin oyun kurucu", "Ön Libero"],
     ["19 Mayıs 1979"],
-    ["Dünya Kupası kazandı", "Regista", "Frikik", "Oyun kurma"]
+    ["Dünya Kupası kazandı", "2006 Dünya Kupası finalinde seri penaltılarında ilk İtalya penaltısını gole çevirdi", "Frikik", "Oyun kurma"]
   ),
 
   f(
@@ -705,7 +708,7 @@ export const footballers: GuessItem[] = [
     54,
     "Karim Benzema",
     ["benzema", "karim benzema"],
-    ["Lyon", "Real Madrid", "Al Ittihad"],
+    ["Lyon", "Real Madrid", "Al Ittihad", "Al-Hilal"],
     ["Fransız"],
     ["Forvet", "Santrfor"],
     ["19 Aralık 1987"],
@@ -753,7 +756,7 @@ export const footballers: GuessItem[] = [
     ["Galli"],
     ["Sol Kanat", "Orta Saha"],
     ["29 Kasım 1973"],
-    ["Tek kulüp efsanesi", "Manchester United", "Şampiyonlar Ligi kazandı", "Uzun kariyer"]
+    ["Manchester United ile 13 Premier League şampiyonluğu kazandı", "1999’da UEFA Şampiyonlar Ligi, Premier League ve FA Cup üçlemesinin parçasıydı", "Şampiyonlar Ligi kazandı", "Class of ’92 kuşağının üyelerindendi"]
   ),
 
   f(
@@ -1112,7 +1115,7 @@ export const footballers: GuessItem[] = [
     91,
     "Luka Modrić",
     ["modric", "modrić", "luka modric", "luka modrić"],
-    ["Dinamo Zagreb", "Tottenham", "Real Madrid"],
+    ["Dinamo Zagreb", "Tottenham", "Real Madrid", "Milan"],
     ["Hırvat"],
     ["Merkez Orta Saha"],
     ["9 Eylül 1985"],
@@ -1127,7 +1130,7 @@ export const footballers: GuessItem[] = [
     ["Alman"],
     ["Merkez Orta Saha"],
     ["4 Ocak 1990"],
-    ["Dünya Kupası kazandı", "Şampiyonlar Ligi kazandı", "Pas isabeti", "Oyun kurma"]
+    ["Dünya Kupası kazandı", "Birini Bayern Münih, beşini Real Madrid ile olmak üzere altı Şampiyonlar Ligi kazandı", "Pas isabeti", "Oyun kurma"]
   ),
 
   f(
@@ -1145,7 +1148,7 @@ export const footballers: GuessItem[] = [
     94,
     "Neymar",
     ["neymar", "neymar jr", "neymar junior"],
-    ["Santos", "Barcelona", "PSG", "Al Hilal"],
+    ["Barcelona", "PSG", "Al Hilal", "Santos"],
     ["Brezilyalı"],
     ["Sol Kanat", "Forvet", "10 Numara"],
     ["5 Şubat 1992"],
@@ -1189,7 +1192,7 @@ export const footballers: GuessItem[] = [
     98,
     "Mohamed Salah",
     ["salah", "mohamed salah", "mo salah"],
-    ["Al Mokawloon", "Basel", "Chelsea", "Fiorentina", "Roma", "Liverpool"],
+    ["Al Mokawloon", "Basel", "Chelsea", "Fiorentina", "Roma", "Liverpool", "Trabzonspor"],
     ["Mısırlı"],
     ["Sağ Kanat", "Forvet"],
     ["15 Haziran 1992"],
@@ -1200,7 +1203,7 @@ export const footballers: GuessItem[] = [
     99,
     "Kevin De Bruyne",
     ["de bruyne", "kevin de bruyne", "kdb"],
-    ["Genk", "Chelsea", "Werder Bremen", "Wolfsburg", "Manchester City"],
+    ["Genk", "Chelsea", "Werder Bremen", "Wolfsburg", "Manchester City", "Napoli"],
     ["Belçikalı"],
     ["Merkez Orta Saha", "Ofansif Orta Saha"],
     ["28 Haziran 1991"],
@@ -1215,7 +1218,7 @@ export const footballers: GuessItem[] = [
     ["Norveçli"],
     ["Forvet", "Santrfor"],
     ["21 Temmuz 2000"],
-    ["Manchester City", "Şampiyonlar Ligi kazandı", "Gol makinesi", "Fizik güç"]
+    ["2022-23 sezonunda Manchester City ile üç kupa kazandı", "Şampiyonlar Ligi kazandı", "2022-23 Premier League sezonunda 36 gol attı", "Fizik güç"]
   ),
 
   f(
@@ -1369,7 +1372,7 @@ export const footballers: GuessItem[] = [
     ["Türk"],
     ["Kaleci"],
     ["27 Ekim 1981"],
-    ["Yapma!!! Naptın!!! Oyuncu değişikliği hakkımız da dolduuu!! :) ", "Uzun kariyer", "Milli kaleci", "Refleks"]
+    ["Yapma!!! Naptın!!! Oyuncu değişikliği hakkımız da dolduuu!! :)", "Uzun kariyer", "Milli kaleci", "Refleks"]
   ),
 
   f(
@@ -1380,7 +1383,7 @@ export const footballers: GuessItem[] = [
     ["Türk"],
     ["Merkez Orta Saha"],
     ["7 Eylül 1980"],
-    [" Pelé tarafından 2004 yılında seçilen ''Yaşayan En İyi 125 Futbolcu'' listesine giren tek Türk oyuncudur", "UEFA Kupası kazandı", "Teknik orta saha", "Milli takım oyuncusu"]
+    ["Pelé tarafından 2004 yılında seçilen ''Yaşayan En İyi 125 Futbolcu'' listesine giren tek Türk oyuncudur", "UEFA Kupası kazandı", "Teknik orta saha", "Milli takım oyuncusu"]
   ),
 
   f(
@@ -1413,7 +1416,7 @@ export const footballers: GuessItem[] = [
     ["Türk"],
     ["Orta Saha", "Sağ Orta Saha"],
     ["8 Aralık 1982"],
-    ["Puskás ödülü kazandı", " XXX (adamın adını yazırma şimdi bana) vurduu direkten döndüüüü", "Real Madrid'de oynadı", "Güçlü şut"]
+    ["Puskás ödülü kazandı", "XXX (adamın adını yazırma şimdi bana) vurduu direkten döndüüüü", "Real Madrid'de oynadı", "Güçlü şut"]
   ),
 
   f(
@@ -1963,7 +1966,7 @@ export const footballers: GuessItem[] = [
     ["İtalyan"],
     ["Sol Bek"],
     ["28 Kasım 1977"],
-    ["Dünya Kupası kazandı", "2006 final penaltısı", "Sol bek", "Büyük turnuva oyuncusu"]
+    ["Dünya Kupası kazandı", "2006 Dünya Kupası finalinde İtalya’ya kupayı getiren son penaltıyı attı", "2006 Dünya Kupası yarı finalinde Almanya’ya uzatmalarda gol attı", "Büyük turnuva oyuncusu"]
   ),
 
   f(
@@ -1991,7 +1994,7 @@ export const footballers: GuessItem[] = [
   f(
     171,
     "David Silva",
-    ["david silva", "silva"],
+    ["david silva"],
     ["Valencia", "Manchester City", "Real Sociedad"],
     ["İspanyol"],
     ["Ofansif Orta Saha", "Kanat"],
@@ -2288,7 +2291,7 @@ export const footballers: GuessItem[] = [
   f(
     198,
     "Lilian Thuram",
-    ["thuram", "lilian thuram"],
+    ["lilian thuram"],
     ["Monaco", "Parma", "Juventus", "Barcelona"],
     ["Fransız"],
     ["Sağ Bek", "Stoper"],
@@ -2399,7 +2402,7 @@ export const footballers: GuessItem[] = [
     208,
     "Andy Robertson",
     ["andy robertson", "robertson"],
-    ["Queen's Park", "Dundee United", "Hull City", "Liverpool"],
+    ["Queen's Park", "Dundee United", "Hull City", "Liverpool", "Tottenham Hotspur"],
     ["İskoç"],
     ["Sol Bek"],
     ["11 Mart 1994"],
@@ -2432,7 +2435,7 @@ export const footballers: GuessItem[] = [
     211,
     "Raphaël Varane",
     ["varane", "raphael varane", "raphaël varane"],
-    ["Lens", "Real Madrid", "Manchester United", "Como"],
+    ["Lens", "Real Madrid", "Manchester United", "Como (Coppa Italia)"],
     ["Fransız"],
     ["Stoper"],
     ["25 Nisan 1993"],
@@ -2487,7 +2490,7 @@ export const footballers: GuessItem[] = [
     216,
     "Casemiro",
     ["casemiro", "carlos casemiro"],
-    ["São Paulo", "Real Madrid", "Porto", "Manchester United"],
+    ["São Paulo", "Real Madrid", "Porto", "Manchester United", "Inter Miami CF"],
     ["Brezilyalı"],
     ["Ön Libero"],
     ["23 Şubat 1992"],
@@ -2509,7 +2512,7 @@ export const footballers: GuessItem[] = [
     218,
     "N'Golo Kanté",
     ["kante", "kanté", "ngolo kante", "n'golo kanté", "n'golo kante"],
-    ["Boulogne", "Caen", "Leicester City", "Chelsea", "Al Ittihad"],
+    ["Boulogne", "Caen", "Leicester City", "Chelsea", "Al Ittihad", "Fenerbahçe"],
     ["Fransız"],
     ["Ön Libero", "Merkez Orta Saha"],
     ["29 Mart 1991"],
@@ -2542,7 +2545,7 @@ export const footballers: GuessItem[] = [
     221,
     "Son Heung-min",
     ["son", "son heung min", "son heung-min", "heung min son"],
-    ["Hamburger SV", "Bayer Leverkusen", "Tottenham Hotspur"],
+    ["Hamburger SV", "Bayer Leverkusen", "Tottenham Hotspur", "LAFC"],
     ["Güney Koreli"],
     ["Sol Kanat", "Forvet"],
     ["8 Temmuz 1992"],
@@ -2579,7 +2582,7 @@ export const footballers: GuessItem[] = [
     ["Brezilyalı"],
     ["Sol Kanat"],
     ["12 Temmuz 2000"],
-    ["Real Madrid yıldızı", "Şampiyonlar Ligi final golü", "Hızlı dripling", "Sol kanat"]
+    ["Real Madrid yıldızı", "2022 ve 2024 Şampiyonlar Ligi finallerinde gol attı", "Hızlı dripling", "2024’te The Best FIFA Erkek Oyuncu ödülünü kazandı"]
   ),
 
   f(
@@ -2806,7 +2809,7 @@ export const footballers: GuessItem[] = [
     245,
     "Alexis Sánchez",
     ["alexis sanchez", "alexis sánchez", "sanchez", "sánchez"],
-    ["Cobreloa", "Colo-Colo", "River Plate", "Udinese", "Barcelona", "Arsenal", "Manchester United", "Inter", "Marseille"],
+    ["Cobreloa", "Colo-Colo", "River Plate", "Udinese", "Barcelona", "Arsenal", "Manchester United", "Inter", "Marseille", "Sevilla"],
     ["Şilili"],
     ["Forvet", "Kanat"],
     ["19 Aralık 1988"],
@@ -2883,7 +2886,7 @@ export const footballers: GuessItem[] = [
     252,
     "James Rodríguez",
     ["james rodriguez", "james rodríguez", "james"],
-    ["Envigado", "Banfield", "Porto", "Monaco", "Real Madrid", "Bayern Münih", "Everton", "Olympiacos", "São Paulo", "Rayo Vallecano"],
+    ["Envigado", "Banfield", "Porto", "Monaco", "Real Madrid", "Bayern Münih", "Everton", "Olympiacos", "São Paulo", "Rayo Vallecano", "Atlético Nacional"],
     ["Kolombiyalı"],
     ["10 Numara", "Ofansif Orta Saha"],
     ["12 Temmuz 1991"],
@@ -2992,8 +2995,8 @@ export const footballers: GuessItem[] = [
   f(
     262,
     "Thiago Silva",
-    ["thiago silva", "silva"],
-    ["Juventude", "Porto", "Dynamo Moscow", "Fluminense", "Milan", "PSG", "Chelsea"],
+    ["thiago silva"],
+    ["Juventude", "Porto", "Dynamo Moscow", "Milan", "PSG", "Chelsea", "Fluminense"],
     ["Brezilyalı"],
     ["Stoper"],
     ["22 Eylül 1984"],
@@ -3070,7 +3073,7 @@ export const footballers: GuessItem[] = [
     269,
     "Oscar",
     ["oscar", "oscar dos santos"],
-    ["São Paulo", "Internacional", "Chelsea", "Shanghai SIPG"],
+    ["Internacional", "Chelsea", "Shanghai SIPG", "São Paulo"],
     ["Brezilyalı"],
     ["Ofansif Orta Saha"],
     ["9 Eylül 1991"],
@@ -3081,7 +3084,7 @@ export const footballers: GuessItem[] = [
     270,
     "Philippe Coutinho",
     ["coutinho", "philippe coutinho"],
-    ["Vasco da Gama", "Inter", "Espanyol", "Liverpool", "Barcelona", "Bayern Münih", "Aston Villa", "Al Duhail"],
+    ["Inter", "Espanyol", "Liverpool", "Barcelona", "Bayern Münih", "Aston Villa", "Al Duhail", "Vasco da Gama"],
     ["Brezilyalı"],
     ["Ofansif Orta Saha", "Sol Kanat"],
     ["12 Haziran 1992"],
@@ -3217,13 +3220,13 @@ export const footballers: GuessItem[] = [
     ["İngiliz"],
     ["Sağ Bek"],
     ["18 Şubat 1975"],
-    ["Tek kulüp efsanesi", "Manchester United", "Şampiyonlar Ligi kazandı", "Savunma disiplini"]
+    ["Manchester United ile sekiz Premier League şampiyonluğu kazandı", "1999 ve 2008’de Şampiyonlar Ligi’ni kazanan Manchester United kadrolarındaydı", "Şampiyonlar Ligi kazandı", "Savunma disiplini"]
   ),
 
   f(
     283,
     "Ashley Cole",
-    ["ashley cole", "cole"],
+    ["ashley cole"],
     ["Arsenal", "Chelsea", "Roma", "LA Galaxy", "Derby County"],
     ["İngiliz"],
     ["Sol Bek"],
@@ -3300,7 +3303,7 @@ export const footballers: GuessItem[] = [
   f(
     290,
     "Andy Cole",
-    ["andy cole", "cole"],
+    ["andy cole"],
     ["Arsenal", "Newcastle United", "Manchester United", "Blackburn Rovers", "Fulham", "Manchester City"],
     ["İngiliz"],
     ["Forvet", "Santrfor"],
@@ -3631,7 +3634,7 @@ export const footballers: GuessItem[] = [
     320,
     "Gianluigi Donnarumma",
     ["donnarumma", "gianluigi donnarumma", "gigio donnarumma"],
-    ["Milan", "PSG"],
+    ["Milan", "PSG", "Manchester City"],
     ["İtalyan"],
     ["Kaleci"],
     ["25 Şubat 1999"],
@@ -3675,7 +3678,7 @@ export const footballers: GuessItem[] = [
     324,
     "João Félix",
     ["joao felix", "joão félix", "joao félix"],
-    ["Benfica", "Atlético Madrid", "Chelsea", "Barcelona", "Milan"],
+    ["Benfica", "Atlético Madrid", "Chelsea", "Barcelona", "Milan", "Al Nassr"],
     ["Portekizli"],
     ["Forvet Arkası", "Forvet", "Kanat"],
     ["10 Kasım 1999"],
@@ -3785,7 +3788,7 @@ export const footballers: GuessItem[] = [
     334,
     "Ederson",
     ["ederson", "ederson santana de moraes"],
-    ["Rio Ave", "Benfica", "Manchester City"],
+    ["Rio Ave", "Benfica", "Manchester City", "Fenerbahçe"],
     ["Brezilyalı"],
     ["Kaleci"],
     ["17 Ağustos 1993"],
@@ -3917,7 +3920,7 @@ export const footballers: GuessItem[] = [
     346,
     "Darwin Núñez",
     ["nunez", "núñez", "darwin nunez"],
-    ["Peñarol", "Almería", "Benfica", "Liverpool"],
+    ["Peñarol", "Almería", "Benfica", "Liverpool", "Al-Hilal"],
     ["Uruguaylı"],
     ["Forvet", "Santrfor"],
     ["24 Haziran 1999"],
@@ -3928,7 +3931,7 @@ export const footballers: GuessItem[] = [
     347,
     "Luis Díaz",
     ["diaz", "luis díaz", "luis diaz"],
-    ["Barranquilla", "Junior", "Porto", "Liverpool"],
+    ["Barranquilla", "Junior", "Porto", "Liverpool", "Bayern Münih"],
     ["Kolombiyalı"],
     ["Sol Kanat"],
     ["13 Ocak 1997"],
@@ -4049,7 +4052,7 @@ export const footballers: GuessItem[] = [
     358,
     "Joao Palhinha",
     ["palhinha", "joao palhinha"],
-    ["Sporting CP", "Braga", "Fulham", "Bayern Münih"],
+    ["Sporting CP", "Braga", "Fulham", "Bayern Münih", "Tottenham Hotspur"],
     ["Portekizli"],
     ["Ön Libero"],
     ["9 Temmuz 1995"],
@@ -4093,7 +4096,7 @@ export const footballers: GuessItem[] = [
     362,
     "Mohammed Kudus",
     ["kudus", "mohammed kudus"],
-    ["Nordsjælland", "Ajax", "West Ham"],
+    ["Nordsjælland", "Ajax", "West Ham", "Tottenham Hotspur"],
     ["Ganalı"],
     ["Ofansif Orta Saha", "Kanat"],
     ["2 Ağustos 2000"],
@@ -4115,7 +4118,7 @@ export const footballers: GuessItem[] = [
     364,
     "Rasmus Højlund",
     ["hojlund", "højlund", "rasmus hojlund"],
-    ["Copenhagen", "Sturm Graz", "Atalanta", "Manchester United"],
+    ["Copenhagen", "Sturm Graz", "Atalanta", "Manchester United", "Napoli"],
     ["Danimarkalı"],
     ["Forvet", "Santrfor"],
     ["4 Şubat 2003"],
@@ -4126,7 +4129,7 @@ export const footballers: GuessItem[] = [
     365,
     "Alejandro Garnacho",
     ["garnacho", "alejandro garnacho"],
-    ["Manchester United"],
+    ["Manchester United", "Aston Villa"],
     ["Arjantinli"],
     ["Kanat"],
     ["1 Temmuz 2004"],
@@ -4148,7 +4151,7 @@ export const footballers: GuessItem[] = [
     367,
     "Khvicha Kvaratskhelia",
     ["kvaratskhelia", "kvara", "khvicha kvaratskhelia"],
-    ["Dinamo Batumi", "Rubin Kazan", "Napoli"],
+    ["Dinamo Batumi", "Rubin Kazan", "Napoli", "PSG"],
     ["Gürcü"],
     ["Kanat", "Ofansif Orta Saha"],
     ["12 Şubat 2001"],
@@ -4191,7 +4194,7 @@ export const footballers: GuessItem[] = [
   f(
     371,
     "Marcus Thuram",
-    ["thuram", "marcus thuram"],
+    ["marcus thuram"],
     ["Sochaux", "Guingamp", "Borussia Mönchengladbach", "Inter"],
     ["Fransız"],
     ["Forvet"],
@@ -4214,11 +4217,11 @@ export const footballers: GuessItem[] = [
     373,
     "Theo Hernandez",
     ["theo hernandez"],
-    ["Atlético Madrid", "Alavés", "Real Madrid", "Real Sociedad", "Milan"],
+    ["Atlético Madrid", "Alavés", "Real Madrid", "Real Sociedad", "Milan", "Al-Hilal"],
     ["Fransız"],
     ["Sol Bek"],
     ["6 Ekim 1997"],
-    ["Hücumcu sol bek", "İnanılmaz hız", "Milan", "Bindirmeler"]
+    ["Hücumcu sol bek", "İnanılmaz hız", "Sol çizgiden topla yaptığı uzun koşularla öne çıkar", "2021-22 sezonunda Milan ile Serie A şampiyonu oldu"]
   ),
 
   f(
@@ -4240,7 +4243,7 @@ export const footballers: GuessItem[] = [
     ["Fransız"],
     ["Kaleci"],
     ["3 Temmuz 1995"],
-    ["Refleks", "Liderlik", "Milan", "Oyun kurma"]
+    ["Refleks", "Liderlik", "2021-22’de Milan ile Serie A şampiyonluğu kazandı", "Lille ile 2020-21 Ligue 1 şampiyonluğu kazandı"]
   ),
 
   f(
@@ -4280,7 +4283,7 @@ export const footballers: GuessItem[] = [
     379,
     "Nico Gonzalez",
     ["nico gonzalez", "nicolás gonzález"],
-    ["Argentinos Juniors", "Stuttgart", "Fiorentina", "Juventus"],
+    ["Argentinos Juniors", "Stuttgart", "Fiorentina", "Juventus", "Newcastle United"],
     ["Arjantinli"],
     ["Kanat", "Forvet"],
     ["6 Nisan 1998"],
@@ -4291,7 +4294,7 @@ export const footballers: GuessItem[] = [
     380,
     "Florian Wirtz",
     ["wirtz", "florian wirtz"],
-    ["Bayer Leverkusen"],
+    ["Bayer Leverkusen", "Liverpool"],
     ["Alman"],
     ["Ofansif Orta Saha"],
     ["3 Mayıs 2003"],
@@ -4302,7 +4305,7 @@ export const footballers: GuessItem[] = [
     381,
     "Granit Xhaka",
     ["xhaka", "granit xhaka"],
-    ["Basel", "Borussia Mönchengladbach", "Arsenal", "Bayer Leverkusen"],
+    ["Basel", "Borussia Mönchengladbach", "Arsenal", "Bayer Leverkusen", "Sunderland"],
     ["İsviçreli"],
     ["Merkez Orta Saha", "Ön Libero"],
     ["27 Eylül 1992"],
@@ -4335,7 +4338,7 @@ export const footballers: GuessItem[] = [
     384,
     "Jeremie Frimpong",
     ["frimpong", "jeremie frimpong"],
-    ["Manchester City", "Celtic", "Bayer Leverkusen"],
+    ["Manchester City", "Celtic", "Bayer Leverkusen", "Liverpool"],
     ["Hollandalı"],
     ["Sağ Bek", "Sağ Kanat Bek"],
     ["10 Aralık 2000"],
@@ -4346,7 +4349,7 @@ export const footballers: GuessItem[] = [
     385,
     "Xavi Simons",
     ["xavi simons"],
-    ["PSG", "PSV", "RB Leipzig"],
+    ["PSG", "PSV", "RB Leipzig", "Tottenham Hotspur"],
     ["Hollandalı"],
     ["Ofansif Orta Saha", "Kanat"],
     ["21 Nisan 2003"],
@@ -4412,7 +4415,7 @@ export const footballers: GuessItem[] = [
     391,
     "Conor Gallagher",
     ["gallagher", "conor gallagher"],
-    ["Chelsea", "Charlton", "Swansea", "West Bromwich", "Crystal Palace", "Atlético Madrid"],
+    ["Chelsea", "Charlton", "Swansea", "West Bromwich", "Crystal Palace", "Atlético Madrid", "Tottenham Hotspur"],
     ["İngiliz"],
     ["Merkez Orta Saha"],
     ["6 Şubat 2000"],
@@ -4445,7 +4448,7 @@ export const footballers: GuessItem[] = [
     394,
     "Christopher Nkunku",
     ["nkunku", "christopher nkunku"],
-    ["PSG", "RB Leipzig", "Chelsea"],
+    ["PSG", "RB Leipzig", "Chelsea", "Milan"],
     ["Fransız"],
     ["Forvet", "Ofansif Orta Saha"],
     ["14 Kasım 1997"],
@@ -4489,7 +4492,7 @@ export const footballers: GuessItem[] = [
     398,
     "Viktor Gyökeres",
     ["gyokeres", "gyökeres", "viktor gyökeres"],
-    ["IF Brommapojkarna", "Brighton", "St. Pauli", "Swansea", "Coventry City", "Sporting CP"],
+    ["IF Brommapojkarna", "Brighton", "St. Pauli", "Swansea", "Coventry City", "Sporting CP", "Arsenal"],
     ["İsveçli"],
     ["Forvet"],
     ["4 Haziran 1998"],
@@ -4500,7 +4503,7 @@ export const footballers: GuessItem[] = [
     399,
     "Jonathan David",
     ["david", "jonathan david"],
-    ["Gent", "Lille"],
+    ["Gent", "Lille", "Juventus"],
     ["Kanadalı"],
     ["Forvet"],
     ["14 Ocak 2000"],
@@ -4532,7 +4535,7 @@ export const footballers: GuessItem[] = [
   f(
     402,
     "Baba Hakkı Yeten",
-    ["baba hakkı", "baba hakki", "hakkı yeten", "hakki yeten"],
+    ["baba hakkı", "baba hakki", "hakkı yeten", "hakki yeten", "baba hakkı yeten"],
     ["Karagümrük", "Beşiktaş"],
     ["Türk"],
     ["Forvet", "İç Forvet"],
@@ -4587,7 +4590,7 @@ export const footballers: GuessItem[] = [
   f(
     407,
     "Suat Mamat",
-    ["suat mamat", "suat"],
+    ["suat mamat"],
     ["Galatasaray", "Beşiktaş"],
     ["Türk"],
     ["Forvet", "Kanat"],
@@ -4812,7 +4815,7 @@ export const footballers: GuessItem[] = [
     ["Türk"],
     ["Orta Saha", "10 Numara"],
     ["1966 doğumlu"],
-    ["Şifo lakabıyla bilinir", "Beşiktaş'ın teknik orta saha liderlerindendi", "Kısa boyuna rağmen yüksek oyun zekasıyla öne çıktı", "Frikik ve pas kalitesiyle hatırlanır"]
+    ["Şifo Mehmet lakabıyla bilinir", "Beşiktaş'ın teknik orta saha liderlerindendi", "Kısa boyuna rağmen yüksek oyun zekasıyla öne çıktı", "Frikik ve pas kalitesiyle hatırlanır"]
   ),
 
   f(
@@ -4906,7 +4909,7 @@ export const footballers: GuessItem[] = [
   f(
     436,
     "Suat Kaya",
-    ["suat kaya", "suat"],
+    ["suat kaya"],
     ["Konyaspor", "Galatasaray"],
     ["Türk"],
     ["Merkez Orta Saha", "Ön Libero"],
@@ -5159,11 +5162,432 @@ export const footballers: GuessItem[] = [
   f(
     459,
     "Cenk Tosun",
-    ["cenk tosun", "cenk", "tosun paşa", "tosun pasa"],
+    ["cenk tosun", "cenk", "tosun paşa", "tosun pasa"],     
     ["Gaziantepspor", "Beşiktaş", "Everton", "Crystal Palace"],
     ["Türk", "Almanya doğumlu"],
     ["Forvet", "Santrfor"],
     ["1991 doğumlu"],
     ["Beşiktaş'taki golcü sezonlarıyla hatırlanır", "Premier League'e yüksek bonservisle transfer oldu", "A Milli Takım'da kritik goller attı", "Ceza sahası bitiriciliğiyle bilinir"]
   ),
+  f(
+    460,
+    "Christine Sinclair",
+    ["christine sinclair", "sinclair"],
+    ["Portland Thorns", "Canada national team"],
+    ["Kanadalı"],
+    ["Forvet", "Santrfor"],
+    ["1983 doğumlu"],
+    ["Kanada millî takımında 190 gol attı", "Kadınlar futbolunun en çok tanınan golcülerindendir", "Beş Dünya Kupası'nda gol attı", "Uzun yıllar Kanada kaptanlığını yaptı"]
+  ),
+  f(
+    461,
+    "Carli Lloyd",
+    ["carli lloyd", "lloyd"],
+    ["Houston Dash", "Manchester City", "Sky Blue FC", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Orta saha", "Forvet"],
+    ["1982 doğumlu"],
+    ["ABD ile iki FIFA Kadınlar Dünya Kupası kazandı", "2015 finalinde Japonya'ya karşı hat-trick yaptı", "2012 ve 2016 Olimpiyatlarında altın madalya kazandı", "İki kez FIFA yılın kadın futbolcusu seçildi"]
+  ),
+  f(
+    462,
+    "Alex Morgan",
+    ["alex morgan", "morgan"],
+    ["Orlando Pride", "San Diego Wave", "Tottenham Hotspur", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Forvet", "Santrfor"],
+    ["1989 doğumlu"],
+    ["ABD ile 2015 ve 2019 Dünya Kupalarını kazandı", "2012 Olimpiyat şampiyonudur", "2019 Dünya Kupası yarı finalinde İngiltere’ye attığı golü çay içme hareketiyle kutladı", "Hücumda hızı ve ceza sahası koşularıyla bilinir"]
+  ),
+  f(
+    463,
+    "Abby Wambach",
+    ["abby wambach", "wambach"],
+    ["Washington Freedom", "Western New York Flash", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Forvet", "Santrfor"],
+    ["1980 doğumlu"],
+    ["2012 Olimpiyatlarında altın madalya kazandı", "ABD ile 2015 Dünya Kupası'nı kazandı", "Hava toplarındaki güçlü oyunu ve kafa golleriyle bilinir", "2012 FIFA Yılın Kadın Oyuncusu ödülünü aldı"]
+  ),
+  f(
+    464,
+    "Hope Solo",
+    ["hope solo", "solo"],
+    ["Seattle Reign", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Kaleci"],
+    ["1981 doğumlu"],
+    ["ABD ile 2015 Dünya Kupası'nı kazandı", "2008 ve 2012 Olimpiyatlarında altın madalya kazandı", "2011 ve 2015 Dünya Kupalarında En İyi Kaleci ödülünü aldı", "ABD formasıyla 202 millî maça çıktı"]
+  ),
+  f(
+    465,
+    "Ada Hegerberg",
+    ["ada hegerberg", "hegerberg"],
+    ["Olympique Lyonnais", "Norveç millî takımı"],
+    ["Norveçli"],
+    ["Forvet", "Santrfor"],
+    ["1995 doğumlu"],
+    ["İlk Ballon d'Or Féminin ödülünü kazandı", "Lyon ile UEFA Kadınlar Şampiyonlar Ligi şampiyonlukları yaşadı", "Norveç'in öne çıkan golcülerindendir", "Ceza sahasında bitiriciliğiyle tanınır"]
+  ),
+  f(
+    466,
+    "Sam Kerr",
+    ["sam kerr", "samantha kerr"],
+    ["Gotham FC", "Chelsea", "Chicago Red Stars", "Sky Blue FC", "Australia national team"],
+    ["Avustralyalı"],
+    ["Forvet", "Santrfor"],
+    ["1993 doğumlu"],
+    ["Avustralya millî takımının kaptanlığını yaptı", "Kadınlar Dünya Kupası'nda Avustralya adına çok sayıda gol attı", "Chelsea formasıyla İngiltere'de öne çıktı", "Akrobatik gol sevinçleriyle tanınır"]
+  ),
+  f(
+    467,
+    "Alexia Putellas",
+    ["alexia putellas", "putellas"],
+    ["FC Barcelona", "İspanya millî takımı", "London City Lionesses"],
+    ["İspanyol"],
+    ["Orta saha", "Ofansif orta saha"],
+    ["1994 doğumlu"],
+    ["Ballon d'Or Féminin ödülünü 2021 ve 2022'de kazandı", "Barcelona ile UEFA Kadınlar Şampiyonlar Ligi şampiyonu oldu", "Top tekniği ve oyun kuruculuğuyla bilinir", "İspanya'nın Dünya Kupası kazanan kadrosunda yer aldı"]
+  ),
+  f(
+    468,
+    "Aitana Bonmatí",
+    ["aitana bonmati", "aitana bonmatí", "bonmati", "bonmatí"],
+    ["FC Barcelona", "İspanya millî takımı"],
+    ["İspanyol"],
+    ["Orta saha", "Merkez orta saha"],
+    ["1998 doğumlu"],
+    ["2023 FIFA Kadınlar Dünya Kupası'nı kazandı", "2023 ve 2024 Ballon d'Or Féminin ödüllerini aldı", "Barcelona'nın orta sahasında oyun kurar", "Top sürme ve pas tercihleriyle öne çıkar"]
+  ),
+  f(
+    469,
+    "Asisat Oshoala",
+    ["asisat oshoala", "oshoala"],
+    ["Bay FC", "FC Barcelona", "Dalian Quanjian", "Arsenal", "Nigeria national team", "Al-Hilal"],
+    ["Nijeryalı"],
+    ["Forvet", "Santrfor"],
+    ["1994 doğumlu"],
+    ["Afrika'nın en çok ödül alan kadın futbolcularındandır", "Barcelona ile UEFA Kadınlar Şampiyonlar Ligi kazandı", "Nijerya'yı birden fazla Dünya Kupası'nda temsil etti", "Hızlı hücumları ve golcülüğüyle bilinir"]
+  ),
+  f(
+    470,
+    "Birgit Prinz",
+    ["birgit prinz", "prinz"],
+    ["1. FFC Frankfurt", "Carolina Courage", "Almanya millî takımı"],
+    ["Alman"],
+    ["Forvet", "Santrfor"],
+    ["1977 doğumlu"],
+    ["Almanya ile üç FIFA Kadınlar Dünya Kupası kazandı", "Üç kez FIFA yılın kadın futbolcusu seçildi", "Beş Dünya Kupası'nda forma giydi", "Hızı ve ceza sahası bitiriciliğiyle tanındı"]
+  ),
+  f(
+    471,
+    "Michelle Akers",
+    ["michelle akers", "akers"],
+    ["Orlando Lions", "Atlanta Beat", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Forvet", "Orta saha"],
+    ["1966 doğumlu"],
+    ["1991 ve 1999 Dünya Kupası'nı kazanan ABD kadrolarında yer aldı", "1991 turnuvasının gol kralı oldu", "FIFA 100 listesine seçilen kadın futbolculardandır", "Güçlü ve çok yönlü hücum oyunuyla bilinir"]
+  ),
+  f(
+    472,
+    "Hege Riise",
+    ["hege riise", "riise"],
+    ["Setskog-Høland", "Asker FK", "Carolina Courage", "Norveç millî takımı"],
+    ["Norveçli"],
+    ["Orta saha", "Oyun kurucu"],
+    ["1969 doğumlu"],
+    ["Norveç ile 1995 Dünya Kupası'nı kazandı", "1995 turnuvasının en iyi oyuncusu seçildi", "2000 Olimpiyatları'nda altın madalya aldı", "Oyun görüşü ve paslarıyla öne çıktı"]
+  ),
+  f(
+    473,
+    "Homare Sawa",
+    ["homare sawa", "sawa"],
+    ["NTV Beleza", "INAC Kobe Leonessa", "Japonya millî takımı"],
+    ["Japon"],
+    ["Orta saha", "Forvet"],
+    ["1978 doğumlu"],
+    ["Japonya ile 2011 Dünya Kupası'nı kazandı", "2011 turnuvasının Altın Top ve Altın Ayakkabı ödüllerini aldı", "Altı Dünya Kupası'nda oynadı", "Oyun kuruculuğu ve kritik golleriyle tanındı"]
+  ),
+  f(
+    474,
+    "Sun Wen",
+    ["sun wen", "wen"],
+    ["Shanghai SVA", "Çin millî takımı"],
+    ["Çinli"],
+    ["Forvet", "Ofansif orta saha"],
+    ["1973 doğumlu"],
+    ["1999 Dünya Kupası'nda yedi golle turnuvanın gol krallığını paylaştı", "FIFA tarafından yüzyılın kadın futbolcusu seçildi", "Çin'in 'Çelik Güller' lakaplı takımının yıldızlarındandı", "Tekniği ve uzaktan şutlarıyla öne çıktı"]
+  ),
+  f(
+    475,
+    "Formiga",
+    ["formiga", "miraildes maciel mota"],
+    ["Paris Saint-Germain", "São Paulo", "Brezilya millî takımı"],
+    ["Brezilyalı"],
+    ["Orta saha", "Ön libero"],
+    ["1978 doğumlu"],
+    ["Yedi FIFA Kadınlar Dünya Kupası'nda oynayan tek futbolcudur", "Brezilya ile iki Olimpiyat gümüş madalyası kazandı", "26 yıl süren millî takım kariyeriyle tanındı", "Dayanıklılığı ve top kapmasıyla öne çıktı"]
+  ),
+  f(
+    476,
+    "Kristine Lilly",
+    ["kristine lilly", "lilly"],
+    ["Boston Breakers", "Washington Freedom", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Forvet", "Kanat"],
+    ["1971 doğumlu"],
+    ["ABD ile iki Dünya Kupası kazandı", "Beş Dünya Kupası turnuvasında oynadı", "Uzun yıllar millî takımda forma giydi", "Hücum koşuları ve dayanıklılığıyla bilinir"]
+  ),
+  f(
+    477,
+    "Julie Foudy",
+    ["julie foudy", "foudy"],
+    ["San Diego Spirit", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Orta saha", "Merkez orta saha"],
+    ["1971 doğumlu"],
+    ["ABD ile iki Dünya Kupası ve iki Olimpiyat altını kazandı", "1999 Dünya Kupası şampiyonu kadronun kaptanlarındandı", "Sahadaki liderliğiyle tanındı", "Top dağıtımı ve mücadele gücüyle öne çıktı"]
+  ),
+  f(
+    478,
+    "Caroline Seger",
+    ["caroline seger", "seger"],
+    ["FC Rosengård", "Olympique Lyonnais", "Paris Saint-Germain", "İsveç millî takımı"],
+    ["İsveçli"],
+    ["Orta saha", "Merkez orta saha"],
+    ["1985 doğumlu"],
+    ["Uzun yıllar İsveç millî takımının kaptanlığını yaptı", "Beş Dünya Kupası turnuvasında forma giydi", "İsveç ile 2016 Olimpiyat gümüş madalyasını kazandı", "Pas kalitesi ve oyun liderliğiyle bilinir"]
+  ),
+  f(
+    479,
+    "Nadine Angerer",
+    ["nadine angerer", "angerer"],
+    ["1. FFC Frankfurt", "Portland Thorns", "Almanya millî takımı"],
+    ["Alman"],
+    ["Kaleci"],
+    ["1978 doğumlu"],
+    ["Almanya 2007 Dünya Kupası'nı onun kalesinde gol yemeden kazandı", "2013 FIFA yılın kadın futbolcusu seçilen ilk kalecidir", "İki Dünya Kupası kazandı", "Penaltı kurtarışları ve refleksleriyle tanındı"]
+  ),
+  f(
+    480,
+    "Kelly Smith",
+    ["kelly smith", "smith"],
+    ["Arsenal", "Boston Breakers", "İngiltere millî takımı"],
+    ["İngiliz"],
+    ["Forvet", "Forvet arkası"],
+    ["1978 doğumlu"],
+    ["Arsenal ile UEFA Kadınlar Şampiyonlar Ligi kazandı", "İngiltere'nin en etkili hücum oyuncularından biri oldu", "2009 Avrupa Şampiyonası'nda final oynadı", "Tekniği ve iki ayağını da kullanabilmesiyle bilinir"]
+  ),
+  f(
+    481,
+    "Lotta Schelin",
+    ["lotta schelin", "schelin"],
+    ["Göteborg", "Olympique Lyonnais", "FC Rosengård", "İsveç millî takımı"],
+    ["İsveçli"],
+    ["Forvet", "Santrfor"],
+    ["1984 doğumlu"],
+    ["İsveç'in 88 golle rekor millî takım golcüsüdür", "Lyon ile üç UEFA Kadınlar Şampiyonlar Ligi kazandı", "2013 Avrupa Şampiyonası'nda gol kraliçesi oldu", "Hızı ve bitiriciliğiyle tanındı"]
+  ),
+  f(
+    482,
+    "Hanna Ljungberg",
+    ["hanna ljungberg", "ljungberg"],
+    ["Umeå IK", "İsveç millî takımı"],
+    ["İsveçli"],
+    ["Forvet", "Santrfor"],
+    ["1979 doğumlu"],
+    ["Umeå IK ile İsveç'te birçok şampiyonluk yaşadı", "2003 Dünya Kupası'nda İsveç ile finale çıktı", "İsveç millî takımı için 72 gol attı", "Ceza sahası içindeki hareketliliğiyle bilinir"]
+  ),
+  f(
+    483,
+    "Bente Nordby",
+    ["bente nordby", "nordby"],
+    ["Kolbotn", "Stabæk", "Norveç millî takımı"],
+    ["Norveçli"],
+    ["Kaleci"],
+    ["1974 doğumlu"],
+    ["Norveç ile 1995 Dünya Kupası'nı kazandı", "Dört Dünya Kupası turnuvasında kaleyi korudu", "2000 Olimpiyatları'nda altın madalya aldı", "Çizgi üzerindeki refleksleriyle tanındı"]
+  ),
+  f(
+    484,
+    "Sophie Schmidt",
+    ["sophie schmidt", "schmidt"],
+    ["Portland Thorns", "Houston Dash", "Kanada millî takımı"],
+    ["Kanadalı"],
+    ["Orta saha", "Merkez orta saha"],
+    ["1988 doğumlu"],
+    ["Kanada ile 2012 Olimpiyat bronzu ve 2021 Olimpiyat altını kazandı", "Beş Dünya Kupası turnuvasında oynadı", "Millî takımda uzun yıllar görev aldı", "Pas bağlantıları ve çalışkanlığıyla öne çıktı"]
+  ),
+  f(
+    485,
+    "Christie Pearce",
+    ["christie pearce", "christie rampone", "rampone"],
+    ["New York Power", "Sky Blue FC", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Defans", "Stoper"],
+    ["1975 doğumlu"],
+    ["ABD ile beş Dünya Kupası turnuvasında oynadı", "Üç Olimpiyat altın madalyası kazandı", "2015 Dünya Kupası'nı kazanan kadroda yer aldı", "Savunma liderliğiyle tanındı"]
+  ),
+  f(
+    486,
+    "Becky Sauerbrunn",
+    ["becky sauerbrunn", "sauerbrunn"],
+    ["Portland Thorns", "Utah Royals", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Defans", "Stoper"],
+    ["1985 doğumlu"],
+    ["ABD ile 2015 ve 2019 Dünya Kupalarını kazandı", "2012 Olimpiyat şampiyonudur", "Millî takımda kaptanlık yaptı", "Pozisyon alma ve sakin savunmasıyla bilinir"]
+  ),
+  f(
+    487,
+    "Tobin Heath",
+    ["tobin heath", "heath"],
+    ["Portland Thorns", "Manchester United", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Kanat", "Forvet"],
+    ["1988 doğumlu"],
+    ["ABD ile iki Dünya Kupası ve iki Olimpiyat altını kazandı", "2015 ve 2019 Dünya Kupası şampiyonudur", "Bire birde adam geçme becerisiyle tanındı", "Tekniği ve duran toplarıyla öne çıktı"]
+  ),
+  f(
+    488,
+    "Lauren Holiday",
+    ["lauren holiday", "lauren cheney", "cheney"],
+    ["FC Kansas City", "Boston Breakers", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Orta saha", "Forvet"],
+    ["1987 doğumlu"],
+    ["ABD ile 2012 Olimpiyatları ve 2015 Dünya Kupası'nı kazandı", "2015 Dünya Kupası finalinde gol attı", "Kulüp futbolunda FC Kansas City ile öne çıktı", "Çok yönlü hücum oyunuyla bilinir"]
+  ),
+  f(
+    489,
+    "Shannon Boxx",
+    ["shannon boxx", "boxx"],
+    ["Saint Louis Athletica", "Los Angeles Sol", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Orta saha", "Ön libero"],
+    ["1977 doğumlu"],
+    ["2004, 2008 ve 2012 Olimpiyatlarında altın madalya kazandı", "ABD ile 2015 Dünya Kupası'nı kazandı", "Savunma ve hücumu birbirine bağladı", "Top kapma ve mücadele gücüyle tanındı"]
+  ),
+  f(
+    490,
+    "Sissi",
+    ["sissi", "sisleide do amor lima"],
+    ["Palmeiras", "São Paulo", "Brezilya millî takımı"],
+    ["Brezilyalı"],
+    ["Ofansif orta saha", "Forvet"],
+    ["1967 doğumlu"],
+    ["1999 Dünya Kupası'nda yedi golle turnuvanın gol krallığını paylaştı", "Brezilya ile 1999 Dünya Kupası'nda üçüncü oldu", "Serbest vuruşlarıyla tanındı", "1990'ların Brezilya hücum hattının yıldızlarındandı"]
+  ),
+  f(
+    491,
+    "Brandi Chastain",
+    ["brandi chastain", "chastain"],
+    ["San Jose CyberRays", "FC Gold Pride", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Defans", "Orta saha"],
+    ["1968 doğumlu"],
+    ["1999 Dünya Kupası finalinde penaltı vuruşuyla kupayı getirdi", "ABD ile iki Dünya Kupası ve 1996 Olimpiyat altını kazandı", "1999 finalindeki gol sevinciyle futbol tarihine geçti", "Savunmanın yanında hücumda da görev yaptı"]
+  ),
+  f(
+    492,
+    "Tiffeny Milbrett",
+    ["tiffeny milbrett", "milbrett"],
+    ["New York Power", "Vancouver Whitecaps", "ABD millî takımı"],
+    ["Amerikalı"],
+    ["Forvet", "Kanat"],
+    ["1972 doğumlu"],
+    ["ABD ile 1996 Olimpiyatları'nı ve 1999 Dünya Kupası'nı kazandı", "Millî takım kariyerini 100 golle tamamladı", "1996 Olimpiyat finalinde altın madalyayı getiren golü attı", "Hızlı ve direkt hücumlarıyla tanındı"]
+  ),
+  f(
+    493,
+    "Dagny Mellgren",
+    ["dagny mellgren", "mellgren"],
+    ["Carolina Courage", "Norveç millî takımı"],
+    ["Norveçli"],
+    ["Forvet", "Santrfor"],
+    ["1978 doğumlu"],
+    ["Norveç ile 1995 Dünya Kupası'nı kazandı", "2000 Olimpiyat finalinde altın golü attı", "Carolina Courage ile WUSA şampiyonu oldu", "Ceza sahasındaki bitiriciliğiyle öne çıktı"]
+  ),
+  f(
+    494,
+    "Nilla Fischer",
+    ["nilla fischer", "fischer"],
+    ["Linköpings FC", "VfL Wolfsburg", "İsveç millî takımı"],
+    ["İsveçli"],
+    ["Defans", "Stoper"],
+    ["1984 doğumlu"],
+    ["İsveç ile 2011 Dünya Kupası bronzu ve 2016 Olimpiyat gümüşü kazandı", "VfL Wolfsburg ile UEFA Kadınlar Şampiyonlar Ligi şampiyonu oldu", "2013 Avrupa Şampiyonası'nda üç gol attı", "Hava topları ve duran toplardaki etkinliğiyle bilinir"]
+  ),
+  f(
+    495,
+    "Laura Georges",
+    ["laura georges", "georges"],
+    ["Paris Saint-Germain", "Olympique Lyonnais", "Fransa millî takımı"],
+    ["Fransız"],
+    ["Defans", "Stoper"],
+    ["1984 doğumlu"],
+    ["Lyon ile UEFA Kadınlar Şampiyonlar Ligi kazandı", "Fransa'yı 2003-2017 arasında temsil etti", "Savunmada hava toplarındaki gücüyle öne çıktı", "Fransa millî takımında kaptanlık yaptı"]
+  ),
+  f(
+    496,
+    "Camille Abily",
+    ["camille abily", "abily"],
+    ["Olympique Lyonnais", "Paris Saint-Germain", "Fransa millî takımı"],
+    ["Fransız"],
+    ["Orta saha", "Ofansif orta saha"],
+    ["1984 doğumlu"],
+    ["Lyon ile beş UEFA Kadınlar Şampiyonlar Ligi kazandı", "Fransa'yı 2003-2017 arasında temsil etti", "Pasları ve oyun kuruculuğuyla öne çıktı", "Orta sahadan skor katkısı verdi"]
+  ),
+  f(
+    497,
+    "Karen Carney",
+    ["karen carney", "carney"],
+    ["Arsenal", "Birmingham City", "Chelsea", "İngiltere millî takımı"],
+    ["İngiliz"],
+    ["Kanat", "Orta saha"],
+    ["1987 doğumlu"],
+    ["İngiltere ile 2015 Dünya Kupası bronzu kazandı", "Üç farklı dönemde Chelsea forması giydi", "2017 Avrupa Şampiyonası'nda yarı final oynadı", "Hızlı kanat oyunu ve çalışkanlığıyla tanındı"]
+  ),
+  f(
+    498,
+    "Ellen White",
+    ["ellen white", "white"],
+    ["Manchester City", "Birmingham City", "Arsenal", "İngiltere millî takımı"],
+    ["İngiliz"],
+    ["Forvet", "Santrfor"],
+    ["1989 doğumlu"],
+    ["İngiltere ile EURO 2022 şampiyonu oldu", "Millî takım kariyerini İngiltere'nin en golcü oyuncusu olarak tamamladı", "2019 Dünya Kupası'nda altı gol attı", "Ceza sahası koşuları ve bitiriciliğiyle bilinir"]
+  ),
+  f(
+    499,
+    "Fara Williams",
+    ["fara williams", "williams"],
+    ["Everton", "Liverpool", "Reading", "İngiltere millî takımı"],
+    ["İngiliz"],
+    ["Orta saha", "Merkez orta saha"],
+    ["1984 doğumlu"],
+    ["İngiltere ile 2015 Dünya Kupası bronzu kazandı", "İngiltere'nin en fazla millî maça çıkan oyuncularından biridir", "2012 Olimpiyatları'nda Büyük Britanya adına oynadı", "Duran topları ve uzun paslarıyla tanındı"]
+  ),
+  f(
+    500,
+    "Aya Miyama",
+    ["aya miyama", "miyama"],
+    ["Okayama Yunogo Belle", "Japonya millî takımı"],
+    ["Japon"],
+    ["Orta saha", "Kanat"],
+    ["1985 doğumlu"],
+    ["Japonya ile 2011 Dünya Kupası'nı kazandı", "2011 finalinde ABD'ye karşı gol attı", "Japonya'nın kaptanlığını yaptı", "Sol ayağı ve duran toplarıyla öne çıktı"]
+  ),
 ];
+
+restoreNaturalAliases(footballers, {
+  171: ["silva"],
+  198: ["thuram"],
+  262: ["silva"],
+  283: ["cole"],
+  290: ["cole"],
+  371: ["thuram"],
+  407: ["suat"],
+  436: ["suat"],
+});

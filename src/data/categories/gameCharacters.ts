@@ -1,8 +1,9 @@
 import type { GuessItem } from "../../types/game";
+import { restoreNaturalAliases } from "./restoreNaturalAliases";
 
 type GameCharacterTag =
   | "game:rpgSoulslike"
-  | "game:nintendoPlatform"
+  | "game:console"
   | "game:horror"
   | "game:fpsAction"
   | "game:openWorld"
@@ -11,15 +12,45 @@ type GameCharacterTag =
   | "game:strategyMoba"
   | "game:adventureStory";
 
+// Curated additions have an explicit primary sub-mode so counts stay predictable.
+const getCuratedSubModeTag = (id: number): GameCharacterTag | undefined => {
+  if (id >= 1411 && id <= 1420) return "game:rpgSoulslike";
+  if (id >= 1421 && id <= 1430) return "game:console";
+  if (id >= 1431 && id <= 1440) return "game:horror";
+  if (id >= 1441 && id <= 1450) return "game:fpsAction";
+  if (id >= 1451 && id <= 1460) return "game:openWorld";
+  if (id >= 1461 && id <= 1470) return "game:indie";
+  if (id >= 1471 && id <= 1480) return "game:fighting";
+  if (id >= 1481 && id <= 1490) return "game:strategyMoba";
+  if (id >= 1491 && id <= 1500) return "game:adventureStory";
+  if (id >= 1501 && id <= 1514) return "game:console";
+  if (id >= 1515 && id <= 1545) return "game:horror";
+  if (id >= 1546 && id <= 1576) return "game:fighting";
+  if (id >= 1577 && id <= 1610) return "game:strategyMoba";
+  if (id >= 1611 && id <= 1646) return "game:openWorld";
+  if (id >= 1647 && id <= 1683) return "game:indie";
+  return undefined;
+};
+
 const uniqueTags = (tags: GameCharacterTag[]) => Array.from(new Set(tags));
 
-const includesAny = (text: string, keywords: string[]) => {
-  const normalizedText = text.toLocaleLowerCase("tr-TR");
+const normalizeTagText = (text: string) => text.toLocaleLowerCase("tr-TR");
+const normalizedKeywordCache = new Map<string, string>();
 
-  return keywords.some((keyword) =>
-    normalizedText.includes(keyword.toLocaleLowerCase("tr-TR"))
-  );
+const normalizeKeyword = (keyword: string) => {
+  const cachedKeyword = normalizedKeywordCache.get(keyword);
+
+  if (cachedKeyword !== undefined) {
+    return cachedKeyword;
+  }
+
+  const normalizedKeyword = normalizeTagText(keyword);
+  normalizedKeywordCache.set(keyword, normalizedKeyword);
+  return normalizedKeyword;
 };
+
+const includesAny = (normalizedText: string, keywords: string[]) =>
+  keywords.some((keyword) => normalizedText.includes(normalizeKeyword(keyword)));
 
 const createGameCharacterTags = (
   game: string[],
@@ -27,7 +58,9 @@ const createGameCharacterTags = (
   world: string[],
   features: string[]
 ): GameCharacterTag[] => {
-  const combinedText = [...game, ...appearance, ...world, ...features].join(" ");
+  const combinedText = normalizeTagText(
+    [...game, ...appearance, ...world, ...features].join(" ")
+  );
   const tags: GameCharacterTag[] = [];
 
   if (
@@ -53,22 +86,42 @@ const createGameCharacterTags = (
   if (
     includesAny(combinedText, [
       "nintendo",
-      "platform",
+      "playstation",
+      "ps1",
+      "ps2",
+      "ps3",
+      "ps4",
+      "ps5",
+      "xbox",
+      "sega",
       "mario",
       "zelda",
       "hyrule",
       "mantar krallığı",
-      "metroid",
       "kirby",
       "pokemon",
       "pokémon",
       "donkey kong",
       "sonic",
-      "crash",
+      "crash bandicoot",
       "spyro",
+      "animal crossing",
+      "splatoon",
+      "halo",
+      "gears of war",
+      "forza",
+      "god of war",
+      "uncharted",
+      "ratchet",
+      "jak and daxter",
+      "sly cooper",
+      "astro bot",
+      "banjo-kazooie",
+      "conker",
+      "fable",
     ])
   ) {
-    tags.push("game:nintendoPlatform");
+    tags.push("game:console");
   }
 
   if (
@@ -203,15 +256,20 @@ const createGameCharacter = (
   game: string[],
   appearance: string[],
   world: string[],
-  features: string[]
+  features: string[],
+  primarySubModeTag?: GameCharacterTag
 ): GuessItem => {
+  const curatedSubModeTag = primarySubModeTag ?? getCuratedSubModeTag(id);
+
   return {
     id,
     mode: "gameCharacter",
     modeLabel: "Oyun Karakteri",
     name,
     answers,
-    tags: createGameCharacterTags(game, appearance, world, features),
+    tags: curatedSubModeTag
+      ? [curatedSubModeTag]
+      : createGameCharacterTags(game, appearance, world, features),
     hintGroups: [
       {
         key: "game",
@@ -236,6 +294,250 @@ const createGameCharacter = (
     ],
   };
 };
+
+type CuratedGameCharacterAddition = {
+  tag: GameCharacterTag;
+  name: string;
+  answers: string[];
+  game: string[];
+  appearance: string[];
+  world: string[];
+  clues: string[];
+};
+
+const curatedGameCharacter = (
+  tag: GameCharacterTag,
+  name: string,
+  game: string,
+  appearance: string,
+  world: string,
+  clueOne: string,
+  clueTwo: string,
+  aliases: string[] = []
+): CuratedGameCharacterAddition => ({
+  tag,
+  name,
+  answers: [name.toLocaleLowerCase("tr-TR"), ...aliases],
+  game: [game],
+  appearance: [appearance],
+  world: [world],
+  clues: [clueOne, clueTwo],
+});
+
+const curatedGameCharacterAdditions: CuratedGameCharacterAddition[] = [
+  // Konsol ekosistemlerinin bilinen karakterleri: +14
+  curatedGameCharacter("game:console", "King K. Rool", "Donkey Kong Country", "Taçlı timsah kral", "Kremling Krew", "Donkey Kong'un baş düşmanıdır.", "İlk oyunun finalinde taç fırlatır ve top güllelerinden kaçarak onu alt etmek gerekir."),
+  curatedGameCharacter("game:console", "Spike", "Ape Escape", "Kırmızı şortlu, mavi şapkalı çocuk", "Ape Escape adaları", "Zaman yolculuğuna çıkan maymunları yakalar.", "Maymunları toplamak için ağ ve aletler kullanır."),
+  curatedGameCharacter("game:console", "Coco Bandicoot", "Crash Bandicoot", "Sarı saçlı bilim meraklısı", "N. Sanity Island", "Crash'in küçük kız kardeşidir.", "Teknoloji ve araç kullanmada ustadır."),
+  curatedGameCharacter("game:console", "Dr. Neo Cortex", "Crash Bandicoot", "Büyük kafalı, sarı tenli bilim insanı", "Wumpa Adaları", "Crash'i yaratan çılgın doktordur.", "Alnında büyük bir N harfi bulunur."),
+  curatedGameCharacter("game:console", "Metal Sonic", "Sonic the Hedgehog", "Mavi metalik kirpi robot", "Dr. Eggman'ın makineleri", "Sonic'in robot kopyasıdır.", "Sonic'le hız yarışına girer."),
+  curatedGameCharacter("game:console", "Bubsy", "Accolade'in 1993 çıkışlı platform oyunu", "Turuncu tüylü, beyaz tişörtlü vaşak", "Yün yumaklarını çalan Woolies", "Yün yumaklarını toplamayı sever.", "Konsollarda 90'larda ün kazanan platform kahramanıdır."),
+  curatedGameCharacter("game:console", "Croc", "Argonaut Games'in 1997 yapımı 3D platform oyunu", "Yeşil timsah, sırt çantası ve sarı sırt plakaları", "Gobbos Adaları", "Gobbos adlı küçük canlıları kurtarır.", "Konsol oyunlarının 3D maskot karakterlerindendir."),
+  curatedGameCharacter("game:console", "Gex", "Crystal Dynamics'in 90'lardaki platform serisi", "Güneş gözlüklü gecko", "Televizyon kanalları", "Televizyon ekranlarının içine girer.", "İlk oyunları konsollarda yayımlanmış bir maskottur."),
+  curatedGameCharacter("game:console", "Earthworm Jim", "Shiny Entertainment'ın 1994 yapımı platform oyunu", "Uzay kıyafetli solucan", "Galaxy of Gold", "Bir süper kahraman kıyafeti giyer.", "90'ların konsol oyunlarıyla tanınan bir karakterdir."),
+  curatedGameCharacter("game:console", "Abe", "Oddworld Inhabitants'ın 1997 yapımı oyunu", "Yeşil Mudokon, dikişli dudaklar", "Oddworld", "RuptureFarms'ta işçi olarak çalışır.", "PlayStation döneminin hikâye odaklı oyunlarından tanınır."),
+  curatedGameCharacter("game:console", "Sir Daniel Fortesque", "MediEvil", "Tek gözlü iskelet şövalye", "Gallowmere", "Ölümden dönen beceriksiz bir kahramandır.", "PlayStation'ın klasik oyun kahramanlarındandır."),
+  curatedGameCharacter("game:console", "Tomba", "Whoopee Camp'in 1997 yapımı platform oyunu", "Pembe saçlı, kürklü bileklikli genç", "Tropik adalar", "Yaban domuzlarının çaldığı bileziğini arar.", "İlk oyunu PlayStation konsolunda yayımlandı."),
+  curatedGameCharacter("game:console", "PaRappa", "NanaOn-Sha'nın 1996 yapımı ritim oyunu", "Turuncu bere takan çizgi köpek", "Soğan başlı ustanın dojosu", "Ritim tutarak rap yapar.", "PlayStation'da çıkış yapan ritim oyununun kahramanıdır."),
+  curatedGameCharacter("game:console", "Astro Bot", "Team Asobi'nin 2024 yapımı platform oyunu", "Mavi gözlü küçük beyaz robot", "PlayStation dünyası", "Robot arkadaşlarını kurtarmak için yıldızlara gider.", "PlayStation konsollarının güncel maskot karakteridir."),
+
+  // Korku: +31
+  curatedGameCharacter("game:horror", "Jack Baker", "Resident Evil 7: Biohazard", "Kot pantolonlu, iri yapılı adam", "Dulvey, Louisiana", "Baker ailesinin reisidir.", "Küf enfeksiyonu ona olağanüstü yenilenme yeteneği kazandırır."),
+  curatedGameCharacter("game:horror", "Alice Angel", "Bendy and the Ink Machine", "Mürekkep lekeli çizgi film meleği", "Joey Drew Studios", "Bendy çizgi filmlerinin kadın karakteridir.", "Mürekkep nehrinin yakınında yaşar."),
+  curatedGameCharacter("game:horror", "The Lady", "Little Nightmares (2017)", "Beyaz maskeli, koyu kimonolu kadın", "The Maw", "The Maw adlı geminin yöneticisidir.", "Six, son karşılaşmalarında ona karşı bir ayna kullanır."),
+  curatedGameCharacter("game:horror", "Huggy Wuggy", "Poppy Playtime", "Mavi tüylü, uzun kollu oyuncak", "Playtime Co. fabrikası", "Oyuncak fabrikasının dev maskotudur.", "Geniş ağzında sivri dişler vardır."),
+  curatedGameCharacter("game:horror", "Mommy Long Legs", "Poppy Playtime: Chapter 2", "Pembe, esnek uzuvlu oyuncak", "Game Station", "Örümceği andıran uzun kolları vardır.", "Fabrika içinde oyunculara oyunlar oynatır."),
+  curatedGameCharacter("game:horror", "Poppy", "Mob Entertainment'ın bölümlü korku oyunu", "Porselen yüzlü kızıl saçlı oyuncak bebek", "Playtime Co. fabrikası", "Playtime Co.’nun 1950’de piyasaya sürdüğü konuşan oyuncak bebektir.", "Cam bir vitrinde kilitli bulunur."),
+  curatedGameCharacter("game:horror", "The Ink Demon", "Bendy and the Ink Machine", "Siyah mürekkepten boynuzlu yaratık", "Joey Drew Studios", "Bendy karakterinin korkutucu biçimidir.", "Mürekkep kaplı stüdyoda sessizce dolaşır."),
+  curatedGameCharacter("game:horror", "Eddie Gluskin", "Outlast: Whistleblower", "Düğün kıyafetleri giyen hasta adam", "Mount Massive Asylum", "Kendine 'Gelin Damat' der.", "Kurbanlarını düğün temalı bir takıntıyla kovalar."),
+  curatedGameCharacter("game:horror", "Mia Winters", "Resident Evil 7: Biohazard", "Sarı saçlı, sade kıyafetli kadın", "Louisiana'daki terk edilmiş çiftlik evi", "Ethan'a kaybolduğunu söyleyen bir video mesajı gönderir.", "Ethan onu ararken evdeki tehlikeli aileyle karşılaşır."),
+  curatedGameCharacter("game:horror", "Alexander of Brennenburg", "Amnesia: The Dark Descent", "Solgun, soylu görünümlü adam", "Brennenburg Şatosu", "Başka bir dünyadan geldiğini söyler.", "Daniel'den gölgeye karşı yardım ister."),
+  curatedGameCharacter("game:horror", "Simon Jarrett", "SOMA", "Sıradan kıyafetli Kanadalı adam", "PATHOS-II sualtı tesisi", "Beyin taraması deneyine katılır.", "İnsan bilinci ve kopyalarıyla ilgili bir gerçekle yüzleşir."),
+  curatedGameCharacter("game:horror", "Catherine Chun", "SOMA", "Kısa saçlı bilim insanı", "PATHOS-II araştırma tesisi", "Simon'a sualtı istasyonunda rehberlik eder.", "İnsan bilincini taşıyan ARK projesinde çalışır."),
+  curatedGameCharacter("game:horror", "The Cenobite", "Dead by Daylight", "Siyah deri kıyafetli, başında düzenli çiviler", "Hellraiser'ın Labirenti", "Pinhead adıyla da bilinir.", "Zincirleri ve bulmaca kutusuyla avını yakalar."),
+  curatedGameCharacter("game:horror", "Amanda Ripley", "Alien: Isolation", "Kısa kahverengi saçlı mühendis", "Sevastopol İstasyonu", "Ellen Ripley'nin kızıdır.", "Annesinin kayboluşunun izini sürer."),
+  curatedGameCharacter("game:horror", "Sam Giddings", "Until Dawn", "Kısa sarı saçlı genç kadın", "Blackwood Dağı", "Washington kardeşlerin arkadaş grubundadır.", "Dağdaki kulübede hayatta kalmaya çalışır."),
+  curatedGameCharacter("game:horror", "Mike Munroe", "Until Dawn", "Koyu saçlı genç adam", "Blackwood Dağı", "Jessica ile birlikte dağdaki kulübeye gelir.", "Tehlikeli yaratıkların peşine tek başına düşer."),
+  curatedGameCharacter("game:horror", "Ashley Brown", "Until Dawn", "Gözlüklü, kahverengi saçlı genç kadın", "Blackwood Dağı", "Washington kardeşlerin arkadaş grubundadır.", "Korku ve doğaüstü olaylar arasında seçimler yapar."),
+  curatedGameCharacter("game:horror", "Emily Davis", "Until Dawn", "Uzun koyu saçlı genç kadın", "Blackwood Dağı", "Matt ile dağ tatiline gelir.", "Keskin zekâsıyla tehlikelerden kurtulmaya çalışır."),
+  curatedGameCharacter("game:horror", "Chris Hartley", "Until Dawn", "Kapüşonlu, esprili genç adam", "Blackwood Dağı", "Washington kardeşlerin yakın arkadaşıdır.", "Arkadaşlarını korumak için zor seçimler yapar."),
+  curatedGameCharacter("game:horror", "Josh Washington", "Until Dawn", "Uzun boylu, koyu saçlı genç adam", "Blackwood Dağı", "Washington kardeşlerinin ağabeyidir.", "Arkadaşlarını dağdaki kulübeye davet eder."),
+  curatedGameCharacter("game:horror", "Laura Kearney", "The Quarry", "Kahverengi saçlı kamp danışmanı", "Hackett's Quarry", "Travis ile bir trafik kazası yaşar.", "Kampın kapanış gecesinde hayatta kalmaya çalışır."),
+  curatedGameCharacter("game:horror", "Ryan Erzahler", "The Quarry", "Kapüşonlu, koyu saçlı kamp danışmanı", "Hackett's Quarry", "Korku hikâyelerine meraklıdır.", "Kampta yaşanan gizemli olayların peşine düşer."),
+  curatedGameCharacter("game:horror", "The Dredge", "Dead by Daylight", "Gölge parçalarından oluşan biçimsiz yaratık", "The Withered Isle", "Karanlıkta görünmeden yer değiştirebilir.", "Sisli bir deniz feneriyle bağlantılıdır."),
+  curatedGameCharacter("game:horror", "The Nurse", "Dead by Daylight", "Beyaz hemşire kıyafetli maskeli kadın", "Crotus Prenn Akıl Hastanesi", "Kısa mesafelerde ışınlanabilir.", "Gerçek adı Sally Smithson'dır."),
+  curatedGameCharacter("game:horror", "Ghost Face", "Dead by Daylight", "Siyah pelerinli, beyaz hayalet maskeli katil", "Dead by Daylight sisli diyarı", "Avını takip ederken gizlenebilir.", "Kurbanlarını fotoğraflamaya meraklıdır."),
+  curatedGameCharacter("game:horror", "The Shape", "Dead by Daylight", "Beyaz maskeli, koyu tulumlu adam", "Haddonfield", "Michael Myers'ın lakabıdır.", "Hedefini uzaktan izleyerek gücünü artırır."),
+  curatedGameCharacter("game:horror", "The Trapper", "Dead by Daylight", "Maskeli, iri yapılı tuzakçı", "MacMillan Malikanesi", "Avcı tuzakları yerleştirir.", "Gerçek adı Evan MacMillan'dır."),
+  curatedGameCharacter("game:horror", "The Artist", "Dead by Daylight", "Kuzgunlarla çevrili sanatçı", "Forsaken Boneyard", "Gerçek adı Carmina Mora'dır.", "Kuzgun sürülerini uzaktan gönderebilir."),
+  curatedGameCharacter("game:horror", "CatNap", "Poppy Playtime: Chapter 3", "Mor, uzun kuyruklu kedi oyuncağı", "Playcare", "Kırmızı uyku gazı yayabilir.", "Smiling Critters grubunun üyelerindendir."),
+  curatedGameCharacter("game:horror", "Miss Delight", "Poppy Playtime: Chapter 3", "Öğretmen kıyafetli oyuncak kadın", "Playcare okulu", "Uzun sivri bir cetvel taşır.", "Oyuncuyu okul koridorlarında kovalar."),
+  curatedGameCharacter("game:horror", "The Mimic", "Five Nights at Freddy's: Security Breach - Ruin", "Endüstriyel iskeletli, değişen kostümlü endoskeleton", "Pizzaplex kalıntıları", "Gördüğü kişileri ve kostümleri taklit eder.", "Cassie'yi sesleri taklit ederek yönlendirir."),
+
+  // Dövüş: +31
+  curatedGameCharacter("game:fighting", "Luke Sullivan", "Street Fighter 6", "Sarı saçlı, askeri tişörtlü dövüşçü", "Metro City", "Karışık dövüş sanatları eğitimi almıştır.", "Kollarındaki dövme yıldız motifleri taşır."),
+  curatedGameCharacter("game:fighting", "Lars Alexandersson", "Tekken 6", "Sarı dik saçlı, kırmızı zırhlı asker", "Mishima Zaibatsu çatışması", "Tekken Force'un isyancı birliğine liderlik eder.", "Mishima ailesiyle bağı vardır."),
+  curatedGameCharacter("game:fighting", "Talim", "Soulcalibur II", "Kısa boylu genç kadın, ikiz tonfalar", "Güneydoğu Asya köyleri", "Rüzgârı hissedebilen bir savaşçıdır.", "Köyünü Soul Edge'in etkisinden korumaya çalışır."),
+  curatedGameCharacter("game:fighting", "Ivy Valentine", "Soulcalibur", "Uzun beyaz saçlı, asil kıyafetli kadın", "Londra ve Avrupa", "Kılıcı yılan gibi uzayıp parçalanabilir.", "Soul Edge'in yaratılışının izini sürer."),
+  curatedGameCharacter("game:fighting", "Voldo", "Soulcalibur", "Maskeli, gözleri bağlı akrobat", "Money Pit adlı yeraltı mahzeni", "İki kavisli kılıçla ters pozisyonlarda dövüşür.", "Efendisi Vercci'nin hazinesini korur."),
+  curatedGameCharacter("game:fighting", "Tira", "Soulcalibur III", "Yeşil saçlı, çift kişilikli kadın", "Soulcalibur evreni", "Halka biçimli çelik çark kullanır.", "Ruh hâli değiştikçe dövüş tarzı da değişir."),
+  curatedGameCharacter("game:fighting", "Jin Kisaragi", "BlazBlue", "Sarı saçlı, beyaz üniformalı asker", "Novus Orbis Librarium", "Buz güçlerini kullanır.", "Ragna the Bloodedge'in kardeşidir."),
+  curatedGameCharacter("game:fighting", "Noel Vermillion", "BlazBlue", "Sarı saçlı, askeri şapkalı genç kadın", "Novus Orbis Librarium", "İkiz tabancalarla dövüşür.", "Güçlerinin kökeni Nox Nyctores ile bağlantılıdır."),
+  curatedGameCharacter("game:fighting", "Ragna the Bloodedge", "BlazBlue", "Beyaz saçlı, kırmızı paltolu savaşçı", "Novus Orbis Librarium", "Kolundaki Azure Grimoire ile rakiplerinin gücünü emer.", "Jin ve Saya'nın ağabeyidir."),
+  curatedGameCharacter("game:fighting", "May", "Guilty Gear", "Turuncu saçlı korsan, büyük çapa", "Jellyfish Pirates", "Dev çapasıyla rakiplerine vurur.", "Johnny'nin liderlik ettiği korsan ekibindedir."),
+  curatedGameCharacter("game:fighting", "Ky Kiske", "Guilty Gear", "Sarı saçlı, mavi paltolu şövalye", "Kutsal Düzen Şövalyeleri", "Eski kutsal şövalye düzeninin komutanıdır.", "Yıldırım gücünü kılıcına aktarır."),
+  curatedGameCharacter("game:fighting", "Ramlethal Valentine", "Guilty Gear Xrd", "Beyaz saçlı, iki büyük kılıç taşıyan kadın", "Guilty Gear dünyası", "İlk başta insanlığa düşman olarak gönderilmiştir.", "Kılıçlarını uzaktan kumanda edebilir."),
+  curatedGameCharacter("game:fighting", "Potemkin", "Guilty Gear", "Dev zırhlı asker, metal eldivenler", "Zepp", "Zepp'in güçlü askeri ve güreşçisidir.", "Yakın dövüşte rakibini kavrayıp fırlatır."),
+  curatedGameCharacter("game:fighting", "Haohmaru", "Samurai Shodown", "Beyaz kıyafetli gezgin samuray", "Edo dönemi Japonya'sı", "İri kılıcıyla güçlü ve doğrudan saldırır.", "Sake içmeyi ve dövüşmeyi sever."),
+  curatedGameCharacter("game:fighting", "Nakoruru", "Samurai Shodown", "Mavi giysili Ainu savaşçısı", "Hokkaido doğası", "Mikazuki adlı şahiniyle birlikte savaşır.", "Doğayı korumak için kılıcını çeker."),
+  curatedGameCharacter("game:fighting", "Geese Howard", "Fatal Fury", "Uzun sarı saçlı, beyaz giysili suç patronu", "South Town", "South Town'ın yeraltı dünyasını yönetir.", "Rakibin saldırısını karşılayan teknikleriyle bilinir."),
+  curatedGameCharacter("game:fighting", "Rock Howard", "Garou: Mark of the Wolves", "Sarı saçlı, kırmızı yelekli genç dövüşçü", "South Town", "Geese Howard tarafından büyütülmüştür.", "Terry Bogard onu koruması altına alır."),
+  curatedGameCharacter("game:fighting", "Kasumi", "Dead or Alive", "Siyah saçlı, mor ninjutsu kıyafetli kadın", "Mugen Tenshin klanı", "Hayabusa klanının başına geçmek üzere yetiştirilmiştir.", "Kardeşinin intikamını almak için köyünü terk eder."),
+  curatedGameCharacter("game:fighting", "Rufus", "Street Fighter IV", "İri yapılı, sarı tulumlu dövüşçü", "Amerika Birleşik Devletleri", "Kendini dünyanın en iyi dövüşçüsü ilan eder.", "Hızlı tekmeler ve uzun kombinasyonlar kullanır."),
+  curatedGameCharacter("game:fighting", "Kilik", "Soulcalibur", "Genç dövüşçü, uzun sopa", "Osmantus Tapınağı", "Mızrak benzeri uzun bir bo kullanır.", "Kötü Soul Edge'in etkisine karşı koymaya çalışır."),
+  curatedGameCharacter("game:fighting", "Maxi", "Soulcalibur", "Bandanalı denizci, nunchaku", "Korsan mürettebatı", "Nunchaku ile hızlı, ardışık darbeler vurur.", "Kardeşinin ölümünün intikamını arar."),
+  curatedGameCharacter("game:fighting", "Elena", "Street Fighter III: New Generation", "Uzun örgülü, beyaz kıyafetli dövüşçü", "Kenya", "Capoeira tekniğini kullanır.", "Doğayı ve farklı kültürleri keşfetmeyi sever."),
+  curatedGameCharacter("game:fighting", "Kula Diamond", "The King of Fighters", "Mavi saçlı genç kız", "NESTS organizasyonu", "Buz gücü kullanmak üzere tasarlanmıştır.", "K'yi yakalamak için gönderilen bir klondur."),
+  curatedGameCharacter("game:fighting", "Athena Asamiya", "The King of Fighters", "Mor saçlı idol ve dövüşçü", "Psycho Soldier takımı", "Psişik güçlerini kullanır.", "Sahne hayatıyla dövüş turnuvalarını birleştirir."),
+  curatedGameCharacter("game:fighting", "Leona Heidern", "The King of Fighters", "Mavi saçlı, askeri üniformalı kadın", "Ikari Warriors", "Komutan Heidern'in özel kuvvetlerindedir.", "Orochi kanı yüzünden öfke krizleri yaşayabilir."),
+  curatedGameCharacter("game:fighting", "Orochi", "The King of Fighters '97", "Beyaz saçlı ilahi varlık", "Yasakani, Kusanagi ve Yata klanlarının efsanesi", "Yeryüzünün iradesini temsil eder.", "Kyo, Iori ve Chizuru tarafından mühürlenmiştir."),
+  curatedGameCharacter("game:fighting", "Lili Rochefort", "Tekken 5: Dark Resurrection", "Sarışın, zarif elbiseli genç kadın", "Monako", "Zengin bir petrol şirketi sahibinin kızıdır.", "Bale benzeri hareketlerle dövüşür."),
+  curatedGameCharacter("game:fighting", "Asuka Kazama", "Tekken 5", "Kestane saçlı, okul üniformalı genç kadın", "Osaka", "Kazama tarzı geleneksel dövüş sanatını kullanır.", "Jin Kazama'nın kuzenidir."),
+  curatedGameCharacter("game:fighting", "Sergei Dragunov", "Tekken 5: Dark Resurrection", "Beyaz saçlı, siyah askeri üniformalı adam", "Rus özel kuvvetleri", "Sessizliği nedeniyle 'Beyaz Melek' diye anılır.", "Görev için Devil Gene'in izini sürer."),
+  curatedGameCharacter("game:fighting", "Sagat", "Street Fighter", "Uzun boylu, göğsünde yara izli Muay Thai ustası", "Tayland", "Shoryuken'den kalan büyük bir göğüs yarası taşır.", "Ryu'ya karşı eski bir rekabeti vardır."),
+  curatedGameCharacter("game:fighting", "Balrog", "Street Fighter II", "Boks eldivenli, mavi üniformalı boksör", "Shadaloo", "Shadaloo için çalışan güçlü bir boksördür.", "Street Fighter'ın bazı bölgelerinde M. Bison adı kullanılır."),
+
+  // Strateji / MOBA: +34
+  curatedGameCharacter("game:strategyMoba", "Sett", "League of Legends", "Pembe saçlı, kaslı dövüşçü", "Ionia'nın yeraltı dövüş çukurları", "Noxuslu bir vastaya ile insanın oğludur.", "Dövüş arenasında yükselip patron olur."),
+  curatedGameCharacter("game:strategyMoba", "Rengar", "League of Legends", "Beyaz yeleli kedi benzeri avcı", "Shurima'nın Kumbaran ormanları", "En tehlikeli avları takip ederek ün kazanır.", "Rakiplerine sıçrayıp pençeleriyle saldırır."),
+  curatedGameCharacter("game:strategyMoba", "Kayn", "League of Legends", "Mavi saçlı gölge suikastçı", "Noxus ve Ionia", "Rhaast adlı yaşayan bir Darkin orağı taşır.", "Zamanla gölge suikastçısı ya da Darkin biçimine dönüşür."),
+  curatedGameCharacter("game:strategyMoba", "Sona", "League of Legends", "Mavi saçlı müzisyen, büyülü etwahl", "Demacia", "Konuşmadan etwahl adlı çalgısıyla iletişim kurar.", "Müziğiyle takım arkadaşlarını iyileştirir ve güçlendirir."),
+  curatedGameCharacter("game:strategyMoba", "Jhin", "League of Legends", "Maskeli, beyaz giysili keskin nişancı", "Ionia", "Her şeyi sanatsal bir performans gibi görür.", "Silahı Whisper dört atışlık bir şarjör taşır."),
+  curatedGameCharacter("game:strategyMoba", "Syndra", "League of Legends", "Mor saçlı büyücü, etrafında enerji küreleri", "Ionia", "Kontrol edemediği büyülü güce sahiptir.", "Enerji kürelerini rakiplerine fırlatır."),
+  curatedGameCharacter("game:strategyMoba", "Vayne", "League of Legends", "Siyah zırhlı, mor gözlü avcı", "Demacia", "Canavar avlamak için gümüş cıvatalı arbalet taşır.", "Geceleri avlandığı için Gece Avcısı olarak anılır."),
+  curatedGameCharacter("game:strategyMoba", "Gnar", "League of Legends", "Turuncu kürklü küçük yordle", "Freljord", "Öfkelenince dev bir canavara dönüşür.", "Bumerang ve dev kaya fırlatabilir."),
+  curatedGameCharacter("game:strategyMoba", "Irelia", "League of Legends", "Kısa mor saçlı, havada duran bıçaklar", "Ionia", "Hareketlerini dans gibi kullanır.", "Noxus işgaline karşı Ionia'yı savunur."),
+  curatedGameCharacter("game:strategyMoba", "Mordekaiser", "League of Legends", "Dev yeşil hayalet zırh", "Ölüm diyarı Mitna Rachnun", "Ölümden sonra kendi krallığını kurmuştur.", "Rakibini geçici olarak ruh âlemine hapseder."),
+  curatedGameCharacter("game:strategyMoba", "Nami", "League of Legends", "Mavi deniz insanı, büyülü asa", "Marai kabilesinin sualtı dünyası", "Marai halkının gelgit taşıyıcısıdır.", "Dalga ve su büyüleri kullanır."),
+  curatedGameCharacter("game:strategyMoba", "Sniper", "Dota 2", "Tüfekli küçük dağ cini", "Keen halkının dağları", "Kardel Sharpeye adıyla da bilinir.", "Çok uzak mesafeden hedefini vurabilir."),
+  curatedGameCharacter("game:strategyMoba", "Queen of Pain", "Dota 2", "Mavi tenli, kanatlı iblis kadın", "Abyssal diyar", "Akasha adıyla da bilinir.", "Rakiplerini çığlığı ve dalgalarla yaralar."),
+  curatedGameCharacter("game:strategyMoba", "Zeus", "Dota 2", "Beyaz sakallı gök tanrısı", "Gökler ve Olimpos", "Yıldırım tanrısı olarak savaş alanına iner.", "Haritanın her yerindeki düşmanlara yıldırım gönderebilir."),
+  curatedGameCharacter("game:strategyMoba", "Ogre Magi", "Dota 2", "Mavi, iki başlı dev", "Oglodi kabilesi", "Şans eseri güçlü büyüler yapar.", "Büyülerini birden çok kez tetikleyebilir."),
+  curatedGameCharacter("game:strategyMoba", "Puck", "Dota 2", "Küçük mavi peri ejderhası", "Faerie dünyası", "Illusory Orb adlı küreyi takip ederek yer değiştirebilir.", "Kısa süreliğine başka bir boyuta kaybolabilir."),
+  curatedGameCharacter("game:strategyMoba", "Mirana", "Dota 2", "Gümüş saçlı prenses, beyaz kaplan", "Selemene'nin Ay Tapınağı", "Sagan adlı beyaz kaplanına biner.", "Uzak mesafeden yıldızlı bir ok atar."),
+  curatedGameCharacter("game:strategyMoba", "Bristleback", "Dota 2", "Sırtı dikenli, domuz benzeri savaşçı", "The Slom", "Gerçek adı Rigwarl'dır.", "Dikenli sırtını rakiplerine dönerek hasarı azaltır."),
+  curatedGameCharacter("game:strategyMoba", "Tidehunter", "Dota 2", "Dev yeşil deniz canavarı", "Derin deniz ve sahil limanları", "Leviathan adlı deniz yaratığıdır.", "Yere vurup etrafındaki rakipleri sersemletir."),
+  curatedGameCharacter("game:strategyMoba", "Wraith King", "Dota 2", "Altın zırhlı iskelet kral", "Elden Throne", "Ostarion adıyla da bilinir.", "Öldükten sonra yeniden ayağa kalkabilir."),
+  curatedGameCharacter("game:strategyMoba", "Lich", "Dota 2", "Mavi cüppeli buz büyücüsü", "Nothl Realm", "Eski adı Ethreain'dir.", "Zincirleme buz saldırısıyla düşmanlar arasında dolaşır."),
+  curatedGameCharacter("game:strategyMoba", "Warlock", "Dota 2", "Asalı, kapüşonlu büyücü", "Gugran'ın kadim büyü arşivi", "Demnok Lannik adıyla bilinir.", "Bir iblis golemi çağırabilir."),
+  curatedGameCharacter("game:strategyMoba", "Chaos Knight", "Dota 2", "Kırmızı zırhlı kozmik şövalye", "Fundamental düzlemleri", "Çoklu evrenlerdeki en eski varlıklardan biridir.", "Savaş alanında kendisinin kopyalarını yaratır."),
+  curatedGameCharacter("game:strategyMoba", "Tinker", "Dota 2", "Gözlüklü goblin mucit", "Keen halkının laboratuvarları", "Boush adıyla da bilinir.", "Mekanik aygıt ve lazerlerle savaşır."),
+  curatedGameCharacter("game:strategyMoba", "Troll Warlord", "Dota 2", "Turuncu saçlı, baltalı troll", "Troll kabileleri", "Jah'rakal adıyla da bilinir.", "Tek ve çift silah kullanımı arasında geçiş yapar."),
+  curatedGameCharacter("game:strategyMoba", "Shadow Shaman", "Dota 2", "Maskeli, asalı şaman", "Hukumat kabilesi", "Rhasta adıyla da bilinir.", "Rakipleri kurbağaya çevirebilir ve yılan kuleleri çağırır."),
+  curatedGameCharacter("game:strategyMoba", "Enchantress", "Dota 2", "Boynuzlu, ormanla uyumlu centaur", "Hanae'nin ormanları", "Aiushtha adıyla da bilinir.", "Orman yaratıklarını kendi tarafına çekebilir."),
+  curatedGameCharacter("game:strategyMoba", "Rubick", "Dota 2", "Yeşil cüppeli büyücü, maskeli yüz", "Gölge ve büyü çevreleri", "Büyük Büyücü Aghanım'ın oğludur.", "Rakip büyülerini kopyalayabilir."),
+  curatedGameCharacter("game:strategyMoba", "Hoodwink", "Dota 2", "Kapüşonlu, sincap benzeri okçu", "The Greenwreath", "Arbalet ve sihirli ağaç tohumları taşır.", "Ağaçların arasında hızla hareket eder."),
+  curatedGameCharacter("game:strategyMoba", "Slark", "Dota 2", "Mavi tenli, bıçaklı balık adam", "Dark Reef hapishanesi", "Dark Reef'ten kaçmayı başaran tek kişidir.", "Rakiplerinden çeviklik çalar ve kısa süre görünmez olur."),
+  curatedGameCharacter("game:strategyMoba", "Kunkka", "Dota 2", "Amiral üniformalı denizci", "Claddish Donanması", "Ghostship yeteneğiyle hayalet bir gemi çağırır.", "Deniz dalgaları ve hayalet gemiler çağırır."),
+  curatedGameCharacter("game:strategyMoba", "Bane", "Dota 2", "Mor, biçimsiz kâbus varlığı", "Nyctasha'nın rüyaları", "Atropos adıyla da bilinir.", "Rakiplerinin kâbuslarından doğan korkularını kullanır."),
+  curatedGameCharacter("game:strategyMoba", "Legion Commander", "Dota 2", "Kızıl saçlı, kılıçlı komutan", "Stonehall ordusu", "Tresdin adıyla da bilinir.", "Düellolarda kazandığı güçle kalıcı olarak kuvvetlenir."),
+  curatedGameCharacter("game:strategyMoba", "Templar Assassin", "Dota 2", "Başlıklı, mor gözlü keşiş kadın", "Hidden Temple", "Lanaya adıyla da bilinir.", "Psişik bariyerler ve görünmez tuzaklar kurar."),
+
+  // Açık dünya: +36
+  curatedGameCharacter("game:openWorld", "Lydia", "The Elder Scrolls V: Skyrim", "Zırhlı Nord savaşçı kadın", "Whiterun", "Whiterun'un Housecarl'ıdır.", "Ejderdoğan'ın ilk yoldaşlarından biri olur."),
+  curatedGameCharacter("game:openWorld", "Colt Vahn", "Deathloop", "Sakal bırakmış, koyu ceketli suikastçı", "Blackreef Adası", "Aynı günü tekrar tekrar yaşar.", "Adadaki sekiz hedefi tek döngüde ortadan kaldırmaya çalışır."),
+  curatedGameCharacter("game:openWorld", "Goro Takemura", "Cyberpunk 2077", "Eski Arasaka güvenlik görevlisi", "Night City ve Arasaka çevresi", "Eski işvereninden intikam almak için V ile ittifak kurar.", "Japonya'dan Night City'ye gelen deneyimli bir savaşçıdır."),
+  curatedGameCharacter("game:openWorld", "Lord Shimura", "Ghost of Tsushima", "Geleneksel samuray zırhlı yaşlı savaşçı", "Tsushima Adası", "Jin Sakai'nin amcası ve akıl hocasıdır.", "Samuray onur kurallarını Moğol istilasına karşı savunur."),
+  curatedGameCharacter("game:openWorld", "Sole Survivor", "Fallout 4", "Oyuncunun özelleştirdiği Commonwealth sakini", "Vault 111 ve Commonwealth", "Vault 111'de kriyojenik uykudan uyanır.", "Kaybolan oğlunu bulmak için harap Boston'ı dolaşır."),
+  curatedGameCharacter("game:openWorld", "Dogmeat", "Fallout 4", "Kahverengi Alman çoban köpeği", "Commonwealth", "Sole Survivor'a yolculuğunda eşlik eder.", "Eşya getirebilir ve düşmanları oyalayabilir."),
+  curatedGameCharacter("game:openWorld", "Piper Wright", "Fallout 4", "Kızıl saçlı gazeteci, uzun palto", "Diamond City", "Publick Occurrences gazetesini yayımlar.", "Kardeşi Nat ile Diamond City'de yaşar."),
+  curatedGameCharacter("game:openWorld", "The Courier", "Fallout: New Vegas", "Oyuncunun belirlediği Mojave kuryesi", "Mojave Çölü", "Başından vurulduktan sonra hayatta kalır.", "Platin çipi New Vegas'a ulaştırmaya çalışır."),
+  curatedGameCharacter("game:openWorld", "Sylens", "Horizon Zero Dawn", "Uzun saçlı, gizemli gezgin", "Amerika'nın makine istilasına uğramış geleceği", "Kadim dünya teknolojisini araştırır.", "Aloy ile uzaktan iletişim kurar ve bilgi saklar."),
+  curatedGameCharacter("game:openWorld", "Erend", "Horizon Zero Dawn", "İri yapılı Oseram savaşçısı", "Meridian ve Carja toprakları", "Carja kralının güvenlik görevlisidir.", "Kız kardeşi Ersa'nın izini Aloy ile sürer."),
+  curatedGameCharacter("game:openWorld", "Varl", "Horizon Zero Dawn", "Nora savaşçısı, mavi yüz boyası", "Nora toprakları", "Vala'nın erkek kardeşidir.", "Nora kabilesi ile Aloy arasında köprü kurar."),
+  curatedGameCharacter("game:openWorld", "Rost", "Horizon Zero Dawn", "Sakallı Nora avcısı", "Nora kabilesinin kutsal toprakları", "Aloy'u çocukluğundan itibaren yetiştirir.", "Nora kabilesinden sürgün edilmiştir."),
+  curatedGameCharacter("game:openWorld", "Lamar Davis", "Grand Theft Auto V", "Yeşil gömlekli, sokak tarzı adam", "Los Santos", "Franklin'in çocukluk arkadaşıdır.", "Fame or Shame yarışmasını sabote eder."),
+  curatedGameCharacter("game:openWorld", "Lester Crest", "Grand Theft Auto V", "Gözlüklü, baston kullanan planlayıcı", "Los Santos", "Michael, Franklin ve Trevor'ın soygunlarını planlar.", "Bilgisayar korsanlığı ve gözetimde uzmandır."),
+  curatedGameCharacter("game:openWorld", "Catalina", "Grand Theft Auto III", "Kısa koyu saçlı suç lideri", "Liberty City", "Claude'u soygun sırasında vurup terk eder.", "Kolombiyalı kartelle birlikte çalışır."),
+  curatedGameCharacter("game:openWorld", "Claude", "Grand Theft Auto III", "Sessiz, kahverengi ceketli suçlu", "Liberty City", "Catalina tarafından ihanete uğrar.", "İşaret dili dışında konuşmaz."),
+  curatedGameCharacter("game:openWorld", "Charles Smith", "Red Dead Redemption 2", "Uzun saçlı, güçlü izci", "Van der Linde çetesi", "Çetenin iz sürme ve avcılık uzmanıdır.", "Kızılderili ve Afro-Amerikan kökenlidir."),
+  curatedGameCharacter("game:openWorld", "Javier Escuella", "Red Dead Redemption 2", "Bıyıklı Meksikalı haydut", "Van der Linde çetesi", "Eski bir Meksikalı devrimcidir.", "Gitar çalar ve çeteye sadakat gösterir."),
+  curatedGameCharacter("game:openWorld", "Basim Ibn Ishaq", "Assassin's Creed Mirage", "Kapüşonlu suikastçı kıyafeti", "9. yüzyıl Bağdat'ı", "Gizli Olanlar örgütüne katılır.", "Bağdat sokaklarında geçmişi ve kimliği üzerine bir yolculuk yaşar."),
+  curatedGameCharacter("game:openWorld", "Vesemir", "The Witcher 3: Wild Hunt", "Beyaz sakallı, yaşlı witcher", "Kaer Morhen", "Geralt'ın akıl hocası ve witcher okulunun en yaşlısıdır.", "Kılıç ve canavar bilgisiyle genç witcherları eğitir."),
+  curatedGameCharacter("game:openWorld", "Nick Valentine", "Fallout 4", "Yıpranmış sentetik dedektif", "Diamond City", "Kaybolan insanları bulmakta uzmanlaşmıştır.", "Anılarında eski bir dedektifin izlerini taşır."),
+  curatedGameCharacter("game:openWorld", "Preston Garvey", "Fallout 4", "Kahverengi Minutemen şapkası ve tüfeği", "Commonwealth", "Minutemen'in son üyelerinden biridir.", "Yerleşim yerleri için sık sık yardım ister."),
+  curatedGameCharacter("game:openWorld", "Jason Brody", "Far Cry 3", "Sakallı genç, adada savaşçıya dönüşür", "Rook Adaları", "Arkadaşları korsanlar tarafından kaçırılır.", "Vaas ve Hoyt'un çetelerine karşı direnir."),
+  curatedGameCharacter("game:openWorld", "Kyle Crane", "Dying Light", "Parkurcu ajan, kapüşonlu kıyafet", "Harran şehri", "GRE tarafından gizli bir dosyayı almak için gönderilir.", "Enfekte şehirde çatılardan parkur yapar."),
+  curatedGameCharacter("game:openWorld", "Aiden Caldwell", "Dying Light 2 Stay Human", "Kapüşonlu gezgin, kolunda izler", "Villedor", "Kayıp kız kardeşi Mia'yı arar.", "Parkur ve enfekte güçlerini birlikte kullanır."),
+  curatedGameCharacter("game:openWorld", "Wrench", "Watch Dogs 2", "Maskeli, kapüşonlu hacker", "San Francisco", "DedSec hacker grubunun yaratıcı üyesidir.", "LED maskesiyle duygularını simgeler."),
+  curatedGameCharacter("game:openWorld", "Jimmy Hopkins", "Bully", "Okul üniformalı, kısa kahverengi saçlı genç", "Bullworth Academy", "Yeni okulunda klikler arasındaki çatışmalara karışır.", "Okulun zorbalığına ve otoritesine karşı çıkar."),
+  curatedGameCharacter("game:openWorld", "Sam Porter Bridges", "Death Stranding", "Teslimat ekipmanı ve bebek kapsülü taşıyan kurye", "Birleşik Şehirler", "İzole şehirleri kargo taşıyarak birbirine bağlar.", "BB adlı Bridge Baby ile yolculuk eder."),
+  curatedGameCharacter("game:openWorld", "Fragile", "Death Stranding", "Gri saçlı, siyah kıyafetli kurye", "Knot City'ler arasındaki teslimat yolları", "Şemsiyesini açarak kısa mesafede ışınlanabilir.", "Yağmurda hızla yaşlanmasına rağmen hayatta kalmıştır."),
+  curatedGameCharacter("game:openWorld", "Henry of Skalitz", "Kingdom Come: Deliverance", "Genç köylü, ortaçağ zırhı", "15. yüzyıl Bohemya'sı", "Skalitz'de bir demircinin oğludur.", "Ailesinin ölümünden sonra kılıç öğrenip yolculuğa çıkar."),
+  curatedGameCharacter("game:openWorld", "Ranni the Witch", "Elden Ring", "Dört kollu mavi cadı, geniş şapka", "Liurnia ve Ay'ın karanlık yolu", "Dış tanrıların düzenine karşı kendi kaderini seçer.", "Oyuncuya Ay'ın karanlık yolunda görevler verir."),
+  curatedGameCharacter("game:openWorld", "Mad Max", "Avalanche Studios'un 2015 yapımı açık dünya oyunu", "Deri ceketli, sakallı gezgin", "Wasteland", "Kıyamet sonrası çöllerde hayatta kalır.", "Magnum Opus adlı arabasını Chumbucket ile yapar."),
+  curatedGameCharacter("game:openWorld", "Jack Marston", "Red Dead Redemption", "Kovboy şapkalı genç silahşor", "New Austin ve Nuevo Paraíso", "John ve Abigail Marston'ın oğludur.", "Ailesinin geçmişiyle ve babasının intikamıyla yüzleşir."),
+  curatedGameCharacter("game:openWorld", "Higgs Monaghan", "Death Stranding", "Altın kafatası maskesi takan adam", "UCA dışındaki kıyı kentleri", "Homo Demens grubunun lideridir.", "Sam'in yolculuğunu durdurmaya çalışır."),
+  curatedGameCharacter("game:openWorld", "Deacon St. John", "Days Gone", "Sakal ve deri yelekli motorcu", "Oregon kırsalı", "Eski bir Mongrels motorcu çetesinin üyesidir.", "Kayıp eşi Sarah'nın izini sürer."),
+  curatedGameCharacter("game:openWorld", "Morgan Yu", "Prey", "Oyuncunun seçtiği TranStar araştırmacısı", "Talos I uzay istasyonu", "Typhon adlı uzaylılarla dolu istasyonda uyanır.", "TranStar şirketindeki deneylere katılmıştır."),
+
+  // Bağımsız oyun: +37
+  curatedGameCharacter("game:indie", "Chara", "Undertale", "Kahverengi saçlı, çizgili kazaklı çocuk", "Yeraltı", "Yeraltına düşen ilk insan çocuğudur.", "Oyuncunun seçimleriyle ilişkisi farklı yorumlanır."),
+  curatedGameCharacter("game:indie", "Toriel", "Undertale", "Beyaz kürklü, mor cüppeli keçi kadın", "Harabeler", "İnsan çocuklarına annelik eder.", "Kremalı turta yapmayı sever."),
+  curatedGameCharacter("game:indie", "Undyne", "Undertale", "Tek göz bandı takan mavi balık kadın", "Waterfall", "Canavarların kraliyet muhafızlarının kaptanıdır.", "Mızraklarla saldırır ve insanı yakalamaya çalışır."),
+  curatedGameCharacter("game:indie", "Asgore", "Undertale", "Boynuzlu, büyük keçi kral", "Yeraltı canavar krallığı", "Yeraltındaki canavarların kralıdır.", "Bariyeri yıkmak için insan ruhları toplar."),
+  curatedGameCharacter("game:indie", "Mettaton", "Undertale", "Pembe yüz ekranlı yıldız robot", "Hotland", "Televizyon programları ve yarışmalar sunar.", "Şöhret ve sahne ışıklarını sever."),
+  curatedGameCharacter("game:indie", "Mugman", "Cuphead", "Mavi fincan başlı küçük karakter", "Inkwell Adaları", "Cuphead'in küçük kardeşidir.", "Ruhlarını kurtarmak için şeytanın borçlularıyla savaşır."),
+  curatedGameCharacter("game:indie", "King Dice", "Cuphead", "Zar başlı, mor takım elbiseli adam", "Casino ve Devil's Casino", "Şeytanın sağ koludur.", "Kumar temalı bölüm sonu savaşlarını yönetir."),
+  curatedGameCharacter("game:indie", "Badeline", "Celeste", "Madeline'in mor saçlı gölge kopyası", "Celeste Dağı", "Madeline'in bastırdığı korkularını temsil eder.", "Kaçmaya çalışırken onu dağın yamacında kovalar."),
+  curatedGameCharacter("game:indie", "Abigail", "Stardew Valley", "Mor saçlı, siyah kıyafetli genç kadın", "Pelican Town", "Pierre ve Caroline'ın kızıdır.", "Maceracı olmayı ve maden keşfetmeyi sever."),
+  curatedGameCharacter("game:indie", "Sebastian", "Stardew Valley", "Siyah saçlı, kapüşonlu programcı", "Pelican Town", "Robin'in bodrum katındaki odasında yaşar.", "Motosiklet sürer ve bilgisayar başında çalışır."),
+  curatedGameCharacter("game:indie", "Linus", "Stardew Valley", "Dağınık saçlı, sakallı gezgin", "Pelican Town yakınındaki dağ", "Çadırda yaşar ve doğada yiyecek arar.", "Köy halkının önyargılarıyla karşılaşır."),
+  curatedGameCharacter("game:indie", "Leah", "Stardew Valley", "Kızıl saçlı heykeltıraş", "Pelican Town", "Ormanda bir kulübede yaşar.", "Ahşap ve taşla sanat eserleri yapar."),
+  curatedGameCharacter("game:indie", "Basil", "OMORI", "Sarı saçlı, bitkileri seven çocuk", "Headspace ve Faraway Town", "Fotoğraf albümünde arkadaşlarının anılarını saklar.", "Bitki bakımı ve bahçıvanlıktan hoşlanır."),
+  curatedGameCharacter("game:indie", "King Knight", "Shovel Knight", "Altın zırhlı şövalye, asa ve taç", "Pridemoor Keep", "Taç ve lüks yaşam arzusundadır.", "Küre biçiminde yuvarlanarak saldırır."),
+  curatedGameCharacter("game:indie", "The Crewmate", "Among Us", "Renkli uzay giysili küçük astronot", "The Skeld uzay gemisi", "Görevlerini tamamlamaya çalışan mürettebattadır.", "Aralarındaki Impostor'u bulmaya çalışır."),
+  curatedGameCharacter("game:indie", "The Impostor", "Among Us", "Mürettebat gibi görünen uzaylı", "The Skeld uzay gemisi", "Mürettebatın arasına gizlenir.", "Sabotaj yapar ve astronotları gizlice eler."),
+  curatedGameCharacter("game:indie", "Theo", "Celeste", "Kameralı telefon taşıyan genç adam", "Celeste Dağı", "Madeline ile dağda karşılaşır.", "Sosyal medyaya fotoğraf göndermeyi sever."),
+  curatedGameCharacter("game:indie", "Mr. Oshiro", "Celeste", "Otel görevlisi kıyafetli hayalet", "Celestial Resort", "Terk edilmiş otelin sahibidir.", "Misafir arayışı içinde tesisi bırakmak istemez."),
+  curatedGameCharacter("game:indie", "Asriel Dreemurr", "Undertale", "Beyaz kürklü genç keçi", "Yeraltı ve New Home", "Asgore ile Toriel'in oğludur.", "İnsan çocuğu Chara ile güçlü bir bağ kurar."),
+  curatedGameCharacter("game:indie", "Gaster", "Undertale", "Yüzü çatlak izlerle örtülü gizemli figür", "Yeraltının gizli kayıtları", "Eski kraliyet bilim insanı olduğuna inanılır.", "Oyunda çok nadir ve gizli ipuçlarında görünür."),
+  curatedGameCharacter("game:indie", "Muffet", "Undertale", "Mor saçlı örümcek kadın", "Hotland", "Örümcek fırınında kek ve çay satar.", "Savaşta örümcekleri ve mor ipleri kullanır."),
+  curatedGameCharacter("game:indie", "Alphys", "Undertale", "Sarı pullu, gözlüklü kertenkele bilim insanı", "Hotland", "Kraliyet bilim insanıdır.", "Anime ve Mettaton hayranıdır."),
+  curatedGameCharacter("game:indie", "Monster Kid", "Undertale", "Dişsiz, sarı küçük canavar", "Waterfall", "Undyne'ı kahramanı olarak görür.", "Oyuncuya savaş sırasında hayranlıkla eşlik eder."),
+  curatedGameCharacter("game:indie", "Napstablook", "Undertale", "Yarı saydam beyaz hayalet", "Waterfall yakınındaki ev", "Müzik yapar ve melankolik hissettiğini söyler.", "Yere uzanıp ağlayarak gözyaşlarını yukarı kaldırır."),
+  curatedGameCharacter("game:indie", "Temmie", "Undertale", "Kedi-köpek benzeri mavi saçlı yaratık", "Waterfall'da gizli bir köy", "Kendi adını üçüncü kişi olarak kullanır.", "Üniversiteye gitmek için para biriktirir."),
+  curatedGameCharacter("game:indie", "Penny", "Stardew Valley", "Kızıl saçlı, nazik öğretmen", "Pelican Town", "Çocuklara müzede ders verir.", "Pam ile küçük bir karavanda yaşar."),
+  curatedGameCharacter("game:indie", "Harvey", "Stardew Valley", "Bıyıklı, gözlüklü doktor", "Pelican Town kliniği", "Kasabanın tek doktorudur.", "Uçağa ve radyo ekipmanına ilgi duyar."),
+  curatedGameCharacter("game:indie", "Elliott", "Stardew Valley", "Uzun kızıl saçlı yazar", "Pelican Town sahili", "Deniz kıyısındaki kulübede yaşar.", "Büyük bir roman yazmayı hayal eder."),
+  curatedGameCharacter("game:indie", "Maru", "Stardew Valley", "Kahverengi saçlı genç mucit", "Pelican Town", "Robin ile Demetrius'un kızıdır.", "Robotik, teleskop ve tıbbi araçlarla ilgilenir."),
+  curatedGameCharacter("game:indie", "Emily", "Stardew Valley", "Turkuaz saçlı, renkli giyimli kadın", "Pelican Town", "Haley'nin ablasıdır.", "Saloon'da çalışır ve kıyafet dikmeyi sever."),
+  curatedGameCharacter("game:indie", "Pierre", "Stardew Valley", "Yuvarlak gözlüklü dükkân sahibi", "Pelican Town genel mağazası", "Çiftçilere tohum ve malzeme satar.", "JojaMart ile müşteri rekabeti yaşar."),
+  curatedGameCharacter("game:indie", "Robin", "Stardew Valley", "Kızıl saçlı marangoz", "Pelican Town dağları", "Kasabanın marangoz atölyesini işletir.", "Demetrius'un eşi, Sebastian ve Maru'nun annesidir."),
+  curatedGameCharacter("game:indie", "Marnie", "Stardew Valley", "Kahverengi saçlı çiftlik sahibi", "Pelican Town'ın güneyindeki çiftlik", "Hayvan ve çiftlik malzemeleri satar.", "Shane'in teyzesidir."),
+  curatedGameCharacter("game:indie", "Mayor Lewis", "Stardew Valley", "Mor pantolonlu, bıyıklı yaşlı adam", "Pelican Town belediye binası", "Kasabanın uzun süredir belediye başkanıdır.", "Altın heykelini halktan gizler."),
+  curatedGameCharacter("game:indie", "Pale King", "Hollow Knight", "Küçük beyaz böcek kralı", "Hallownest", "Hallownest'i yönetmiş kadim hükümdardır.", "Void'in gücünü kontrol etmek için Vessel'lar yaratır."),
+  curatedGameCharacter("game:indie", "Mantis Lords", "Hollow Knight", "Üç zarif peygamber devesi savaşçısı", "Mantis Village", "Köylerini ve kabile onurunu korurlar.", "Şövalyeye sırayla hızlı mızrak saldırıları yaparlar."),
+  curatedGameCharacter("game:indie", "Broken Vessel", "Hollow Knight", "Çatlak kabuklu, enfekte böcek şövalye", "Ancient Basin", "Enfeksiyonla dolmuş terk edilmiş bir Vessel'dır.", "Savaş sırasında küçük Lightseeds ortaya çıkar."),
+  // Konsol alt modunu 100 karta tamamlayan Sega ve arcade dönemi karakterleri.
+  curatedGameCharacter("game:console", "Joe Musashi", "Shinobi III: Return of the Ninja Master", "Kırmızı baş bantlı Oboro ninjası", "Oboro klanı ve Neo Zeed çatışması", "Shinobi serisinin usta ninjasıdır.", "Katana, shuriken ve ninjutsu kullanır.", ["shinobi"]),
+  curatedGameCharacter("game:console", "Alex Kidd", "Sega Master System'in klasik platform oyunu", "Büyük kulaklı, kırmızı kıyafetli genç dövüşçü", "Radaxian Krallığı", "Taşları yumruklarıyla kırabilir.", "Janken the Great'i yenmek için taş-kâğıt-makas düellolarına girer."),
+  curatedGameCharacter("game:console", "Beat", "Jet Set Radio", "Turuncu bere takan patenli genç", "Tokyo-to sokakları", "G-Gang adlı patenci ekibinin lideridir.", "Grafiti yaparak sokak çeteleriyle ve polisle mücadele eder."),
+  curatedGameCharacter("game:console", "Ulala", "Space Channel 5", "Turuncu saçlı, pembe kıyafetli muhabir", "Uzay istasyonları ve televizyon stüdyoları", "Space Channel 5 için haber yapan bir uzay muhabiridir.", "Uzaylıların hareketlerini dans ederek taklit eder."),
+  curatedGameCharacter("game:console", "Axel Stone", "Streets of Rage 2", "Beyaz tişörtlü, kırmızı eldivenli dövüşçü", "Wood Oak City sokakları", "Eskiden polis teşkilatında görev yapmıştır.", "Mr. X'in suç örgütüne karşı sokak dövüşü verir."),
+  curatedGameCharacter("game:console", "Blaze Fielding", "Streets of Rage 2", "Kızıl saçlı, mor kıyafetli dövüşçü", "Wood Oak City sokakları", "Eski bir polis memurudur.", "Axel ve arkadaşlarıyla Mr. X'in örgütüne karşı savaşır."),
+  curatedGameCharacter("game:console", "Billy Hatcher", "Sonic Team'in 2003 yapımı platform oyunu", "Mavi tavuk kostümlü çocuk", "Morning Land", "Dev yumurtaları yuvarlayıp büyüterek kullanır.", "Morning Land'i Karga Kralı'ndan kurtarmaya çalışır."),
+  curatedGameCharacter("game:console", "NiGHTS", "Sonic Team'in 1996 yapımı Sega Saturn oyunu", "Mor kıyafetli, uçan rüya gezgini", "Nightopia ve rüyalar", "Claris ve Elliot'ın rüyalarında karşılarına çıkar.", "Rüya dünyasında uçabilir ve döngüler çizerek hız kazanır.", ["nights"]),
+  curatedGameCharacter("game:console", "Gilius-Thunderhead", "Golden Axe", "Baltalı, beyaz sakallı cüce savaşçı", "Yurtle adlı dev kaplumbağanın sırtındaki yol", "Death Adder'ın saldırısında kardeşini kaybetmiştir.", "Düşmanlarına yıldırım büyüsüyle saldırır.", ["gilius thunderhead", "gilius"]),
+  curatedGameCharacter("game:console", "Ax-Battler", "Golden Axe", "Kılıç taşıyan zırhlı barbar", "Yurtle ve Death Adder'ın ordusu", "Annesini Death Adder'ın saldırısında kaybetmiştir.", "Düşman kalabalıklarına volkan büyüsüyle karşılık verir.", ["ax battler"]),
+  curatedGameCharacter("game:console", "Kid Chameleon", "1992 yapımı Sega Genesis platform oyunu", "Kırmızı ceketli, şapkalı genç", "Wild Side oyun salonunun sanal dünyası", "Heady Metal adlı son bölüm düşmanının peşine düşer.", "Bulduğu miğferler onu farklı güçlü karakterlere dönüştürür.", ["casey"]),
+  curatedGameCharacter("game:console", "Vectorman", "BlueSky Software'in 1995 yapımı Sega Genesis oyunu", "Yeşil, küre parçalarından oluşan robot", "Dünya ve uzay çöplüğü", "Dünyayı temizlerken Raster adlı kötü robotla karşılaşır.", "Matkap, bomba ve buggy gibi biçimlere dönüşebilir."),
+  curatedGameCharacter("game:console", "ToeJam", "1991 yapımı Sega Genesis oyunu", "Uzun, kırmızı uzaylı ve altın kolyeli", "Dünya'da kaybolan uzay gemisinin parçaları", "Earl ile birlikte dünyaya düşen uzaylı ikilisinin bir üyesidir.", "Gemilerinin parçalarını bulup Funkotron'a dönmeye çalışır."),
+  curatedGameCharacter("game:console", "Earl", "1991 yapımı Sega Genesis oyunu", "Turuncu, iri yapılı uzaylı ve güneş gözlüklü", "Dünya'da kaybolan uzay gemisinin parçaları", "ToeJam ile birlikte dünyaya düşen uzaylı ikilisinin bir üyesidir.", "Gemilerinin parçalarını toplayarak gezegenden kaçmaya çalışır."),
+  curatedGameCharacter("game:console", "Ecco the Dolphin", "1992 yapımı Sega Genesis macera oyunu", "Alnında sivri çıkıntısı olan gri yunus", "Okyanuslar ve Vortex uzaylılarının dünyası", "Bir fırtına ailesini ve sürüsünü okyanustan alıp götürür.", "Kaybolan yunusları bulmak için denizleri ve zamanı aşar."),
+  curatedGameCharacter("game:console", "Ristar", "1995 yapımı Sega Genesis platform oyunu", "Kolları yıldız biçiminde uzayan yıldız kahraman", "Valdi sistemindeki gezegenler", "Galaksiyi Greedy adlı korsan tirandan kurtarmaya çalışır.", "Uzak nesnelere uzanıp onları yakalamak için kollarını fırlatır."),
+  curatedGameCharacter("game:console", "Amigo", "Sonic Team'in Dreamcast ritim oyunu", "Marakas taşıyan neşeli maymun", "Renkli samba sahneleri", "Bir ritim oyununda müziğe eşlik eder.", "Notalara göre marakaslarını sallayarak puan toplar."),
+];
 
 export const gameCharacters: GuessItem[] = [
 
@@ -302,7 +604,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1007,
     "Niko Bellic",
-    ["niko", "niko bellic", "nico bellic"],
+    ["niko bellic", "nico bellic"],
     ["Açık dünya", "Karanlık ve gerçekçi suç hikayesi", "Fizik motoruyla ünlü"],
     ["Eşofman altı", "Kirli sakal", "Kısa saç", "Doğu Avrupalı görünümü"],
     ["Liberty City", "Amerikan rüyası", "Mafya ve suç dünyası"],
@@ -466,13 +768,13 @@ export const gameCharacters: GuessItem[] = [
     ["Aksiyon RPG", "Açık dünya Soulslike", "Oyun dünyasının en zorlu bosslarından"],
     ["Kanatlı altın miğfer", "Protez altın kol ve bacak", "Uzun katana"],
     ["Aradaki Diyarlar (Lands Between)", "Kızıl Çürüme (Scarlet Rot)"],
-    ["'I am Malenia, Blade of Miquella'", "Hiç yenilmemiş savaşçı", "Su Dansı (Waterfowl Dance) saldırısı"]
+    ["Miquella’nın kılıcı olarak anılır", "Hiç yenilmemiş savaşçı", "Su Dansı (Waterfowl Dance) saldırısı"]
   ),
 
   createGameCharacter(
     1024,
     "V",
-    ["v", "valerie", "vincent"],
+    ["v", "valerie", "vincent cyberpunk", "valerie cyberpunk"],
     ["Aksiyon RPG", "Fütüristik açık dünya", "Birinci şahıs siberpunk"],
     ["Samurai ceket", "Mantis bıçakları", "Siber implantlar"],
     ["Night City", "Mega şirketler", "Uçan arabalar ve neon ışıklar"],
@@ -482,7 +784,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1025,
     "Johnny Silverhand",
-    ["johnny", "johnny silverhand"],
+    ["johnny silverhand"],
     ["Aksiyon RPG", "Fütüristik distopya", "Keanu Reeves tarafından canlandırıldı"],
     ["Gümüş mekanik sol kol", "Güneş gözlüğü", "Uzun saç", "Gitar"],
     ["Night City", "Samurai müzik grubu", "Arasaka şirketi"],
@@ -492,7 +794,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1026,
     "Peter Parker",
-    ["peter", "peter parker", "spider-man", "spiderman", "örümcek adam"],
+    ["peter", "peter parker", "örümcek adam"],
     ["Süper kahraman", "Açık dünya aksiyon", "PlayStation klasiği"],
     ["Kırmızı ve mavi ağ desenli kostüm", "Beyaz büyük örümcek logosu", "Ağ atıcılar"],
     ["New York (Manhattan)", "Günlük Bugle", "Marvel Evreni"],
@@ -502,7 +804,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1027,
     "Miles Morales",
-    ["miles", "miles morales", "spider-man", "spiderman"],
+    ["miles morales"],
     ["Süper kahraman", "Açık dünya aksiyon"],
     ["Siyah ve kırmızı örümcek kostümü", "Kapüşonlu ceket (bazen)"],
     ["New York (Harlem)", "Marvel Evreni"],
@@ -542,7 +844,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1031,
     "Max Caulfield",
-    ["max", "max caulfield"],
+    ["max caulfield"],
     ["Macera", "Epizodik gençlik draması", "Kelebek etkisi temalı"],
     ["Polaroid fotoğraf makinesi", "Günlük kıyafetler (tişört/kapüşonlu)", "Kısa kahverengi saç"],
     ["Arcadia Bay", "Blackwell Akademisi", "Lise hayatı"],
@@ -562,7 +864,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1033,
     "Ethan Winters",
-    ["ethan", "ethan winters"],
+    ["ethan winters"],
     ["Hayatta kalma korku", "Birinci şahıs kamera açısı", "Korku serisi yenilemesi"],
     ["Yüzü genelde gösterilmez", "Kolları sürekli yaralanır", "Sıradan kıyafetler"],
     ["Louisiana bataklığı", "Romanya köyü ve şatolar", "Biyolojik mutasyonlar"],
@@ -776,7 +1078,8 @@ export const gameCharacters: GuessItem[] = [
     ["Run and Gun / Boss Rush", "Indie yapımı", "Aşırı zorluğuyla ünlü"],
     ["Kafası fincan", "Kırmızı kısa pantolon", "Kırmızı beyaz pipet", "Beyaz eldivenler"],
     ["1930'lar çizgi film evreni", "Inkwell Adası", "Şeytanın kumarhanesi"],
-    ["Şeytanla bahse girer", "Parmaklarından ateş eder", "Kardeşi Mugman ile gezer"]
+    ["Şeytanla bahse girer", "Parmaklarından ateş eder", "Kardeşi Mugman ile gezer"],
+    "game:indie"
   ),
 
   createGameCharacter(
@@ -1056,7 +1359,7 @@ export const gameCharacters: GuessItem[] = [
     ["Aksiyon-macera", "Tarihi açık dünya", "Gizlilik"],
     ["Beyaz kapüşon", "Gizli bıçak", "Rönesans kıyafeti"],
     ["İtalya", "Rönesans", "Suikastçılar"],
-    ["Karizmatik suikastçı", "Parkur", "Gizli bıçak"]
+    ["Karizmatik suikastçı", "Parkur", "Floransa’daki Auditore ailesinin oğludur"]
   ),
 
   createGameCharacter(
@@ -1066,17 +1369,17 @@ export const gameCharacters: GuessItem[] = [
     ["Aksiyon-macera", "Tarihi kurgu", "Gizlilik"],
     ["Beyaz kapüşon", "Gizli bıçak", "Sade kıyafet"],
     ["Kutsal Topraklar", "Haçlı Seferleri", "Suikastçılar"],
-    ["İlk büyük suikastçı figürlerden", "Sessiz ve disiplinli", "Gizli bıçak"]
+    ["İlk büyük suikastçı figürlerden", "Sessiz ve disiplinli", "Masyaf’taki kardeşlik merkezinde yetişti"]
   ),
 
   createGameCharacter(
     1084,
-    "Bayek",
-    ["bayek", "bayek of siwa"],
-    ["Aksiyon RPG", "Tarihi açık dünya", "Antik Mısır"],
-    ["Mısır kıyafeti", "Yay", "Medjay görünümü"],
-    ["Siwa", "Antik Mısır", "Kardeşlik kökeni"],
-    ["Medjay", "Suikastçıların kökeni", "Ailesi için mücadele eder"]
+    "Frey Holland",
+    ["frey holland"],
+    ["Açık dünya aksiyon RPG", "Forspoken", "Büyülü macera"],
+    ["Modern kıyafet", "Bileğinde konuşan bileklik", "Büyülü pelerin"],
+    ["Athia", "New York'tan başka bir dünyaya geçiş", "Tanta yönetimi"],
+    ["Bilekliği Cuff ile konuşur", "Büyülü güçlerle Athia'da yol alır", "Parkur benzeri hareketlerle keşif yapar"]
   ),
 
   createGameCharacter(
@@ -1085,7 +1388,7 @@ export const gameCharacters: GuessItem[] = [
     ["kassandra"],
     ["Aksiyon RPG", "Tarihi açık dünya", "Antik Yunan"],
     ["Spartalı zırh", "Mızrak", "Savaşçı görünüm"],
-    ["Antik Yunan", "Sparta", "Ege dünyası"],
+    ["Peloponez Savaşı", "Sparta", "Ege dünyası"],
     ["Misthios", "Spartalı savaşçı", "Diyalog seçimleriyle gelişir"]
   ),
 
@@ -1096,7 +1399,8 @@ export const gameCharacters: GuessItem[] = [
     ["Gizlilik oyunu", "Suikast simülasyonu", "Taktik planlama"],
     ["Kel kafa", "Barkod dövmesi", "Siyah takım elbise"],
     ["Dünya çapında görevler", "ICA", "Gizli suikastlar"],
-    ["Kılık değiştirir", "Soğukkanlı", "Planlı suikastçı"]
+    ["Kılık değiştirir", "Soğukkanlı", "Planlı suikastçı"],
+    "game:fpsAction"
   ),
 
   createGameCharacter(
@@ -1114,9 +1418,10 @@ export const gameCharacters: GuessItem[] = [
     "Ryu",
     ["ryu"],
     ["Dövüş oyunu", "Arcade klasiği", "2D dövüş"],
-    ["Beyaz karate gi", "Kırmızı kafa bandı", "Çıplak ayak"],
+    ["Beyaz dövüş kıyafeti", "Kırmızı kafa bandı", "Çıplak ayak"],
     ["Dünya savaşçıları", "Turnuvalar", "Hadou enerjisi"],
-    ["Hadouken", "Disiplinli dövüşçü", "Karate ustası"]
+    ["Hadouken", "Disiplinli dövüşçü", "Ken Masters ile birlikte Gouken'in öğrencisiydi"],
+    "game:fighting"
   ),
 
   createGameCharacter(
@@ -1134,9 +1439,10 @@ export const gameCharacters: GuessItem[] = [
     "Ken Masters",
     ["ken", "ken masters"],
     ["Dövüş oyunu", "Arcade klasiği", "2D dövüş"],
-    ["Kırmızı karate gi", "Sarı saç", "Eldiven"],
-    ["Dünya savaşçıları", "Turnuvalar", "Ryu ile rekabet"],
-    ["Shoryuken", "Ateşli dövüş stili", "Ryu'nun dostu/rakibi"]
+    ["Klasik kostümünde kolsuz kırmızı dövüş kıyafeti", "Sarı saç", "Parmakları açık dövüş eldivenleri"],
+    ["Dünya savaşçıları", "Turnuvalar", "Gouken’in öğrencilerinden"],
+    ["Shoryuken", "Shoryuken vuruşunu alevli bir versiyonla kullanır", "Ryu'nun dostu/rakibi"],
+    "game:fighting"
   ),
 
   createGameCharacter(
@@ -1144,9 +1450,9 @@ export const gameCharacters: GuessItem[] = [
     "Akuma",
     ["akuma", "gouki"],
     ["Dövüş oyunu", "Arcade klasiği", "Güçlü antagonist"],
-    ["Kırmızı saç", "Tespih kolye", "Karanlık gi"],
+    ["Kırmızı saç", "Tespih kolye", "Koyu renk dövüş kıyafeti"],
     ["Satsui no Hado", "Dövüş turnuvaları", "Karanlık güç"],
-    ["Raging Demon", "Aşırı güçlü dövüşçü", "Karanlık enerji"]
+    ["Raging Demon", "Japonca sürümlerde Gouki adıyla bilinir", "Karanlık enerji"]
   ),
 
   createGameCharacter(
@@ -1154,9 +1460,9 @@ export const gameCharacters: GuessItem[] = [
     "Scorpion",
     ["scorpion", "hanzo hasashi"],
     ["Dövüş oyunu", "Klasik arcade seri", "Fatality sistemi"],
-    ["Sarı ninja kıyafeti", "Maske", "Zincirli mızrak"],
-    ["Turnuva evreni", "Ninja klanları", "Doğaüstü güçler"],
-    ["Get over here sözü", "Ateş güçleri", "İntikam teması"]
+    ["Sarı-siyah ninja kıyafeti", "Ağız maskesi", "Koyu zırh detayları"],
+    ["Turnuva evreni", "Klasik hikâyede Shirai Ryu klanı", "Doğaüstü güçler"],
+    ["“Get over here!” repliğiyle bilinir", "Ateş güçleri", "Klasik hikâyede klanının katledilmesinin ardından intikam peşine düşer"]
   ),
 
   createGameCharacter(
@@ -1164,9 +1470,9 @@ export const gameCharacters: GuessItem[] = [
     "Sub-Zero",
     ["sub zero", "sub-zero", "kuai liang", "bi-han", "bihan"],
     ["Dövüş oyunu", "Klasik arcade seri", "Turnuva teması"],
-    ["Mavi ninja kıyafeti", "Maske", "Buz efektleri"],
+    ["Mavi ninja kıyafeti", "Ağız maskesi", "Klasik kostümünde mavi-siyah zırh"],
     ["Ninja klanları", "Doğaüstü turnuva", "Lin Kuei"],
-    ["Buz güçleri", "Rakibi dondurur", "İkonik dövüşçü"]
+    ["Buz güçleri", "Rakibi dondurur", "Bu unvanı Bi-Han ve Kuai Liang farklı dönemlerde taşıdı"]
   ),
 
   createGameCharacter(
@@ -1192,7 +1498,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1096,
     "Jin Kazama",
-    ["jin", "jin kazama"],
+    ["jin kazama"],
     ["Dövüş oyunu", "3D arena", "Aile dramı"],
     ["Siyah saç", "Alev desenli pantolon", "Dövüş eldiveni"],
     ["Mishima ailesi", "Iron Fist turnuvası", "Devil Gene"],
@@ -1246,7 +1552,8 @@ export const gameCharacters: GuessItem[] = [
     ["Hack and slash", "Aksiyon oyunu", "Şeytan avı"],
     ["Beyaz saç", "Kırmızı deri ceket", "Kılıç ve tabancalar"],
     ["Şeytanlar dünyası", "Sparda mirası", "Gotik şehirler"],
-    ["Devil hunter", "Esprili", "Rebellion kılıcı"]
+    ["Devil hunter", "Esprili", "Rebellion kılıcı"],
+    "game:fpsAction"
   ),
 
   createGameCharacter(
@@ -1256,7 +1563,8 @@ export const gameCharacters: GuessItem[] = [
     ["Hack and slash", "Aksiyon oyunu", "İkonik rakip"],
     ["Beyaz saç", "Mavi palto", "Katana"],
     ["Sparda mirası", "Şeytani güçler", "Kardeş rekabeti"],
-    ["Yamato kılıcı", "Motivasyon sözüyle bilinir", "Dante'nin kardeşi"]
+    ["Yamato kılıcı", "Motivasyon sözüyle bilinir", "Dante'nin kardeşi"],
+    "game:fpsAction"
   ),
 
   createGameCharacter(
@@ -1266,7 +1574,8 @@ export const gameCharacters: GuessItem[] = [
     ["Hack and slash", "Aksiyon oyunu", "Genç kahraman"],
     ["Beyaz saç", "Mavi/kırmızı kıyafet", "Mekanik kol"],
     ["Şeytan avı", "Fortuna", "Sparda mirası"],
-    ["Devil Breaker kolu", "Asi karakter", "Kılıç ve tabanca kullanır"]
+    ["Devil Breaker kolu", "Asi karakter", "Kılıç ve tabanca kullanır"],
+    "game:fpsAction"
   ),
 
   createGameCharacter(
@@ -1312,7 +1621,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1108,
     "Marcus Fenix",
-    ["marcus fenix", "marcus"],
+    ["marcus fenix"],
     ["TPS", "Bilim kurgu savaş", "Takım tabanlı aksiyon"],
     ["Ağır zırh", "Bandana", "Kaslı yapı"],
     ["Sera gezegeni", "Locust savaşı", "COG ordusu"],
@@ -1332,7 +1641,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1110,
     "Faith Connors",
-    ["faith", "faith connors"],
+    ["faith connors"],
     ["Parkur oyunu", "Birinci şahıs platform", "Distopik şehir"],
     ["Kısa siyah saç", "Göz dövmesi", "Beyaz kıyafet"],
     ["Cam şehir", "Runner ağı", "Gözetim toplumu"],
@@ -1392,7 +1701,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1116,
     "Ellie Williams",
-    ["ellie", "ellie williams"],
+    ["ellie williams"],
     ["Aksiyon-macera", "Kıyamet sonrası", "Duygusal hikaye"],
     ["Kızıl kahverengi saç", "Sırt çantası", "Bıçak"],
     ["Enfekte dünya", "Fireflies", "Yolculuk"],
@@ -1416,7 +1725,8 @@ export const gameCharacters: GuessItem[] = [
     ["Arcade klasiği", "Labirent oyunu", "Retro ikon"],
     ["Sarı yuvarlak karakter", "Ağız biçimi", "Basit tasarım"],
     ["Labirent", "Hayaletler", "Power pellet"],
-    ["Noktaları yer", "Hayaletlerden kaçar", "Oyun tarihinin maskotlarından"]
+    ["Noktaları yer", "Hayaletlerden kaçar", "Oyun tarihinin maskotlarından"],
+    "game:console"
   ),
 
   createGameCharacter(
@@ -1535,7 +1845,7 @@ export const gameCharacters: GuessItem[] = [
     ["yoshi"],
     ["Platform oyunu", "Nintendo", "Sevimli yardımcı"],
     ["Yeşil dinozor", "Kırmızı semer", "Uzun dil"],
-    ["Yoshi Adası", "Mantar Krallığı"],
+    ["Dinozor Diyarı", "Mantar Krallığı"],
     ["Yumurta fırlatır", "Uzun diliyle yer", "Mario'yu taşır"]
   ),
 
@@ -1576,7 +1886,8 @@ export const gameCharacters: GuessItem[] = [
     ["Aksiyon", "Hack and slash", "Ninja oyunu"],
     ["Siyah ninja kıyafeti", "Ejderha kılıcı", "Maske"],
     ["Ninja klanı", "Şeytani tehditler", "Modern ve fantastik dünya"],
-    ["Hızlı ninja", "Dragon Sword kullanır", "Zor oyunlarla anılır"]
+    ["Hızlı ninja", "Dragon Sword kullanır", "Zor oyunlarla anılır"],
+    "game:fpsAction"
   ),
 
   createGameCharacter(
@@ -1626,7 +1937,8 @@ export const gameCharacters: GuessItem[] = [
     ["Platform oyunu", "Kara mizah", "Yetişkin tonlu parodi"],
     ["Kırmızı sincap", "Mavi kapüşonlu", "Bira teması"],
     ["Tuhaf krallık", "Parodi dünyaları"],
-    ["Alaycı mizah", "Sincap kahraman", "Beklenmedik sert ton"]
+    ["Alaycı mizah", "Sincap kahraman", "Beklenmedik sert ton"],
+    "game:console"
   ),
 
   createGameCharacter(
@@ -1672,7 +1984,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1144,
     "Liara T'Soni",
-    ["liara", "liara tsoni"],
+    ["liara", "liara tsoni", "liara t'soni"],
     ["Bilim kurgu RPG", "Uzay operası", "Yoldaş karakter"],
     ["Mavi ten", "Asari görünümü", "Bilim insanı kıyafeti"],
     ["Asari kültürü", "Prothean araştırmaları", "Galaksi"],
@@ -1711,12 +2023,12 @@ export const gameCharacters: GuessItem[] = [
 
   createGameCharacter(
     1148,
-    "Kerrigan",
-    ["kerrigan", "sarah kerrigan", "queen of blades"],
-    ["Strateji oyunu", "Bilim kurgu", "Kült karakter"],
-    ["Zerg dönüşümü", "Kanat benzeri uzantılar", "Mor/organik zırh"],
-    ["Koprulu sektörü", "Zerg sürüsü", "Terranlar"],
-    ["Queen of Blades", "Psionik güçler", "Trajik dönüşüm"]
+    "Aurelion Sol",
+    ["aurelion sol", "the star forger"],
+    ["MOBA", "League of Legends", "Kozmik ejderha"],
+    ["Yıldızlarla bezeli gövde", "Uzun ejderha silueti", "Kozmik parıltı"],
+    ["Runeterra", "Targon", "Kozmik boşluk"],
+    ["Yıldızları şekillendirir", "Targonlular tarafından zincire vurulmuştur", "Göksel büyü kullanır"]
   ),
 
   createGameCharacter(
@@ -1796,7 +2108,7 @@ export const gameCharacters: GuessItem[] = [
     ["Takım tabanlı FPS", "Hero shooter", "Siber ninja"],
     ["Yeşil ışıklı zırh", "Katana", "Sibernetik vücut"],
     ["Shimada klanı", "Overwatch", "Ninja mirası"],
-    ["Shuriken atar", "Dragonblade kullanır", "Siber ninja"]
+    ["Shuriken atar", "Dragonblade kullanır", "Hanzo ile kardeştir"]
   ),
 
   createGameCharacter(
@@ -2003,7 +2315,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1177,
     "Jin Sakai",
-    ["jin", "jin sakai", "ghost of tsushima"],
+    ["jin sakai", "ghost of tsushima"],
     ["Aksiyon-macera", "Açık dünya", "Samuray temalı"],
     ["Samuray zırhı", "Katana", "Maske ve pelerin"],
     ["Tsushima Adası", "Moğol istilası", "Japonya"],
@@ -2073,7 +2385,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1184,
     "Phoenix Wright",
-    ["phoenix", "phoenix wright", "ace attorney"],
+    ["phoenix wright", "ace attorney"],
     ["Görsel roman", "Mahkeme simülasyonu", "Dedektiflik"],
     ["Mavi takım elbise", "Dikenli saç", "Parmakla itiraz pozu"],
     ["Mahkeme salonu", "Dedektiflik sahneleri", "Tanık sorguları"],
@@ -2183,7 +2495,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1195,
     "Geralt'ın Roach'ı",
-    ["roach", "roach atı", "geraltın atı"],
+    ["roach", "roach atı", "geraltın atı", "geralt'ın roach'ı"],
     ["Aksiyon RPG", "Açık dünya", "Fantastik evren"],
     ["Kahverengi at", "Eyer ve çantalar", "Yoldaş hayvan görünümü"],
     ["Kıta", "Canavar avı yolları", "Köyler ve ormanlar"],
@@ -2223,7 +2535,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1199,
     "Arthur Morgan'ın Atı",
-    ["arthurun atı", "arthur morganın atı", "horse"],
+    ["arthurun atı", "arthur morganın atı", "horse", "arthur morgan'ın atı"],
     ["Açık dünya", "Vahşi Batı", "Yolculuk ve kamp hayatı"],
     ["Eyerli at", "Tozlu yol görünümü", "Kovboy ekipmanları"],
     ["Amerikan batısı", "Van der Linde kampı", "Uzun yolculuklar"],
@@ -2263,7 +2575,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1203,
     "Max Payne",
-    ["max payne", "max"],
+    ["max payne"],
     ["Noir aksiyon", "Üçüncü şahıs shooter", "Karanlık dedektif hikayesi"],
     ["Deri ceket", "Yorgun yüz", "Tabancalar", "Noir atmosfer"],
     ["New York", "Suç dünyası", "Yavaş çekim çatışmalar"],
@@ -2357,7 +2669,7 @@ export const gameCharacters: GuessItem[] = [
     ["Askeri FPS", "Modern savaş", "Taktiksel aksiyon"],
     ["Askeri ekipman", "Kulaklık", "Taktik yelek"],
     ["Task Force 141", "Terörle mücadele operasyonları"],
-    ["Disiplinli ve sakin bir askerdir", "Price'ın ekibinde yer alır", "Modern Warfare hikayesinde önemli roldedir"]
+    ["Disiplinli ve sakin bir askerdir", "Price'ın ekibinde yer alır", "2019’da başlayan yeniden yapım evreninde Task Force 141’e katılır"]
   ),
 
   createGameCharacter(
@@ -2376,7 +2688,7 @@ export const gameCharacters: GuessItem[] = [
     ["alex mason", "mason"],
     ["Askeri FPS", "Soğuk Savaş", "Gizli operasyonlar"],
     ["Askeri kıyafet", "Kısa saç", "Sert yüz ifadesi"],
-    ["CIA operasyonları", "Soğuk Savaş", "Black Ops evreni"],
+    ["CIA operasyonları", "Vorkuta hapishanesi", "Black Ops evreni"],
     ["Sorgu sahneleriyle hatırlanır", "Numbers/numaralar temasıyla bilinir", "Travmatik görevler yaşamıştır"]
   ),
 
@@ -2413,11 +2725,11 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1218,
     "Isaac Clarke",
-    ["isaac clarke", "isaac"],
+    ["isaac clarke"],
     ["Hayatta kalma korku", "Bilim kurgu", "Üçüncü şahıs aksiyon"],
-    ["Mühendis zırhı", "Kaskında yatay ışık çizgileri", "Plazma kesici"],
+    ["Mühendis zırhı", "Kaskında dikey ışık şeritleri", "Plazma kesici"],
     ["Uzay gemisi", "Ishimura", "Karanlık koridorlar"],
-    ["Mühendis kökenlidir", "Uzayda kabus gibi olaylarla yüzleşir", "Plasma Cutter ile hatırlanır"]
+    ["Mühendis kökenlidir", "USG Ishimura’da Necromorph’larla karşılaşır", "Plasma Cutter ile hatırlanır"]
   ),
 
   createGameCharacter(
@@ -2487,7 +2799,7 @@ export const gameCharacters: GuessItem[] = [
     ["Bağımsız korku", "Çizgi film estetiği", "Bulmaca-macera"],
     ["Siyah-beyaz çizgi film görünümü", "Boynuzlu kafa", "Geniş sırıtış"],
     ["Mürekkep stüdyosu", "Eski animasyon atölyesi"],
-    ["Mürekkep temalı korku figürüdür", "Retro çizgi film atmosferi taşır", "Bendy and the Ink Machine ile bilinir"]
+    ["Mürekkep temalı korku figürüdür", "Retro çizgi film atmosferi taşır", "Joey Drew Studios’un animasyon maskotudur"]
   ),
 
   createGameCharacter(
@@ -2583,7 +2895,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1235,
     "Mordin Solus'un Klinik Defteri",
-    ["klinik defteri", "mordinin defteri"],
+    ["klinik defteri", "mordinin defteri", "mordin solus'un klinik defteri"],
     ["Bilim kurgu RPG", "Uzay operası", "Mizahi eşya/hatıra"],
     ["Notlarla dolu dijital kayıt", "Bilimsel veri havası"],
     ["Normandy", "Laboratuvar", "Mass Effect evreni"],
@@ -2727,7 +3039,7 @@ export const gameCharacters: GuessItem[] = [
     ["RPG", "Nintendo", "Canavar toplama oyunu"],
     ["Turuncu ejderha görünümü", "Kanatlar", "Kuyruğunda alev"],
     ["Pokémon dünyası", "Arenalar", "Evrim sistemi"],
-    ["Ateş tipi ikonik Pokémon'dur", "Uçarak savaşabilir", "Fanların en sevdiği yaratıklardan biridir"]
+    ["Ateş / Uçan tipindedir", "Uçarak savaşabilir", "Normal formu ejderhaya benzese de Ejderha tipi değildir"]
   ),
 
   createGameCharacter(
@@ -2926,7 +3238,7 @@ export const gameCharacters: GuessItem[] = [
     ["hades"],
     ["Roguelike", "Bağımsız yapım", "Yunan mitolojisi"],
     ["Uzun beyaz saç", "Karanlık tanrı kıyafeti", "Sert yüz ifadesi"],
-    ["Yeraltı Dünyası", "Yunan mitolojisi", "Hades oyunu"],
+    ["Yeraltı Dünyası", "Ölüleri yönettiği yeraltı sarayı", "Supergiant Games’in yeraltı dünyası"],
     ["Zagreus'un babasıdır", "Yeraltı dünyasının yöneticisidir", "Sert ama karizmatik bir figürdür"]
   ),
 
@@ -2946,7 +3258,7 @@ export const gameCharacters: GuessItem[] = [
     ["thanatos"],
     ["Roguelike", "Bağımsız yapım", "Yunan mitolojisi"],
     ["Siyah pelerin", "Tırpan", "Soluk ve sakin görünüm"],
-    ["Yeraltı Dünyası", "Yunan mitolojisi", "Hades oyunu"],
+    ["Yeraltı Dünyası", "Zagreus ile ölüm sayısı yarışına girer", "Hades oyunu"],
     ["Ölümün kişileştirilmiş halidir", "Sakin ve mesafeli davranır", "Zagreus ile rekabetli bir bağı vardır"]
   ),
 
@@ -2973,7 +3285,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1274,
     "Stardew Valley Çiftçisi",
-    ["farmer", "çiftçi", "stardew farmer"],
+    ["farmer", "çiftçi", "stardew farmer", "stardew valley çiftçisi"],
     ["Bağımsız yaşam simülasyonu", "RPG", "Çiftlik oyunu"],
     ["Hasır şapka", "Çiftlik kıyafetleri", "Aletler"],
     ["Pelican Town", "Çiftlik", "Stardew Valley"],
@@ -3261,7 +3573,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1303,
     "Claude Speed",
-    ["claude", "claude speed"],
+    ["claude speed"],
     ["Açık dünya", "Suç temalı klasik oyun", "Sessiz ana karakter"],
     ["Siyah deri ceket", "Yeşil kargo pantolon", "Konuşmayan sert görünüm"],
     ["Liberty City", "Mafya ve çete savaşları", "2000ler açık dünya dönemi"],
@@ -3314,12 +3626,12 @@ export const gameCharacters: GuessItem[] = [
   ),
   createGameCharacter(
     1309,
-    "Kiryu Kazuma",
-    ["kiryu", "kiryu kazuma", "dragon of dojima"],
-    ["Açık dünya", "Dövüş aksiyonu", "Japon suç draması"],
-    ["Beyaz takım elbise", "Kırmızı gömlek", "Ejderha dövmesi"],
-    ["Kamurocho", "Yakuza dünyası", "Japon gece hayatı"],
-    ["Dojima'nın Ejderhası olarak bilinir", "Sert ama onurlu bir karakterdir", "Yakın dövüşte çok güçlüdür"]
+    "Takayuki Yagami",
+    ["takayuki yagami", "yagami"],
+    ["Judgment", "Açık dünya aksiyon-macera", "Dövüş aksiyonu", "Dedektiflik"],
+    ["Siyah saç", "Mavi ceket", "Günlük şehir kıyafetleri"],
+    ["Kamurocho", "Genda Hukuk Bürosu", "Özel dedektiflik"],
+    ["Eski savunma avukatıdır", "Avukatlığı bıraktıktan sonra özel dedektif olur", "Kamurocho'daki seri cinayetleri araştırır"]
   ),
   createGameCharacter(
     1310,
@@ -3360,7 +3672,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1314,
     "Marcus Holloway",
-    ["marcus", "marcus holloway"],
+    ["marcus holloway"],
     ["Açık dünya", "Hacking aksiyonu", "Siber güvenlik teması"],
     ["Renkli sokak kıyafetleri", "Telefon", "Maske ve şapka"],
     ["San Francisco", "DedSec hacker grubu", "Gözetim sistemleri"],
@@ -3369,7 +3681,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1315,
     "Faith Seed",
-    ["faith seed", "faith"],
+    ["faith seed"],
     ["Açık dünya", "FPS aksiyon", "Kült liderliği teması"],
     ["Beyaz elbise", "Çiçekli ve rüya gibi görünüm", "Sakin gülümseme"],
     ["Hope County", "Tarikat etkisi", "Halüsinasyonlu bölgeler"],
@@ -3441,7 +3753,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1323,
     "Sebastian Castellanos",
-    ["sebastian", "sebastian castellanos"],
+    ["sebastian castellanos"],
     ["Hayatta kalma korku", "Psikolojik korku", "Dedektif hikayesi"],
     ["Kirli gömlek", "Omuz kılıfı", "Yorgun dedektif görünümü"],
     ["Kabus benzeri zihin dünyası", "STEM sistemi", "Karanlık akıl hastanesi"],
@@ -3459,7 +3771,7 @@ export const gameCharacters: GuessItem[] = [
   createGameCharacter(
     1325,
     "Miles Upshur",
-    ["miles upshur", "miles"],
+    ["miles upshur"],
     ["Hayatta kalma korku", "Birinci şahıs korku", "Kamera ile kaçış"],
     ["Gazeteci kıyafeti", "El kamerası", "Panik halde koşan görünüm"],
     ["Mount Massive Asylum", "Akıl hastanesi", "Karanlık koridorlar"],
@@ -3750,7 +4062,7 @@ export const gameCharacters: GuessItem[] = [
     ["king", "tekken king"],
     ["Dövüş oyunu", "Tekken", "Güreş stili"],
     ["Jaguar maskesi", "Kaslı vücut", "Güreş kıyafeti"],
-    ["King of Iron Fist turnuvası", "Yetimhane desteği", "Arena dövüşleri"],
+    ["Mishima ailesinin düzenlediği dövüş turnuvası", "Yetimhane desteği", "Arena dövüşleri"],
     ["Jaguar maskesiyle tanınır", "Profesyonel güreş hareketleri yapar", "Yetim çocuklara yardım eder"]
   ),
   createGameCharacter(
@@ -3791,12 +4103,12 @@ export const gameCharacters: GuessItem[] = [
   ),
   createGameCharacter(
     1362,
-    "Morrigan Aensland",
-    ["morrigan", "morrigan aensland"],
-    ["Dövüş oyunu", "Darkstalkers", "Fantastik arena dövüşü"],
-    ["Yarasa kanatları", "Yeşil saç", "Succubus tasarımı"],
-    ["Makai dünyası", "Canavar dövüşçüler", "Capcom dövüş evreni"],
-    ["Darkstalkers'ın en tanınan yüzüdür", "Kanatlarını silah gibi kullanır", "Capcom crossoverlarında sık görünür"]
+    "Kotal Kahn",
+    ["kotal kahn"],
+    ["Mortal Kombat", "Dövüş oyunu", "Outworld taht mücadelesi"],
+    ["Mavi ten", "Tüylü başlık", "Güneş tanrısı esintili savaşçı görünümü"],
+    ["Outworld", "Shao Kahn sonrası taht", "Aztek esintili imparatorluk"],
+    ["Outworld imparatorudur", "Güneş enerjisini savaşta kullanır", "Mortal Kombat X ve 11'de yer alır"]
   ),
   createGameCharacter(
     1363,
@@ -3850,7 +4162,7 @@ export const gameCharacters: GuessItem[] = [
     ["Dövüş oyunu", "Mortal Kombat", "Karanlık ninja"],
     ["Siyah ninja kıyafeti", "Gölge efektleri", "Maskeli yüz"],
     ["Netherrealm", "Lin Kuei geçmişi", "Mortal Kombat turnuvaları"],
-    ["Eski Sub-Zero'nun karanlık dönüşümüdür", "Gölge klonları kullanır", "Simsiyah tasarımıyla tanınır"]
+    ["Klasik zaman çizgisinde ilk Sub-Zero olan Bi-Han’ın ölümden sonraki kimliğidir", "Gölge klonları kullanır", "Simsiyah tasarımıyla tanınır"]
   ),
   createGameCharacter(
     1369,
@@ -4139,5 +4451,241 @@ export const gameCharacters: GuessItem[] = [
     ["Büyücü cübbesi", "Handsome Jack yüzü", "Ejderha ve büyü teması"],
     ["Tiny Tina'nın fantastik dünyası", "Masaüstü oyun parodisi", "Borderlands evreni"],
     ["Handsome Jack'in fantastik versiyonu gibidir", "Bölüm sonu boss havası vardır", "Fantastik RPG klişeleriyle dalga geçer"]
-  )
+  ),
+  createGameCharacter(
+    1401,
+    "Amicia de Rune",
+    ["amicia", "amicia de rune"],
+    ["A Plague Tale: Innocence", "A Plague Tale: Requiem", "Gizlilik ve macera"],
+    ["Kızıl örgülü saç", "Sapan ve arbalet", "Orta Çağ giysileri"],
+    ["14. yüzyıl Fransa'sı", "Hugo'nun ablası", "Veba salgını ve fare sürüleri"],
+    ["Küçük kardeşi Hugo'yu korumaya çalışır", "Düşmanları aşmak için gizlilik ve çevreyi kullanır", "Sapanı temel savunma araçlarından biridir"]
+  ),
+  createGameCharacter(
+    1402,
+    "Kena",
+    ["kena", "kena the spirit guide"],
+    ["Ember Lab yapımı", "Aksiyon-macera", "Bağımsız oyun"],
+    ["Mavi pelerin", "Asa", "Küçük Rot ruhları"],
+    ["Terk edilmiş köy", "Ruhlar diyarı", "Dağ tapınağı"],
+    ["Ruh rehberi olarak kayıp ruhlara yardım eder", "Rot adı verilen küçük ruhlarla birlikte yol alır", "Asası hem büyü hem yakın dövüş aracı olarak kullanılır"]
+  ),
+  createGameCharacter(
+    1403,
+    "Klonoa",
+    ["klonoa", "klonoa of phantomile"],
+    ["Namco'nun 1997 PlayStation oyunu", "Platform oyunu", "Fantastik macera"],
+    ["Uzun kulaklar", "Mavi şapka", "Rüzgâr yüzüğü"],
+    ["Phantomile dünyası", "Huepow ile yolculuk", "Düşler ve anılar"],
+    ["Rüzgâr yüzüğüyle düşmanları yakalayıp fırlatabilir", "Yandan ilerlemeli platform oyunlarının kahramanıdır", "Neşeli görünümünün altında duygusal bir hikâye taşır"]
+  ),
+  createGameCharacter(
+    1404,
+    "Shantae",
+    ["shantae", "shantae the half-genie"],
+    ["WayForward yapımı", "Metroidvania", "Bağımsız platform oyunu"],
+    ["Mor saç", "Dansçı kıyafeti", "Yarım cin"],
+    ["Sequin Land", "Scuttle Town", "Risky Boots ile rekabet"],
+    ["Saçını kırbaç gibi kullanarak düşmanlarla savaşır", "Dans ederek farklı yaratıklara dönüşebilir", "Serisi keşif ve platform bölümlerini birleştirir"]
+  ),
+  createGameCharacter(
+    1405,
+    "Selene Vassos",
+    ["selene vassos", "selene"],
+    ["Returnal", "Roguelike", "Üçüncü şahıs shooter"],
+    ["Astronot giysisi", "Uzay kaskı", "Fütüristik silahlar"],
+    ["Atropos gezegeni", "Zaman döngüsü", "Helios kazası"],
+    ["Her ölümünden sonra aynı yabancı gezegende yeniden uyanır", "Döngüyü kırmaya çalışan astronottur", "Hızlı çatışmaları ve bilim kurgu gizemiyle tanınır"]
+  ),
+  createGameCharacter(
+    1406,
+    "Ryo Hazuki",
+    ["ryo hazuki", "ryo"],
+    ["Shenmue", "Açık dünya macera", "Dövüş oyunu"],
+    ["Kot ceket", "Beyaz spor ayakkabı", "Dövüş sanatları eğitimi"],
+    ["Yokosuka", "Hong Kong", "Babasının katilini arama"],
+    ["Babasının ölümünden sorumlu kişiyi bulmaya çalışır", "Günlük hayat etkinlikleri ve keşif açık dünya hissi verir", "Dövüş sanatları ve soruşturmayı bir araya getirir"]
+  ),
+  createGameCharacter(
+    1407,
+    "Senua",
+    ["senua", "senua hellblade"],
+    ["Ninja Theory yapımı", "Hellblade II", "Psikolojik macera"],
+    ["Mavi savaş boyası", "Kelt savaşçı giysileri", "Kılıç"],
+    ["Pikt halkı", "İskandinav mitolojisi", "Helheim yolculuğu"],
+    ["Kayıp sevgilisini kurtarmak için ölüler diyarına yol alır", "Psikoz deneyimi anlatının merkezindedir", "Ses tasarımı oyuncuyu karakterin algısına yaklaştırır"]
+  ),
+  createGameCharacter(
+    1408,
+    "Chai",
+    ["chai", "chai hi-fi rush"],
+    ["Hi-Fi Rush", "Ritim aksiyon", "Bağımsız oyun"],
+    ["Elektro gitar", "Robot kol", "Renkli çizgi roman görünümü"],
+    ["Vandelay Technologies", "Ritme göre hareket eden dünya", "Robot arkadaşlar"],
+    ["Saldırıları müziğin ritmine uydurur", "Kazayla içine müzikçalar yerleştirilen bir gençtir", "Ritim ve yakın dövüşü birleştiren aksiyon oyununun kahramanıdır"]
+  ),
+  createGameCharacter(
+    1409,
+    "Kat",
+    ["kat", "kat gravity rush"],
+    ["Gravity Rush", "Aksiyon-macera", "Açık dünya keşfi"],
+    ["Kızıl saç", "Kedi Dusty", "Yerçekimi güçleri"],
+    ["Hekseville", "Uçan şehir", "Gravity Storm"],
+    ["Yerçekiminin yönünü değiştirerek havada süzülebilir", "Dusty adlı kedi ona güçlerini kullanmada yardım eder", "Şehirde özgürce uçup keşif yapar"]
+  ),
+  createGameCharacter(
+    1410,
+    "Alex Chen",
+    ["alex chen", "alexandra chen"],
+    ["Life Is Strange: True Colors", "Hikâye odaklı macera", "Bağımsız oyun"],
+    ["Renkli bomber ceket", "Kulaklık", "Empati gücü"],
+    ["Haven Springs", "Kardeşi Gabe", "Seçimlere dayalı hikâye"],
+    ["Başkalarının güçlü duygularını algılayıp deneyimleyebilir", "Kardeşinin ölümünün ardındaki gerçeği araştırır", "Oyuncu seçimleri kasaba ilişkilerini ve hikâyeyi etkiler"]
+  ),
+
+  // RPG / JRPG
+  createGameCharacter(1411, "Vincent Valentine", ["vincent valentine"], ["Final Fantasy VII", "Dirge of Cerberus"], ["Kızıl pelerin", "Altın pençe", "Tabanca"], ["Shinra malikânesi", "Midgar", "Turks geçmişi"], ["Uzun uyku sonrası uyanan eski Turk'tür", "Kaos adlı dönüşümüyle tanınır", "Cloud'un yolculuğuna katılır"]),
+  createGameCharacter(1412, "Barret Wallace", ["barret wallace", "barret"], ["Final Fantasy VII", "Final Fantasy VII Remake"], ["Kaslı yapılı", "Silah protez kol", "Güneş gözlüğü"], ["Avalanche direnişi", "Midgar", "Kızı Marlene"], ["Avalanche grubunun liderlerinden biridir", "Kolundaki silahı savaşta kullanır", "Gezegenin yaşam enerjisini korumak ister"]),
+  createGameCharacter(1413, "Rikku", ["rikku", "rikku final fantasy"], ["Final Fantasy X", "Final Fantasy X-2"], ["Al Bhed gözleri", "Sarı saç", "Çift hançer"], ["Bikanel Adası", "Al Bhed halkı", "Yuna'nın koruyucuları"], ["Makineleri söküp yeniden çalıştırabilir", "Yuna'nın kuzenidir", "Enerjik tavrı ve hazine merakıyla bilinir"]),
+  createGameCharacter(1414, "Auron", ["auron", "auron final fantasy"], ["Final Fantasy X"], ["Kırmızı ceket", "Gözünü örten saç", "Kırık kılıç"], ["Spira", "Zanarkand", "Yuna'nın hac yolculuğu"], ["Yuna'nın koruyucularına rehberlik eder", "Sakin ve deneyimli bir savaşçıdır", "Geçmişine dair gerçeği uzun süre saklar"]),
+  createGameCharacter(1415, "Vaan", ["vaan", "vaan final fantasy"], ["Final Fantasy XII"], ["Beyaz yelek", "Kısa sarı saç", "Hafif zırh"], ["Rabanastre", "Dalmasca", "Gökyüzü korsanları"], ["Gökyüzünde korsan olmayı hayal eder", "Ashelia ile yolculuğa çıkar", "Sokaklarda büyümüş genç bir maceracıdır"]),
+  createGameCharacter(1416, "Balthier", ["balthier", "balthier final fantasy"], ["Final Fantasy XII"], ["Uzun saç", "Mavi yelek", "Tabanca"], ["Gökyüzü korsanları", "Strahl hava gemisi", "Ivalice"], ["Kendini hikâyenin başkahramanı ilan eder", "Fran ile birlikte hava korsanlığı yapar", "Gerçek adı Ffamran mid Bunansa'dır"]),
+  createGameCharacter(1417, "Celes Chere", ["celes chere", "celes"], ["Final Fantasy VI"], ["Sarı saç", "General üniforması", "Kılıç"], ["Gestahl İmparatorluğu", "Dünya Felaketi", "Opera sahnesi"], ["Eski bir imparatorluk generalidir", "Runik yeteneği büyüleri emebilir", "Ünlü opera sahnesinde başrol söyler"]),
+  createGameCharacter(1418, "Rinoa Heartilly", ["rinoa heartilly", "rinoa"], ["Final Fantasy VIII"], ["Mavi-beyaz ceket", "Uzun koyu saç", "Blaster Edge"], ["Galbadia", "SeeD paralı askerleri", "Squall'ın ekibi"], ["Timber Owls grubuna katılır", "Angelo adlı köpeğiyle birlikte savaşır", "Hikâyesi Squall ile yakınlaşmasıyla gelişir"]),
+  createGameCharacter(1419, "Edea Kramer", ["edea kramer", "edea"], ["Final Fantasy VIII"], ["Siyah elbise", "Beyaz yüz boyası", "Boynuz biçimli saç"], ["Galbadia", "Büyücülerin dönemi", "Orphanage"], ["Güçlü bir büyücü olarak ortaya çıkar", "Squall'ın çocukluk yurduyla bağlantısı vardır", "Ciddi görünümünün altında koruyucu bir yan taşır"]),
+  createGameCharacter(1420, "Basch fon Ronsenburg", ["basch fon ronsenburg", "basch"], ["Final Fantasy XII"], ["Zırhlı şövalye", "Kısa sakal", "Kılıç"], ["Dalmasca Krallığı", "Nalbina zindanı", "Ivalice"], ["Dalmasca'nın eski kaptanıdır", "Kralı öldürmekle suçlanır", "Ashe'nin direnişine bağlılığını sürdürür"]),
+
+  // Nintendo konsol oyunları
+  createGameCharacter(1421, "Diddy Kong", ["diddy kong", "diddy"], ["Donkey Kong Country", "Nintendo"], ["Kırmızı şapka", "Kırmızı tişört", "Uzun kuyruk"], ["Donkey Kong Adası", "Kremlingler", "Kongo Ormanı"], ["Donkey Kong'un çevik yardımcısıdır", "Sırtında iki küçük fıçı taşır", "Maymun çevikliğiyle engelleri aşar"]),
+  createGameCharacter(1422, "King Boo", ["king boo", "kral boo"], ["Luigi's Mansion", "Nintendo"], ["Büyük hayalet", "Taç", "Mor dil"], ["Boo hayaletleri", "Perili malikâne", "Luigi'nin korkuları"], ["Boo hayaletlerinin kralıdır", "Luigi's Mansion'da Luigi'yi tuzağa düşürür", "Görünmez olup yeniden ortaya çıkabilir"]),
+  createGameCharacter(1423, "Shy Guy", ["shy guy", "shyguy"], ["Super Mario Bros. 2", "Nintendo"], ["Beyaz maske", "Renkli başlık", "Kapüşon"], ["Mantar Krallığı", "Subcon", "Koopa ordusu"], ["Yüzünü maskesinin ardında saklar", "Farklı renklerde türleri bulunur", "Mario dünyasının sık görülen düşmanlarındandır"]),
+  createGameCharacter(1424, "Birdo", ["birdo", "birdetta"], ["Super Mario Bros. 2", "Nintendo"], ["Pembe gövde", "Kırmızı fiyonk", "Hortum biçimli ağız"], ["Subcon", "Mantar Krallığı", "Mario spor oyunları"], ["Ağzından yumurta fırlatabilir", "İlk kez Super Mario Bros. 2'de göründü", "Mario spor oyunlarında da yer alır"]),
+  createGameCharacter(1425, "Pauline", ["pauline", "belediye başkanı pauline"], ["Donkey Kong", "Super Mario Odyssey", "Nintendo"], ["Kırmızı elbise", "Uzun kahverengi saç", "Şapka"], ["New Donk City", "New Donk belediyesi", "Mantar Krallığı"], ["New Donk City'nin belediye başkanıdır", "Jump Up, Super Star! şarkısını seslendirir", "Mario'nun eski tanıdıklarından biridir"]),
+  createGameCharacter(1426, "Kamek", ["kamek", "magikoopa kamek"], ["Yoshi's Island", "Nintendo"], ["Mavi cüppe", "Gözlük", "Sihirli asa"], ["Koopa ordusu", "Bowser'ın şatosu", "Yoshi dünyası"], ["Bowser'ı küçükken büyüten Magikoopa'dır", "Asasıyla nesneleri büyütebilir", "Yoshi'nin karşısına sık sık çıkar"]),
+  createGameCharacter(1427, "Toadette", ["toadette"], ["Mario Kart", "New Super Mario Bros. U", "Nintendo"], ["Pembe benekli başlık", "İki örgü benzeri uzantı", "Pembe kıyafet"], ["Mantar Krallığı", "Toad kasabası", "Mario Kart yarışları"], ["Toad'ın pembe kıyafetli arkadaşıdır", "Bazı oyunlarda Peachette biçimine dönüşebilir", "Yarış ve platform oyunlarında görünür"]),
+  createGameCharacter(1428, "Petey Piranha", ["petey piranha", "petey"], ["Super Mario Sunshine", "Nintendo"], ["Dev bitki gövdesi", "Benekli baş", "Yaprak kollar"], ["Isle Delfino", "Pinna Park", "Mantar Krallığı"], ["İlk kez Isle Delfino'da Mario'nun karşısına çıkar", "Uçarak hareket edebilir", "Mario spor oyunlarında da yer alır"]),
+  createGameCharacter(1429, "Funky Kong", ["funky kong", "funky"], ["Donkey Kong Country", "Nintendo"], ["Güneş gözlüğü", "Bandana", "Kaslı maymun"], ["Donkey Kong Adası", "Funky'nin Uçuş Hizmeti", "Kongo Ormanı"], ["Donkey Kong ekibine araç ve ulaşım sağlar", "Sörf tahtası ve havacılıkla özdeşleşir", "Rahat tavırlı bir Kong üyesidir"]),
+  createGameCharacter(1430, "Dixie Kong", ["dixie kong", "dixie"], ["Donkey Kong Country 2", "Nintendo"], ["Sarı şapka", "Sarı saç", "Pembe bere"], ["Krokodile Adası", "Donkey Kong Adası", "Kremlingler"], ["Saçını helikopter gibi çevirerek süzülebilir", "Diddy Kong ile birlikte Donkey Kong'u arar", "Kong ailesinin çevik üyelerindendir"]),
+
+  // Korku
+  createGameCharacter(1431, "Carlos Oliveira", ["carlos oliveira", "carlos"], ["Resident Evil 3", "Resident Evil 3 Remake"], ["U.B.C.S. üniforması", "Koyu saç", "Askerî ekipman"], ["Raccoon City", "Umbrella paralı askerleri", "Raccoon City salgını"], ["Jill Valentine ile birlikte şehirden kaçmaya çalışır", "Umbrella'nın U.B.C.S. biriminde görev yapar", "Salgın sırasında sivillere yardım eder"]),
+  createGameCharacter(1432, "Harry Mason", ["harry mason", "harry"], ["Silent Hill"], ["Kot ceket", "Sıradan baba görünümü", "El feneri"], ["Silent Hill kasabası", "Sisli sokaklar", "Kayıp kızı Cheryl"], ["Kayıp kızını aramak için kasabaya gelir", "Kasabanın doğaüstü olaylarıyla yüzleşir", "Serinin ilk oyunundaki ana karakterdir"]),
+  createGameCharacter(1433, "Travis Grady", ["travis grady", "travis"], ["Silent Hill: Origins"], ["Kamyon şoförü kıyafeti", "Kısa saç", "Güçlü yapılı"], ["Silent Hill", "Yanmış ev", "Geçmişin anıları"], ["Kasabaya giderken yanan bir evde bir çocuğu kurtarır", "Kamyon şoförü olarak çalışır", "Kendi bastırılmış anılarıyla karşılaşır"]),
+  createGameCharacter(1434, "Walter Sullivan", ["walter sullivan", "walter"], ["Silent Hill 4: The Room"], ["Solgun yüz", "Uzun saç", "Koyu palto"], ["Ashfield", "302 numaralı oda", "21 Sakrament ritüeli"], ["Odanın duvarlarında açılan geçitlerle ilişkilidir", "Çocukluğunda Wish House yetimhanesinde büyür", "Kendini gerçekleştirdiği ritüelin merkezine koyar"]),
+  createGameCharacter(1435, "Alex Shepherd", ["alex shepherd"], ["Silent Hill: Homecoming"], ["Askerî ceket", "Kısa kahverengi saç", "Yara izleri"], ["Shepherd's Glen", "Silent Hill", "Kayıp kardeşi Joshua"], ["Asker olarak görev yaptığını sanarak eve döner", "Kardeşinin kayboluşunu araştırır", "Ailesinin kasabayla bağını ortaya çıkarır"]),
+  createGameCharacter(1436, "Nicole Brennan", ["nicole brennan", "nicole"], ["Dead Space", "Dead Space Remake"], ["USG Ishimura sağlık görevlisi", "Koyu saç", "Tıbbi üniforma"], ["USG Ishimura", "Aegis VII", "Isaac Clarke'ın geçmişi"], ["Ishimura'da görevli baş sağlık memurudur", "Isaac'ın gemiye gelişini etkileyen mesaj bırakır", "Görüntü kayıtları olayların anlaşılmasında önem taşır"]),
+  createGameCharacter(1437, "Ellie Langford", ["ellie langford"], ["Dead Space 2", "Dead Space 3"], ["Mühendis tulumu", "Göz bandı", "Kısa kızıl saç"], ["Titan İstasyonu", "Tau Volantis", "Ishimura geçmişi"], ["Marker olaylarından sağ kurtulmuş bir pilottur", "Isaac ile birlikte Necromorph tehdidine karşı koyar", "Uzay araçlarını kullanma becerisiyle öne çıkar"]),
+  createGameCharacter(1438, "Moira Burton", ["moira burton", "moira"], ["Resident Evil: Revelations 2"], ["Punk tarzı kıyafet", "El feneri", "Koyu saç"], ["Sovyet adası", "Claire Redfield", "Barry Burton'ın ailesi"], ["Barry Burton'ın kızıdır", "Claire Redfield ile adada esir düşer", "Silah kullanmak yerine el feneri ve levye taşır"]),
+  createGameCharacter(1439, "Barry Burton", ["barry burton", "barry"], ["Resident Evil", "Resident Evil: Revelations 2"], ["S.T.A.R.S. yeleği", "Geniş yapılı", "Tabanca"], ["Raccoon City", "S.T.A.R.S. ekibi", "Terrasave"], ["S.T.A.R.S. ekibinin silah uzmanıdır", "Kızlarını korumak için tehlikeli kararlar alır", "Jill Valentine'ın eski ekip arkadaşıdır"]),
+  createGameCharacter(1440, "Sherry Birkin", ["sherry birkin", "sherry"], ["Resident Evil 2", "Resident Evil 6"], ["Açık renk saç", "R.P.D. ceketi", "Gizli servis kıyafeti"], ["Raccoon City", "Umbrella laboratuvarları", "ABD güvenlik teşkilatı"], ["William ve Annette Birkin'in kızıdır", "Leon ve Claire tarafından Raccoon City'den kurtarılır", "Yıllar sonra devlet ajanı olarak görev yapar"]),
+
+  // FPS / Aksiyon
+  createGameCharacter(1441, "B.J. Blazkowicz", ["b.j. blazkowicz", "bj blazkowicz", "william blazkowicz"], ["Wolfenstein", "Birinci şahıs shooter"], ["Askerî kıyafet", "Kısa saç", "Ağır silahlar"], ["Nazi işgali altındaki Avrupa", "Kuşatma altındaki direniş", "Wolfenstein şatosu"], ["Nazi rejimine karşı savaşan Amerikalı askerdir", "Uzun soluklu Wolfenstein serisinin başkahramanıdır", "Takma adı B.J. olarak kısaltılır"]),
+  createGameCharacter(1442, "Jesse Faden", ["jesse faden", "jesse"], ["Control", "Üçüncü şahıs shooter"], ["Kırmızı saç", "Hizmet tabancası", "Federal Bureau of Control rozeti"], ["Oldest House", "Federal Bureau of Control", "Hiss istilası"], ["Kayıp kardeşi Dylan'ı ararken FBC'ye gelir", "Hizmet tabancası biçim değiştirebilir", "Telekinetik güçler kazanır"]),
+  createGameCharacter(1443, "Jack Cooper", ["jack cooper", "cooper titanfall"], ["Titanfall 2", "Birinci şahıs shooter"], ["Pilot zırhı", "Kask", "Taktiksel ekipman"], ["Frontier savaşı", "Militia kuvvetleri", "BT-7274"], ["Deneyimli Pilot'un yerini görev sırasında alır", "BT-7274 adlı Titan ile bağ kurar", "Militia saflarında IMC'ye karşı savaşır"]),
+  createGameCharacter(1444, "BT-7274", ["bt-7274", "bt 7274", "bt"], ["Titanfall 2", "Birinci şahıs shooter"], ["Devasa Titan gövdesi", "Mavi optik sensör", "Vortex kalkanı"], ["Frontier", "Militia Pilot programı", "Jack Cooper"], ["Bir Vanguard sınıfı Titandır", "Pilot Kaptan Lastimosa'nın Titanıydı", "Cooper ile Protocol 3'ü yerine getirmeye çalışır"]),
+  createGameCharacter(1445, "Viper", ["viper titanfall", "viper"], ["Titanfall 2", "Birinci şahıs shooter"], ["Pilot kaskı", "Northstar Titanı", "Uçuş teçhizatı"], ["Apex Predators", "Frontier savaşı", "Typhon gezegeni"], ["Northstar sınıfı Titan kullanır", "Apex Predators grubunun Pilotlarından biridir", "Gökyüzündeki hareket kabiliyetiyle tanınır"]),
+  createGameCharacter(1446, "Cayde-6", ["cayde-6", "cayde six"], ["Destiny", "Birinci şahıs shooter"], ["Exo yüzü", "Pelerin", "Altıpatlar"], ["Last City", "Vanguard", "The Reef"], ["Hunter sınıfının Vanguard lideriydi", "Ace of Spades adlı tabancayı kullanır", "Mizahı ve hikâye anlatıcılığıyla bilinir"]),
+  createGameCharacter(1447, "Zavala", ["zavala", "commander zavala"], ["Destiny", "Birinci şahıs shooter"], ["Mavi tenli Awoken", "Titan zırhı", "Vanguard pelerini"], ["Last City", "Vanguard", "The Tower"], ["Titan sınıfının Vanguard komutanıdır", "Şehri koruyan Guardian'ları yönetir", "Sakin ve disiplinli liderliğiyle tanınır"]),
+  createGameCharacter(1448, "Lilith", ["lilith borderlands", "lilith the siren", "lilith"], ["Borderlands", "Looter shooter"], ["Kızıl saç", "Siren dövmeleri", "Pelerin"], ["Pandora", "Crimson Raiders", "Firehawk efsanesi"], ["Siren güçlerine sahip bir Vault Hunter'dır", "Firehawk lakabıyla tanınır", "Crimson Raiders'ın liderliğini üstlenir"]),
+  createGameCharacter(1449, "Roland", ["roland borderlands", "roland"], ["Borderlands", "Looter shooter"], ["Askerî zırh", "Kırmızı beret", "Taret"], ["Pandora", "Crimson Lance", "Crimson Raiders"], ["Crimson Lance'in eski askeridir", "Savaş alanına otomatik taret yerleştirir", "Crimson Raiders'ın ilk liderlerinden olur"]),
+  createGameCharacter(1450, "Mordecai", ["mordecai borderlands", "mordecai"], ["Borderlands", "Looter shooter"], ["Uzun pelerin", "Keskin nişancı tüfeği", "Yırtıcı kuş Bloodwing"], ["Pandora", "Crimson Raiders", "Fyrestone"], ["Keskin nişancı yeteneğiyle tanınır", "Bloodwing adlı yırtıcı kuşla birlikte hareket eder", "İlk oyundaki dört Vault Hunter'dan biridir"]),
+
+  // Açık dünya
+  createGameCharacter(1451, "Dani Rojas", ["dani rojas", "dani far cry 6"], ["Far Cry 6", "Açık dünya"], ["Yara askerî üniforması", "Bandana", "El yapımı silahlar"], ["Yara adası", "Libertad direnişi", "Esperanza"], ["Antón Castillo rejimine karşı Libertad'a katılır", "Oyuncu karakterin görünüşünü seçebilir", "Yara'nın farklı bölgelerinde direnişe yardım eder"]),
+  createGameCharacter(1452, "Tommy Angelo", ["tommy angelo", "tommy mafia"], ["Mafia: Definitive Edition", "Açık dünya"], ["1930'lar takım elbisesi", "Şapka", "Koyu palto"], ["Lost Heaven", "Salieri ailesi", "Prohibition dönemi"], ["Önce taksi şoförü olarak çalışır", "Salieri mafya ailesine katılır", "Polise verdiği ifadelerle hayatını anlatır"]),
+  createGameCharacter(1453, "Vito Scaletta", ["vito scaletta", "vito"], ["Mafia II", "Açık dünya"], ["Takım elbise", "Kısa koyu saç", "Askerî geçmiş"], ["Empire Bay", "Falcone ailesi", "İkinci Dünya Savaşı sonrası"], ["Savaş sonrası evine dönen İtalyan-Amerikalıdır", "Joe Barbaro ile birlikte suç dünyasına girer", "Empire Bay'de mafya aileleri arasında yükselir"]),
+  createGameCharacter(1454, "Lincoln Clay", ["lincoln clay", "lincoln"], ["Mafia III", "Açık dünya"], ["Askerî ceket", "Vietnam gazisi", "Koyu ten"], ["New Bordeaux", "Black Mob", "Vietnam sonrası Amerika"], ["Vietnam'dan döndükten sonra ailesi saldırıya uğrar", "New Bordeaux suç örgütünü dağıtmaya çalışır", "Savaş deneyimini çatışmalarda kullanır"]),
+  createGameCharacter(1455, "Edward Kenway", ["edward kenway", "edward"], ["Assassin's Creed IV: Black Flag", "Açık dünya"], ["Korsan ceketi", "Çift kılıç", "Gizli bıçaklar"], ["Karayipler", "Jackdaw gemisi", "Altın Çağ korsanları"], ["Galli korsan olarak yola çıkar", "Jackdaw adlı geminin kaptanıdır", "Assassin ve Templar mücadelesine karışır"]),
+  createGameCharacter(1456, "Evie Frye", ["evie frye", "evie"], ["Assassin's Creed Syndicate", "Açık dünya"], ["Kapüşonlu ceket", "Gizli bıçak", "Koyu kıyafet"], ["Viktorya dönemi Londra'sı", "Rooks çetesi", "Jack the Ripper dönemi"], ["İkiz kardeşi Jacob ile Londra'ya gelir", "Gizliliği ve planlı yaklaşımıyla öne çıkar", "Pieces of Eden araştırmasını sürdürür"]),
+  createGameCharacter(1457, "Jacob Frye", ["jacob frye", "jacob"], ["Assassin's Creed Syndicate", "Açık dünya"], ["Uzun ceket", "Koyu şapka", "Boks eldivenleri"], ["Viktorya dönemi Londra'sı", "Rooks çetesi", "Whitechapel"], ["İkiz kardeşi Evie ile Londra'ya gelir", "Rooks adlı sokak çetesini kurar", "Şehrin kontrolü için Blighters'a karşı mücadele eder"]),
+  createGameCharacter(1458, "Shay Cormac", ["shay cormac", "shay"], ["Assassin's Creed Rogue", "Açık dünya"], ["Denizci ceketi", "Yeşil pelerin", "Gizli bıçak"], ["Kuzey Atlantik", "Morrigan gemisi", "Yedi Yıl Savaşı"], ["Assassin tarikatından ayrılıp Templar'lara katılır", "Morrigan adlı geminin kaptanıdır", "Eski müttefikleriyle karşı karşıya gelir"]),
+  createGameCharacter(1459, "Johnny Klebitz", ["johnny klebitz"], ["Grand Theft Auto IV: The Lost and Damned", "Açık dünya"], ["Motosiklet yeleği", "Deri kıyafet", "Sakal"], ["Liberty City", "The Lost MC", "Alderney"], ["The Lost motosiklet çetesinin başkanıdır", "Motosiklet kültürüyle özdeşleşir", "Çete içindeki iktidar mücadelesinde yer alır"]),
+  createGameCharacter(1460, "Hugo Kupka", ["hugo kupka", "hugo kupka final fantasy"], ["Final Fantasy XVI", "Açık dünya"], ["Şık soylu kıyafeti", "Koyu saç", "Dominant güçleri"], ["Dhalmekia Cumhuriyeti", "Valisthea", "Titan'ın Dominantı"], ["Dhalmekia'nın ekonomik danışmanıdır", "Titan'ın Dominantı olarak devasa güce sahiptir", "Benedikta ile ilişkisi olayları etkiler"]),
+
+  // Bağımsız oyunlar
+  createGameCharacter(1461, "Baba", ["baba", "baba is you"], ["Hempuli'nin 2019 çıkışlı oyunu", "Bağımsız bulmaca oyunu"], ["Küçük beyaz koyun benzeri karakter", "Basit piksel çizimi"], ["Kuralları değiştirilebilen bulmaca dünyaları"], ["Ekrandaki kelime bloklarını hareket ettirerek oyun kurallarını değiştirir", "Kazanma koşulunu bile yeniden yazabilir", "Bağımsız oyun tasarımının yaratıcı örneklerindendir"]),
+  createGameCharacter(1462, "Zote", ["zote", "zote the mighty"], ["Hollow Knight", "Bağımsız metroidvania"], ["Beyaz maske", "Tahta kılıç", "Gri pelerin"], ["Hallownest", "Greenpath", "Colosseum of Fools"], ["Hayatına yön verdiğini söylediği 57 kural sıralar", "Zayıf bir tahta silah taşır", "Sık sık başına iş açan gezgin bir böcektir"]),
+  createGameCharacter(1463, "Quirrel", ["quirrel", "quirrel hollow knight"], ["Hollow Knight", "Bağımsız metroidvania"], ["Mavi pelerin", "Beyaz maske", "Çivi"], ["Hallownest", "Blue Lake", "Monomon arayışı"], ["Hallownest'i keşfeden meraklı bir gezgindir", "Monomon'un mührünü araştırır", "Blue Lake kıyısında oyuncuyla son kez karşılaşır"]),
+  createGameCharacter(1464, "Grimm", ["grimm", "nightmare king grimm"], ["Hollow Knight ek içerik paketi", "Bağımsız metroidvania"], ["Kırmızı pelerin", "Uzun sivri maske", "Ateş efektleri"], ["Hallownest", "Dirtmouth'ta kurulan çadır", "Kâbus diyarı"], ["Gezgin tiyatro grubunun lideridir", "Ritüel için oyuncudan alev toplamasını ister", "Hızlı ve ateş temelli saldırılar kullanır"]),
+  createGameCharacter(1465, "Elderbug", ["elderbug", "elder bug"], ["Hollow Knight", "Bağımsız metroidvania"], ["Yaşlı böcek", "Yuvarlak gövde", "Dirtmouth kıyafeti"], ["Dirtmouth", "Hallownest", "Stag Station"], ["Dirtmouth'ta yaşayan yaşlı kasaba sakinidir", "Gezgin şövalyeye krallık hakkında bilgi verir", "Kasabanın ıssızlığına rağmen orada kalır"]),
+  createGameCharacter(1466, "Niko", ["niko oneshot", "niko"], ["OneShot", "Bağımsız macera oyunu"], ["Kedi benzeri gözler", "Mavi şapka", "Sarı gözler"], ["Solgun dünya", "Güneş ampulü", "Oyuncuyla kurulan bağ"], ["Kayıp dünyaya uyanan çocuktur", "Güneşi andıran ampulü hedefine ulaştırmaya çalışır", "Oyun oyuncuya doğrudan seslenir"]),
+  createGameCharacter(1467, "Gomez", ["gomez fez", "gomez"], ["Fez", "Bağımsız bulmaca platform oyunu"], ["Beyaz gövde", "Kırmızı fes", "Küçük boy"], ["2D ve 3D dünyalar", "Antik küpler", "İki boyutlu bir köy"], ["Fez adlı sihirli başlığı bulur", "Dünyayı farklı perspektiflere döndürebilir", "Kayıp küp parçalarını arar"]),
+  createGameCharacter(1468, "The Traveler", ["the traveler", "journey traveler", "journey gezgini"], ["Journey", "Bağımsız keşif oyunu"], ["Kırmızı pelerin", "Kumaş kapüşon", "Işıyan atkı"], ["Uzak dağ", "Kum denizi", "Kadim kalıntılar"], ["Uzakta görünen dağa doğru ilerler", "Atkısındaki enerjiyle havada süzülebilir", "Başka oyuncularla sözsüz biçimde karşılaşabilir"]),
+  createGameCharacter(1469, "Henry Stickmin", ["henry stickmin", "henry"], ["PuffballsUnited yapımı", "Bağımsız seçim oyunu"], ["Çöp adam çizimi", "Siyah siluet", "Basit yüz çizgileri"], ["Hapishane", "Bankalar", "Uzay istasyonu"], ["Başarısı oyuncunun seçtiği yola göre değişir", "Kaçış ve soygun girişimlerinde farklı araçlar kullanır", "Kararlarla dallanan komik sahneleriyle bilinir"]),
+  createGameCharacter(1470, "The Fox", ["the fox tunic", "tunic fox", "tunic tilkisi", "the fox"], ["TUNIC", "Bağımsız aksiyon oyunu"], ["Turuncu kürk", "Yeşil tunik", "Küçük kalkan"], ["Uzak ada", "Eski tapınaklar", "Gizemli oyun kılavuzu"], ["Oyuncu onu isimsiz bir tilki olarak kontrol eder", "Kayıp kılavuz sayfalarını bulur", "Oyun kılavuzunun büyük bölümü kurgusal bir yazı sistemiyle yazılmıştır"]),
+
+  // Dövüş oyunları
+  createGameCharacter(1471, "Akira Yuki", ["akira yuki", "akira"], ["Virtua Fighter", "Dövüş oyunu"], ["Beyaz karate giysisi", "Kırmızı eldiven", "Siyah saç"], ["Yuki ailesi", "Dünya dövüş turnuvası", "Japonya"], ["Hagakure stilinde dövüş sanatları kullanır", "Virtua Fighter serisinin ana karakteridir", "Dövüşü teknik ve disiplinle kazanmayı amaçlar"]),
+  createGameCharacter(1472, "Pai Chan", ["pai chan", "pai"], ["Virtua Fighter", "Dövüş oyunu"], ["Çin operası esintili kıyafet", "Uzun siyah saç", "Kırmızı-beyaz kostüm"], ["Hong Kong", "Chan ailesi", "Dünya dövüş turnuvası"], ["Babasına meydan okuyarak kendi yolunu arar", "Jeet Kune Do temelli bir stil kullanır", "Virtua Fighter turnuvalarına katılır"]),
+  createGameCharacter(1473, "Kage-Maru", ["kage-maru", "kage maru", "kagemaru"], ["Virtua Fighter", "Dövüş oyunu"], ["Ninja giysisi", "Maske", "Koyu renk zırh"], ["Hagakure köyü", "J6 örgütü", "Yuki ailesi"], ["Hagakure ninja klanının üyesidir", "Annesini kurtarmak için J6 ile savaşır", "Virtua Fighter serisinin gizemli ninja dövüşçüsüdür"]),
+  createGameCharacter(1474, "Sarah Bryant", ["sarah bryant", "sarah"], ["Virtua Fighter", "Dövüş oyunu"], ["Sarı saç", "Mavi dövüş kıyafeti", "Beyaz eldiven"], ["San Francisco", "Bryant ailesi", "J6 örgütü"], ["Jacky Bryant'ın kız kardeşidir", "J6 tarafından kontrol edilmiştir", "Jeet Kune Do kullanır"]),
+  createGameCharacter(1475, "Jacky Bryant", ["jacky bryant", "jacky"], ["Virtua Fighter", "Dövüş oyunu"], ["Sarı saç", "Motosiklet ceketi", "Mavi gözlük"], ["San Francisco", "Daytona yarışları", "J6 örgütü"], ["Profesyonel yarış pilotudur", "Kardeşi Sarah'ı J6'dan kurtarmaya çalışır", "Jeet Kune Do tekniğiyle dövüşür"]),
+  createGameCharacter(1476, "Sophitia Alexandra", ["sophitia alexandra", "sophitia"], ["Soulcalibur", "Dövüş oyunu"], ["Beyaz elbise", "Kalkan", "Kısa kılıç"], ["Antik Yunan", "Ares'in tapınağı", "Soul Edge"], ["Hephaestus tarafından göreve çağrılır", "Kalkan ve kılıçla birlikte dövüşür", "Soul Edge'i yok etmeye çalışır"]),
+  createGameCharacter(1477, "Nightmare", ["nightmare soulcalibur", "nightmare"], ["Soulcalibur", "Dövüş oyunu"], ["Mavi zırh", "Dev kılıç Soul Edge", "Tek göz"], ["Ostrheinsburg Kalesi", "Soul Edge", "Kayıp ruhlar"], ["Soul Edge'in yozlaştırdığı savaşçıdır", "Kocaman kılıcıyla geniş darbeler indirir", "Soulcalibur serisinin başlıca kötü karakteridir"]),
+  createGameCharacter(1478, "Taki", ["taki soulcalibur", "taki"], ["Soulcalibur", "Dövüş oyunu"], ["Kırmızı ninja kıyafeti", "Maske", "İkiz hançerler"], ["Japonya", "Fu-Ma ninja klanı", "Soul Edge"], ["Kötü ruhları avlayan bir ninjadır", "Kısa menzilde çok hızlı saldırır", "Soul Edge'i yok etmeye çalışır"]),
+  createGameCharacter(1479, "Mitsurugi", ["mitsurugi", "heishiro mitsurugi"], ["Soulcalibur", "Dövüş oyunu"], ["Samuray zırhı", "Katana", "Topuz biçimli saç"], ["Sengoku dönemi Japonya'sı", "Savaş meydanları", "Soul Edge arayışı"], ["Japon samurayıdır", "Kılıç ustalığını sınamak için güçlü rakipler arar", "Silah ateşli tüfeklerin yayılmasına karşılık kılıcına güvenir"]),
+  createGameCharacter(1480, "Astaroth", ["astaroth soulcalibur", "astaroth"], ["Soulcalibur", "Dövüş oyunu"], ["Devasa gövde", "Boynuzlu miğfer", "Büyük balta"], ["Ares'in tapınağı", "Ostrheinsburg", "Soul Edge"], ["Kötü güçlerce yaratılmış yapay savaşçıdır", "Dev baltasıyla rakiplerini uzak tutar", "Mitsurugi'nin tekniğini temel alan bir dövüş stiline sahiptir"]),
+
+  // Strateji / MOBA
+  createGameCharacter(1481, "Shadow Fiend", ["shadow fiend", "nevermore"], ["Dota 2", "MOBA"], ["Alevli zırh", "Kırmızı ruh enerjisi", "Pençeli eller"], ["Abyss", "Çalınmış ruhlar", "Dire tarafı"], ["Öldürdüğü yaratıkların ruhlarını toplar", "Ruh enerjisini düşmanlara geri fırlatır", "Nevermore adıyla da bilinir"]),
+  createGameCharacter(1482, "Windranger", ["windranger", "lyralei"], ["Dota 2", "MOBA"], ["Kızıl saç", "Yeşil pelerin", "Yay"], ["Yüksek ormanlar", "Radiant tarafı", "Rüzgârın gücü"], ["Rüzgârı kullanarak çok hızlı hareket eder", "Uzak mesafeden ok atar", "Lyralei adıyla da anılır"]),
+  createGameCharacter(1483, "Phantom Assassin", ["phantom assassin", "mortred"], ["Dota 2", "MOBA"], ["Mavi başlık", "İkiz bıçaklar", "Gizli yüz"], ["Sisters of the Veil", "Gölge tarikatı", "Dire tarafı"], ["Gölge tarikatı tarafından yetiştirilmiştir", "Görünmez biçimde hedeflerine yaklaşır", "Kritik darbeleriyle bilinir"]),
+  createGameCharacter(1484, "Drow Ranger", ["drow ranger", "traxex"], ["Dota 2", "MOBA"], ["Mavi ten", "Beyaz saç", "Buzlu yay"], ["Drow halkı", "Kuzey ormanları", "Radiant tarafı"], ["Traxex adıyla da bilinir", "Buzlu oklarıyla rakiplerini yavaşlatır", "Uzak mesafeden nişan alır"]),
+  createGameCharacter(1485, "Earthshaker", ["earthshaker", "raigor stonehoof"], ["Dota 2", "MOBA"], ["Minotor benzeri görünüm", "Büyük totem", "Taş zırh"], ["Doğanın gücü", "Radiant tarafı", "Toprak sarsıntıları"], ["Raigor Stonehoof adıyla da bilinir", "Totemiyle yere vurarak geniş alana etki eder", "Yer çatlaklarıyla rakiplerin yolunu keser"]),
+  createGameCharacter(1486, "Orianna", ["orianna league of legends", "orianna"], ["League of Legends", "MOBA"], ["Porselen mekanik beden", "Mekanik top", "Mavi elbise"], ["Piltover", "Hextech teknolojisi", "Saat gibi işleyen düzen"], ["Babası tarafından mekanik bir bedende yeniden yapılmıştır", "Savaş alanındaki topunu uzaktan yönetir", "Hassas konumlandırma gerektiren bir şampiyondur"]),
+  createGameCharacter(1487, "Warwick", ["warwick league of legends", "warwick"], ["League of Legends", "MOBA"], ["Sibernetik kurt", "Pençeler", "Kimyasal tüpler"], ["Zaun", "Yeraltı sokakları", "Kimyasal deneyler"], ["Zaun sokaklarında avını koku yoluyla bulur", "Geçmişinde insan olduğu ima edilir", "Kimyasal deneyler onu vahşi bir yaratığa dönüştürür"]),
+  createGameCharacter(1488, "Bard", ["bard league of legends", "bard"], ["League of Legends", "MOBA"], ["Maskeli kozmik gezgin", "Uçuşan Meeps", "Altın çan"], ["Runeterra", "Kozmik denge", "Kadim eserler"], ["Evrenin dengesini korumak için dolaşır", "Meeps adlı ruhani yardımcıları vardır", "Rakipleri kısa süreliğine donuk altına çevirebilir"]),
+  createGameCharacter(1489, "Riven", ["riven league of legends", "riven"], ["League of Legends", "MOBA"], ["Beyaz saç", "Kırık kılıç", "Noxus zırhı"], ["Noxus", "Ionia", "Savaşın ardından sürgün"], ["Eskiden Noxus ordusunda savaşmıştır", "Büyülü kılıcı parçalanmıştır", "Geçmişinin yüküyle kendi yolunu arar"]),
+  createGameCharacter(1490, "Draven", ["draven league of legends", "draven"], ["League of Legends", "MOBA"], ["Gösterişli zırh", "İki döner balta", "Bıyık"], ["Noxus", "Gladyatör arenası", "Noxus’un seyirlik infazları"], ["Noxus arenasının ünlü celladıdır", "Dönen baltalarını yakalayıp yeniden fırlatır", "Şöhretini ve seyircilerin alkışını sever"]),
+
+  // Hikâye / macera
+  createGameCharacter(1491, "Manny Calavera", ["manny calavera", "manny"], ["Grim Fandango", "Hikâye odaklı macera"], ["İskelet yüzü", "Takım elbise", "Siyah fötr şapka"], ["Ölüler Diyarı", "El Marrow", "Ölüler Günü"], ["Ölen ruhlara seyahat bileti satar", "Mercedes Colomar'ın yolculuğuna yardım eder", "Hikâyesi dört yıla yayılır"]),
+  createGameCharacter(1492, "April Ryan", ["april ryan", "april"], ["The Longest Journey", "Hikâye odaklı macera"], ["Kızıl saç", "Öğrenci kıyafeti", "Eskiz defteri"], ["Stark", "Arcadia", "İkiz dünyalar"], ["Stark ve Arcadia adlı iki dünya arasında yolculuk eder", "Gündelik hayatından fantastik olayların içine çekilir", "Dengeyi koruyan bir Shifter olduğunu öğrenir"]),
+  createGameCharacter(1493, "Kate Walker", ["kate walker", "kate"], ["Syberia", "Hikâye odaklı bulmaca"], ["Kızıl saç", "İş kadını kıyafeti", "Kışlık palto"], ["Valadilène", "Otomaton fabrikası", "Sibirya yolculuğu"], ["Bir fabrikadaki satış işlemi için Avrupa'ya gelir", "Hans Voralberg'i bulmak üzere kıtayı aşar", "Hikâyesi otomatonlarla dolu kasabalardan geçer"]),
+  createGameCharacter(1494, "Ethan Mars", ["ethan mars"], ["Heavy Rain", "Seçimlere dayalı hikâye"], ["Baba görünümü", "Gri ceket", "Origami katili ipuçları"], ["Philadelphia", "Kayıp oğlu Shaun", "Origami katili soruşturması"], ["Kaybolan oğlunu bulmak için tehlikeli sınavlardan geçer", "Oyuncu seçimleri hikâyenin gidişini değiştirir", "Origami katilinin bilmeceleriyle yüzleşir"]),
+  createGameCharacter(1495, "Norman Jayden", ["norman jayden", "norman"], ["Heavy Rain", "Seçimlere dayalı hikâye"], ["FBI ajanı kıyafeti", "ARI gözlüğü", "Mavi ceket"], ["Philadelphia", "FBI", "Origami katili dosyası"], ["Origami katili vakasını araştıran FBI ajanıdır", "ARI adlı artırılmış gerçeklik sistemini kullanır", "Bağımlılığı ve soruşturma baskısıyla mücadele eder"]),
+  createGameCharacter(1496, "Madison Paige", ["madison paige", "madison"], ["Heavy Rain", "Seçimlere dayalı hikâye"], ["Kahverengi saç", "Gazeteci kıyafeti", "Motosiklet"], ["Philadelphia", "Origami katili soruşturması", "Ethan Mars'ın yolu"], ["Gazeteci olarak katil hakkında araştırma yapar", "Ethan Mars'a soruşturmada yardım eder", "Oyuncu kararları onun güvenliğini etkiler"]),
+  createGameCharacter(1497, "Scott Shelby", ["scott shelby", "scott"], ["Heavy Rain", "Seçimlere dayalı hikâye"], ["Trençkot", "Dedektif rozeti", "Astım inhaleri"], ["Philadelphia", "Origami katili soruşturması", "Lauren Winter"], ["Özel dedektif olarak kurban ailelerini sorgular", "Lauren Winter ile birlikte iz sürer", "Oyunun dallanan olay örgüsünün merkezindedir"]),
+  createGameCharacter(1498, "Kara", ["kara detroit become human", "kara"], ["Detroit: Become Human", "Seçimlere dayalı hikâye"], ["Android üniforması", "LED şakak göstergesi", "Kahverengi saç"], ["Detroit", "Alice", "Android hakları"], ["Bir evde hizmetçi olarak çalışır", "Alice'i korumak için evden kaçar", "Kararları insan ve android ilişkisini etkiler"]),
+  createGameCharacter(1499, "Markus", ["markus detroit become human", "markus"], ["Detroit: Become Human", "Seçimlere dayalı hikâye"], ["Android bedeni", "Siyah ceket", "LED şakak göstergesi"], ["Detroit", "Jericho sığınağı", "Android direnişi"], ["Jericho topluluğunda androidlere öncülük eder", "İnsanlarla barışçıl ya da sert bir yol seçebilir", "Resim ve müzikle ilgilenir"]),
+  createGameCharacter(1500, "Cuno", ["cuno", "cunoesse'in arkadaşı cuno"], ["Disco Elysium", "Hikâye odaklı dedektif oyunu"], ["Pembe mont", "Dağınık saç", "Sokak çocuğu"], ["Martinaise", "Balçık avlusu", "Dedektif soruşturması"], ["Bir cinayet mahallinin yakınında yaşar", "Dedektif Harry'ye kaba sözler ve laflarla karşılık verir", "Çevresindeki çocuklarla karmaşık ilişkisi vardır"]),
+  ...curatedGameCharacterAdditions.map((entry, index) =>
+    createGameCharacter(
+      1501 + index,
+      entry.name,
+      entry.answers,
+      entry.game,
+      entry.appearance,
+      entry.world,
+      entry.clues,
+      entry.tag
+    )
+  ),
 ];
+
+restoreNaturalAliases(gameCharacters, {
+  1007: ["niko"],
+  1024: ["vincent"],
+  1025: ["johnny"],
+  1026: ["spider-man", "spiderman"],
+  1027: ["spider-man", "spiderman", "miles"],
+  1031: ["max"],
+  1033: ["ethan"],
+  1096: ["jin"],
+  1108: ["marcus"],
+  1110: ["faith"],
+  1116: ["ellie"],
+  1177: ["jin"],
+  1184: ["phoenix"],
+  1203: ["max"],
+  1218: ["isaac"],
+  1303: ["claude"],
+  1314: ["marcus"],
+  1315: ["faith"],
+  1323: ["sebastian"],
+  1325: ["miles"],
+  1411: ["vincent"],
+  1459: ["johnny"],
+  1494: ["ethan"],
+});

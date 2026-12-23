@@ -11,3 +11,14 @@ export const normalizeText = (text: string) => {
     .replaceAll("\u00F6", "o")
     .replaceAll("\u00E7", "c");
 };
+
+// Öneri listesi için: noktalama kelime ayırıcı sayılır ("Chun-Li" → "chun li").
+export const normalizeForSearch = (text: string) =>
+  normalizeText(text)
+    .replace(/['’`ʻ.]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+// Cevap karşılaştırması için: boşluk ve noktalama hiç dikkate alınmaz.
+export const normalizeAnswer = (text: string) =>
+  normalizeText(text).replace(/[^\p{L}\p{N}]+/gu, "");
