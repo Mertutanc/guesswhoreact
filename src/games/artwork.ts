@@ -1,10 +1,6 @@
 import type { GuessMode } from "../types/game";
 import type { SubModeKey } from "./subModes";
 
-const backgroundFiles = import.meta.glob<string>("../assets/category-backgrounds/*.jpg", {
-  eager: true,
-  import: "default",
-});
 const cardFiles = import.meta.glob<string>("../assets/category-cards/*.jpg", {
   eager: true,
   import: "default",
@@ -77,9 +73,6 @@ const subModeFileNames: Record<GuessMode, Partial<Record<SubModeKey, string>>> =
     turkishActors: "actor-turkish",
   },
 };
-
-export const getCategoryBackground = (mode: GuessMode) =>
-  backgroundFiles[`../assets/category-backgrounds/${modeFileNames[mode]}.jpg`];
 
 export const getCategoryCard = (mode: GuessMode) =>
   cardFiles[`../assets/category-cards/${modeFileNames[mode]}.jpg`];

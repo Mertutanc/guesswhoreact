@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-import homeBackground from "./assets/home-background.jpg";
 import { HomeScreen } from "./components/HomeScreen";
 import { HowToScreen } from "./components/HowToScreen";
 import { LeaderboardScreen } from "./components/LeaderboardScreen";
@@ -11,7 +10,6 @@ import { SettingsScreen } from "./components/SettingsScreen";
 import { SubModeScreen } from "./components/SubModeScreen";
 import { SummaryScreen } from "./components/SummaryScreen";
 import { loadGuessItems } from "./data/maindata/loadGuessItems";
-import { getCategoryBackground } from "./games/artwork";
 import {
   loadSettings,
   playSound,
@@ -557,11 +555,8 @@ function App() {
     );
   };
 
-  const background = visibleMode ? getCategoryBackground(visibleMode) : homeBackground;
-
   return (
     <main className={`page ${visibleMode ? `mode-${visibleMode}` : ""}`}>
-      <div className="page-background" style={{ backgroundImage: `url(${background})` }} />
       {renderScreen()}
       {panel === "report" && <ReportDialog session={session} onClose={goBack} />}
       <div className="toast-area" aria-live="polite">

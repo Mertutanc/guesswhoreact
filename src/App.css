@@ -2,34 +2,20 @@
 
 .page {
   --accent: #38bdf8;
+  --page-color: #0a0d24;
   --card: rgba(15, 23, 42, 0.92);
-  --overlay: rgba(2, 6, 23, 0.48);
   min-height: 100vh;
+  background: var(--page-color);
   padding: 24px 18px 56px;
 }
 
-.mode-footballer { --accent: #22c55e; --card: rgba(22, 101, 52, 0.92); --overlay: rgba(2, 35, 16, 0.38); }
-.mode-movieCharacter { --accent: #f87171; --card: rgba(127, 29, 29, 0.92); --overlay: rgba(35, 5, 5, 0.38); }
-.mode-gameCharacter { --accent: #c084fc; --card: rgba(88, 28, 135, 0.92); --overlay: rgba(25, 8, 45, 0.36); }
-.mode-nbaStar { --accent: #fb923c; --card: rgba(154, 52, 18, 0.92); --overlay: rgba(18, 24, 48, 0.38); }
-.mode-historicalFigure { --accent: #f97316; --card: rgba(113, 63, 18, 0.92); --overlay: rgba(40, 24, 8, 0.38); }
-.mode-musician { --accent: #f472b6; --card: rgba(131, 24, 67, 0.92); --overlay: rgba(45, 10, 35, 0.38); }
-.mode-actor { --accent: #e879f9; --card: rgba(88, 28, 135, 0.92); --overlay: rgba(42, 18, 62, 0.38); }
-
-.page-background {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-position: center 60%;
-  background-size: cover;
-}
-
-.page-background::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--overlay), var(--overlay)), rgba(2, 6, 23, 0.3);
-}
+.mode-footballer { --accent: #22c55e; --card: rgba(22, 101, 52, 0.92); --page-color: #06200f; }
+.mode-movieCharacter { --accent: #f87171; --card: rgba(127, 29, 29, 0.92); --page-color: #250a0c; }
+.mode-gameCharacter { --accent: #c084fc; --card: rgba(88, 28, 135, 0.92); --page-color: #190a2b; }
+.mode-nbaStar { --accent: #fb923c; --card: rgba(154, 52, 18, 0.92); --page-color: #27110a; }
+.mode-historicalFigure { --accent: #f97316; --card: rgba(113, 63, 18, 0.92); --page-color: #21150a; }
+.mode-musician { --accent: #f472b6; --card: rgba(131, 24, 67, 0.92); --page-color: #280a1b; }
+.mode-actor { --accent: #e879f9; --card: rgba(88, 28, 135, 0.92); --page-color: #1f0a29; }
 
 .screen {
   width: min(1040px, 100%);
