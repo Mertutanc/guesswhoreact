@@ -9,7 +9,7 @@ const cards = [
   },
   {
     title: "🪢 Adam Asmaca",
-    text: "Harf deneyerek cevabı açarsın. 6 yanlış harf hakkın var; her yanlış harf 5 puan düşürür.",
+    text: "Harf deneyerek cevabı açarsın. 6 yanlış harf hakkın var; her yanlış harf 5 puan düşürür. Türkçe harfler ayrı değildir: C hem C'yi hem Ç'yi açar.",
   },
   {
     title: "⏱️ Zamana Karşı",

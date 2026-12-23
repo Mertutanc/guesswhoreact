@@ -9,7 +9,7 @@ export const TIME_ATTACK_SECONDS = 120;
 export const NO_HINT_BONUS = 20;
 export const HANGMAN_MAX_WRONG_GUESSES = 6;
 export const HANGMAN_WRONG_LETTER_COST = 5;
-export const HANGMAN_KEYBOARD_ROWS = ["ABCDEFG", "HIJKLMN", "OPQRSTU", "VWXYZ", "ÇĞİÖŞÜ"];
+export const HANGMAN_KEYBOARD_ROWS = ["ABCDEFG", "HIJKLMN", "OPQRSTU", "VWXYZ"];
 export const HANGMAN_DIGITS = "0123456789";
 
 export type Round = {
@@ -131,18 +131,13 @@ export const reshuffleAnagram = (name: string, previousAnagram: string) => {
 
 export const normalizeGuessLetter = (value: string) => {
   const firstLetter = Array.from(value.trim())[0] || "";
-  const lowerLetter = firstLetter.toLocaleLowerCase("tr-TR");
 
-  if (lowerLetter && "çğöşü".includes(lowerLetter)) {
-    return lowerLetter;
-  }
-
-  // I, İ, ı ve i aynı harf sayılır; büyük I ile küçük i karışmasın.
-  return normalizeText(lowerLetter === "ı" ? "i" : lowerLetter).slice(0, 1);
+  // Türkçe ve aksanlı harfler sade karşılığı sayılır: C hem C'yi hem Ç'yi açar.
+  return normalizeText(firstLetter).slice(0, 1);
 };
 
 export const isHangmanCharacter = (letter: string) =>
-  /^[a-z0-9çğıöşü]$/.test(normalizeGuessLetter(letter));
+  /^[a-z0-9]$/.test(normalizeGuessLetter(letter));
 
 export const getUniqueHangmanLetters = (name: string) =>
   Array.from(new Set(Array.from(name).filter(isHangmanCharacter).map(normalizeGuessLetter)));
