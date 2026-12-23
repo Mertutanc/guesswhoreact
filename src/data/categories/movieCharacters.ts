@@ -105,7 +105,7 @@ const additionalTurkishMovieCharacters: GuessItem[] = [
   curatedMovieCharacter(3391, "Bizim Aile Ferit", "Bizim Aile", "Genç erkek dönem kıyafeti", "Melek Hanım’ın oğlu", "Alev’e âşık olur.", "Tarık Akan tarafından canlandırılır."),
   curatedMovieCharacter(3392, "Oktay", "Aile Şerefi", "1970’ler varlıklı genç erkek kıyafeti", "Zengin bir ailenin şımarık oğlu", "Rıza’nın oğlu Murat’a otomobille çarpar.", "Eriş Akman tarafından canlandırılır."),
   curatedMovieCharacter(3393, "Aile Şerefi Murat", "Aile Şerefi", "Çocukluk ve gençlik dönemlerinde görülür", "Rıza’nın en küçük oğlu", "Kendisine otomobil çarpması aileyi zor duruma sokar.", "Gençliğini Ahmet Sezerel canlandırır."),
-  curatedMovieCharacter(3394, "Selim", "Aile Şerefi", "1970’ler genç erkek kıyafeti", "Rıza’nın oğullarından biri", "Ailesi, küçük kardeşi Murat’a araba çarpınca sarsılır.", "Mahmut Cevher tarafından canlandırılır."),
+  curatedMovieCharacter(3394, "Selim", "Aile Şerefi", "1970’ler genç erkek kıyafeti", "Rıza’nın oğullarından biri", "Ailesi, küçük kardeşi Murat’a araba çarpınca sarsılır.", "Mahmut Hekimoğlu tarafından canlandırılır."),
   curatedMovieCharacter(3395, "Kahraman", "Canım Kardeşim", "Eski İstanbul'da yaşayan çocuk", "Küçük kardeş", "Ağabeyi Murat tarafından sevgiyle korunur.", "Ağır hastalığı aileyi zor bir mücadeleye sürükler."),
   curatedMovieCharacter(3396, "Canım Kardeşim Halit", "Canım Kardeşim", "1970’ler İstanbul sokak kıyafeti", "Murat’ın yakın arkadaşı", "Kahraman’ın televizyon isteğini gerçekleştirmek için Murat ile çabalar.", "Halit Akçatepe tarafından canlandırılır."),
   curatedMovieCharacter(3397, "Nuri Bey", "Neşeli Günler", "1970’ler İstanbul kıyafetleri", "Yan karakter", "Zeki Alpan tarafından canlandırılır.", "Kazım ve Saadet’in turşu suyu yüzünden ayrıldığı filmde yer alır."),
@@ -128,7 +128,7 @@ const additionalTurkishMovieCharacters: GuessItem[] = [
   curatedMovieCharacter(3414, "Nihal", "Kış Uykusu", "Sade, modern kışlık kıyafet", "Aydın'ın eşi", "Kasabadaki yoksullara yardım etmek için bağış çalışması düzenler.", "Eşi Aydın'la fikir ve güç çatışması yaşar."),
   curatedMovieCharacter(3415, "Necla", "Kış Uykusu", "Kapadokya kışına uygun koyu kıyafet", "Aydın'ın kız kardeşi", "Boşanmış ve ağabeyinin evinde yaşamaktadır.", "Aydın'la ahlak, iyilik ve insan doğası üzerine tartışır."),
   curatedMovieCharacter(3416, "Sinan", "Ahlat Ağacı", "Genç yazar, taşra kıyafetleri", "Üniversiteden yeni mezun", "Memleketi Çan'da öğretmenlik ve yazarlık arasında kalır.", "Kendi kitabını bastırmak için para arar."),
-  curatedMovieCharacter(3417, "Rüştü Onur", "Kelebeğin Rüyası", "1940’lar ceketli genç şair", "Zonguldak’ta memur ve şair", "Muzaffer Tayyip Uslu ile yakın arkadaştır.", "Belçim Bilgin’in oynadığı Mediha, yaşam öyküsünde yer alır."),
+  curatedMovieCharacter(3417, "Rüştü Onur", "Kelebeğin Rüyası", "1940’lar ceketli genç şair", "Zonguldak’ta memur ve şair", "Muzaffer Tayyip Uslu ile yakın arkadaştır.", "Mert Fırat tarafından canlandırılır; Mediha’ya âşık olur."),
   curatedMovieCharacter(3418, "Muzaffer Tayyip Uslu", "Kelebeğin Rüyası", "1940'lar ceketli genç şair", "Şair ve memur", "Rüştü Onur'la birlikte şiir yayımlar.", "Suzan'a duyduğu aşk ile hastalığı arasında mücadele eder."),
   curatedMovieCharacter(3419, "Suzan Özsoy", "Kelebeğin Rüyası", "1940'lar genç kadın elbisesi", "Genç lise öğrencisi", "Rüştü ve Muzaffer'in şiirlerine ilham verir.", "Zonguldak'ta yaşayan varlıklı bir ailenin kızıdır."),
   curatedMovieCharacter(3420, "Mahir", "Mucize", "1960'lar öğretmen kıyafeti", "Köy öğretmeni", "Ege'den uzak bir dağ köyüne atanır.", "Köyde okul kurup Aziz'e eğitim vermeye çalışır."),
@@ -145,25 +145,25 @@ const additionalTurkishMovieCharacters: GuessItem[] = [
   curatedMovieCharacter(3431, "Kayınço Gökhan", "Çakallarla Dans", "Günlük şehir kıyafetleri", "Arkadaş grubunun üyesi", "Servet ve arkadaşlarıyla birlikte maceralara karışır.", "Kayınçosuyla olan ilişkisi lakabına adını verir."),
   curatedMovieCharacter(3432, "Hikmet", "Çakallarla Dans", "Şehirli arkadaş grubu görünümü", "Arkadaş grubunun üyesi", "Çakallarla Dans ekibinin planlarına katılır.", "Grubun beceriksiz girişimleri yüzünden başı derde girer."),
   curatedMovieCharacter(3433, "Necmi", "Çakallarla Dans", "Günlük şehir kıyafetleri", "Arkadaş grubunun üyesi", "Arkadaşlarıyla birlikte kolay yoldan para kazanmaya çalışır.", "Planların beklenmedik biçimde karıştığı komedi serisinde görünür."),
-  curatedMovieCharacter(3434, "Manolya", "Çakallarla Dans", "Gösterişli şehir kıyafetleri", "Arkadaş grubuyla bağlantılı kadın", "Çakallarla Dans ekibinin çevresindeki kişilerdendir.", "Ekibin komik suç planlarının sonuçlarından etkilenir."),
+  curatedMovieCharacter(3434, "Sinem", "Çakallarla Dans", "Sivil polis kıyafetleri", "Polis", "Ekibin karıştığı suçların peşindedir.", "Tuba Ünsal tarafından canlandırılır."),
   curatedMovieCharacter(3435, "Özgür", "Kolpaçino", "İstanbul'da yaşayan sıradan genç erkek", "Organizasyon işlerine karışan adam", "Bir kumar ve suç çevresinin ortasında kalır.", "Sabri'nin çevresindeki olaylar onu tehlikeli bir geceye sürükler."),
   curatedMovieCharacter(3436, "Sabri", "Kolpaçino", "Yeraltı dünyası takım elbisesi", "Suç çevresinin üyesi", "Özgür'ün karıştığı kumar ve suç işlerinde yer alır.", "Kolpaçino'nun absürt suç komedisinin önemli yüzlerindendir."),
   curatedMovieCharacter(3437, "Tayfun", "Kolpaçino", "Şehirli suç komedisi kıyafetleri", "Arkadaş çevresinin üyesi", "Özgür ve Sabri'nin etrafındaki karmaşada yer alır.", "Küçük bir planın büyüyen sonuçlarına karışır."),
   curatedMovieCharacter(3438, "Şahin", "Kolpaçino", "İstanbul gecelerine uygun takım elbise", "Suç çevresinin adamı", "Kolpaçino ekibinin karanlık işlerine katılır.", "Özgür'ün başına gelen olaylar sırasında ortaya çıkar."),
   curatedMovieCharacter(3439, "Ekrem", "Kolpaçino", "Şehirli erkek kıyafetleri", "Arkadaş grubunun üyesi", "Kumar ve suç çevresindeki karakterlerle bağlantılıdır.", "Kolpaçino'nun yanlış anlaşılmalarla büyüyen planlarında bulunur."),
-  curatedMovieCharacter(3440, "Remzi", "Rafadan Tayfa: Dehliz Macerası", "Çocuk animasyonuna özgü sade çizgili kıyafet", "Mahalle sakini", "Rafadan Tayfa'nın mahalle maceralarına katılır.", "Mahalle arkadaşlarının dayanışmasına destek olur."),
-  curatedMovieCharacter(3441, "Canan", "Rafadan Tayfa: Dehliz Macerası", "Renkli çocuk kıyafetleri", "Mahallede yaşayan öğrenci", "Rafadan Tayfa ekibinin mahalle çevresindendir.", "Arkadaşlarıyla birlikte eski İstanbul'daki gizemi araştırır."),
-  curatedMovieCharacter(3442, "Kadriye", "Rafadan Tayfa: Göbeklitepe", "Mahalle büyüğüne özgü kıyafet", "Aile büyüğü", "Rafadan Tayfa'nın aile ve mahalle çevresinde yer alır.", "Çocukların tarihi keşif macerasını destekler."),
+  curatedMovieCharacter(3440, "Kazım Amca", "Rafadan Tayfa: Dehliz Macerası", "Mahalle büyüğüne özgü kıyafet", "Mahalle büyüğü", "Rafadan Tayfa'nın mahallesinde yaşar.", "Altay Çapan tarafından seslendirilir."),
+  curatedMovieCharacter(3441, "Fatma Nine", "Rafadan Tayfa: Dehliz Macerası", "Yaşlı mahalle kadını kıyafeti", "Mahallenin ninesi", "Hale'nin mahallede yakın olduğu büyüklerdendir.", "Pervin Ünalp tarafından seslendirilir."),
+  curatedMovieCharacter(3442, "Kuşçu Baba", "Rafadan Tayfa: Göbeklitepe", "Mahalle büyüğüne özgü kıyafet", "Mahalle büyüğü", "Lakabını güvercinlerinden alır.", "İsmet Numanoğlu tarafından seslendirilir."),
   curatedMovieCharacter(3443, "Akın", "Rafadan Tayfa: Göbeklitepe", "Kısa saçlı çocuk", "Tayfanın araştırmaya meraklı üyesi", "Urfa’daki bir arkadaşının gönderdiği paket macerayı başlatır.", "Paketteki tarihî eşyanın peşine arkadaşlarıyla birlikte düşer."),
   curatedMovieCharacter(3444, "Hayri", "Rafadan Tayfa: Göbeklitepe", "İri yapılı çocuk, yeşil-beyaz tişört", "Rafadan Tayfa'nın obur üyesi", "Yemek yemeye düşkünlüğüyle bilinir.", "Olayları abartma huyu yüzünden arkadaşlarını komik durumlara sokar."),
   curatedMovieCharacter(3445, "Kamil", "Rafadan Tayfa: Göbeklitepe", "Gözlüklü, mavi kıyafetli çocuk", "Ansiklopedi okumayı seven mahalleli", "Sürekli uyumayı sever.", "Ansiklopedilerden öğrendiği ilginç bilgileri arkadaşlarıyla paylaşır."),
   curatedMovieCharacter(3446, "Mert", "Rafadan Tayfa: Göbeklitepe", "Şapkalı, sportif çocuk", "Akın'ın abisi", "Sakin tavrıyla arkadaş grubunda öne çıkar.", "Hayri ile Kamil'in tartışmalarını çoğu zaman yatıştırır."),
   curatedMovieCharacter(3447, "Sevim", "Rafadan Tayfa: Göbeklitepe", "Renkli çocuk animasyonu karakteri", "Tayfanın mahalle arkadaşlarından biri", "Hale ile birlikte kazılara gönüllü yardım etmek üzere davet edilir.", "Göbeklitepe macerasında kazı alanına giden iki arkadaştan biridir."),
   curatedMovieCharacter(3448, "Hale", "Rafadan Tayfa: Göbeklitepe", "Renkli çocuk animasyonu karakteri", "Tayfanın mahalle arkadaşlarından biri", "Sevim ile birlikte kazılara gönüllü yardım etmek üzere davet edilir.", "Göbeklitepe macerasında kazı alanına giden iki arkadaştan biridir."),
-  curatedMovieCharacter(3449, "Basri Amca", "Rafadan Tayfa: Göbeklitepe", "Bıyıklı mahalle büyüğü", "Mahalle büyüğü", "Eski İstanbul mahalle kültürünü temsil eder.", "Çocuklara öğütleri ve hikâyeleriyle yol gösterir."),
-  curatedMovieCharacter(3450, "Rüstem", "Rafadan Tayfa: Göbeklitepe", "Mahalle sakini görünümü", "Mahallede yaşayan yetişkin", "Mahalledeki çocukların maceralarına tanık olur.", "Rafadan Tayfa'nın tarihi keşif çevresinde görünür."),
-  curatedMovieCharacter(3451, "İlhan", "Çalgı Çengi", "Düğün müzisyeni kıyafetleri", "Müzisyen", "Düğünlerde müzik yaparak geçinmeye çalışır.", "Salih ve Gürkan'ın karıştığı yanlışlıklar zincirine dahil olur."),
-  curatedMovieCharacter(3452, "Zafer", "Çalgı Çengi", "Düğün salonu çalışanı görünümü", "Düğün çevresinden biri", "Salih ve Gürkan'ın müzik işlerinin çevresinde yer alır.", "İki müzisyenin suç dünyasına istemeden yaklaşmasına tanık olur."),
+  curatedMovieCharacter(3449, "Basri Amca", "Rafadan Tayfa: Dehliz Macerası", "Bıyıklı mahalle büyüğü", "Mahalle büyüğü", "Eski İstanbul mahalle kültürünü temsil eder.", "Çocuklara öğütleri ve hikâyeleriyle yol gösterir."),
+  curatedMovieCharacter(3450, "Rüstem", "Rafadan Tayfa: Dehliz Macerası", "Mahalle sakini görünümü", "Mahallede yaşayan yetişkin", "Mahalledeki çocukların maceralarına tanık olur.", "Mahallenin sevilen abisidir, Hale ona yakındır."),
+  curatedMovieCharacter(3451, "Nihat", "Çalgı Çengi", "Günlük şehir kıyafetleri", "Suç komedisinin yan karakteri", "Gürkan ve Salih'in başına gelenlerin içinde yer alır.", "Erdal Tosun tarafından canlandırılır."),
+  curatedMovieCharacter(3452, "Bestami Muço", "Çakallarla Dans", "Hoca kıyafeti", "Dolandırıcı hoca", "Muskacılıkla insanları kandırır.", "Erdal Tosun tarafından canlandırılır."),
   curatedMovieCharacter(3453, "Gürkan", "Çalgı Çengi", "Klavye çalan düğün müzisyeni", "Müzisyen", "Kuzeni Salih'le birlikte düğünlerde müzik yapar.", "Bir cinayete tanık olunca suç örgütüyle başı derde girer."),
   curatedMovieCharacter(3454, "Salih", "Çalgı Çengi", "Düğün müzisyeni kıyafetleri", "Müzisyen", "Kuzeni Gürkan'la birlikte sahne alır.", "Bir düğünde yaşanan olay onu ve kuzenini kaçmaya zorlar."),
   curatedMovieCharacter(3455, "Ali Astsubay", "Ayla", "Kore Savaşı dönemi Türk asker üniforması", "Süleyman’ın silah arkadaşı", "Kore’de görev yapan Türk birliğindedir.", "Ali Atay tarafından canlandırılır."),
@@ -195,13 +195,13 @@ const additionalForeignMovieCharacters: GuessItem[] = [
   curatedMovieCharacter(3478, "Mathilda Lando", "Léon: The Professional", "Kısa kahverengi saç, choker ve gençlik kıyafetleri", "Suikastçıyla yaşayan genç kız", "Ailesinin öldürülmesinden sonra komşusu Léon'a sığınır.", "Ondan suikastçılık ve hayatta kalma dersleri ister."),
   curatedMovieCharacter(3479, "Cindy Lou Who", "How the Grinch Stole Christmas (2000)", "Tepeden iki yana uzanan saç örgüleri", "Whoville’de yaşayan küçük kız", "Dağda yaşayan huysuz komşusunun neden toplumdan uzaklaştığını merak eder.", "Taylor Momsen tarafından canlandırılır."),
   curatedMovieCharacter(3480, "Glinda", "The Wizard of Oz", "Pembe balo elbisesi ve taç", "Kuzeyin İyi Cadısı", "Dorothy'ye Oz ülkesinde yol gösterir.", "Sihirli balonla gökyüzünden iner."),
-  curatedMovieCharacter(3481, "The Wicked Witch of the West", "The Wizard of Oz", "Siyah sivri şapka ve yeşil ten", "Batının Kötü Cadısı", "Dorothy'nin yakaladığı sihirli ayakkabıları geri almaya çalışır.", "Uçan maymunlara emir verir ve sudan korkar."),
+  curatedMovieCharacter(3481, "The Wicked Witch of the West", "The Wizard of Oz", "Siyah sivri şapka ve yeşil ten", "Batının Kötü Cadısı", "Dorothy'nin giydiği sihirli ayakkabıları almaya çalışır.", "Uçan maymunlara emir verir ve sudan korkar."),
   curatedMovieCharacter(3482, "Neytiri", "Avatar", "Mavi tenli, uzun örgülü Na'vi avcı", "Omatikaya halkının savaşçısı", "Jake Sully'yi Pandora'nın ormanında bulur.", "Yay kullanır ve Toruk Makto geleneğiyle bağlantılıdır."),
   curatedMovieCharacter(3483, "Pris", "Blade Runner", "Kısa sarı saçlı, soluk tenli kadın", "Replicant", "J.F. Sebastian'ın apartmanına sığınır.", "Roy Batty'nin ekibindeki replicantlardan biridir."),
   curatedMovieCharacter(3484, "Rachael", "Blade Runner", "Koyu saçlı, vatkalı ceketli kadın", "Tyrell şirketinin replicantı", "Geçmişinin gerçek olduğuna inanır.", "Deckard onun anıları ve kimliği üzerine düşünür."),
-  curatedMovieCharacter(3485, "Elle Driver", "Kill Bill", "Göz bandı ve sarı saç", "Suikastçı ve Deadly Viper ekibinin üyesi", "Hattori Hanzo kılıcını elde etmeye çalışır.", "Beatrix Kiddo ile Okinawa'da ölümcül bir karşılaşma yaşar."),
+  curatedMovieCharacter(3485, "Elle Driver", "Kill Bill", "Göz bandı ve sarı saç", "Suikastçı ve Deadly Viper ekibinin üyesi", "Hattori Hanzo kılıcını almak için Budd'ı zehirli yılanla öldürür.", "Beatrix Kiddo ile Budd'ın karavanında dövüşür."),
   curatedMovieCharacter(3486, "Kyle Reese", "The Terminator", "Yıpranmış gelecek dönemi asker kıyafeti", "Direniş askeri", "John Connor tarafından geçmişe gönderilir.", "Sarah Connor'ı terminatörden korumaya çalışır."),
-  curatedMovieCharacter(3487, "Count Orlok", "Nosferatu", "Soluk yüz, sivri kulaklar ve uzun pençeler", "Vampir kont", "Wisborg'a taşınan gizemli bir şatoda yaşar.", "Gölgesi ve kemirgenlerle yayılan veba korku yaratır."),
+  curatedMovieCharacter(3487, "Count Orlok", "Nosferatu", "Soluk yüz, sivri kulaklar ve uzun pençeler", "Vampir kont", "Transilvanya'daki şatosundan Wisborg'a taşınır.", "Gölgesi ve kemirgenlerle yayılan veba korku yaratır."),
   curatedMovieCharacter(3488, "Frankenstein's Monster", "Frankenstein", "Dikiş izli yüz, iri beden ve koyu ceket", "Bilimsel deneyle yaratılmış canlı", "Victor Frankenstein tarafından ceset parçalarından hayata getirilir.", "İnsanlardan gördüğü korku ve yalnızlıkla öfkelenir."),
   curatedMovieCharacter(3489, "The Mummy", "1999 yapımı Stephen Sommers filmi", "Bandajlı antik Mısır rahibi", "Dirilmiş yüksek rahip", "Hamunaptra'da yapılan arkeolojik kazıyla uyanır.", "Kayıp sevgilisi Anck-su-namun'u geri getirmeye çalışır."),
   curatedMovieCharacter(3490, "Norma Desmond", "Sunset Boulevard", "Eski Hollywood yıldızına özgü gösterişli kıyafetler", "Sessiz sinema döneminin unutulmuş yıldızı", "Sessiz sinema kariyerinin yeniden başlayacağına inanır.", "Senaryo yazarı Joe Gillis'i kendi malikanesinde çalıştırır."),
@@ -213,7 +213,7 @@ const additionalForeignMovieCharacters: GuessItem[] = [
   curatedMovieCharacter(3496, "Thelma Dickinson", "Thelma & Louise", "Kırsal gezi kıyafetleri ve güneş gözlüğü", "Yolculuğa çıkan ev kadını", "Arkadaşı Louise ile hafta sonu gezisine çıkar.", "Beklenmedik bir olay ikisini kanundan kaçmaya zorlar."),
   curatedMovieCharacter(3497, "Louise Sawyer", "Thelma & Louise", "Kot ceket ve yolculuk kıyafetleri", "Garson ve yol arkadaşı", "Thelma ile birlikte bir yolculuğa çıkar.", "Geçmişindeki travmatik olaylar polisten kaçma kararını etkiler."),
   curatedMovieCharacter(3498, "Jean-Baptiste Grenouille", "Perfume: The Story of a Murderer", "18. yüzyıl Paris'inde sade işçi kıyafetleri", "Koku ustası", "Olağanüstü koku alma yeteneğine sahiptir.", "İnsan kokusunu kalıcı bir parfümde yakalamaya takıntı geliştirir."),
-  curatedMovieCharacter(3499, "Beetlejuice", "1988 yapımı Tim Burton filmi", "Siyah-beyaz çizgili takım elbise ve dağınık saç", "Biyo-şeytan", "Ölüler dünyasından çağrılan kurnaz bir ruh kovucudur.", "Adı üç kez söylendiğinde ortaya çıkar."),
+  curatedMovieCharacter(3499, "Beetlejuice", "1988 yapımı Tim Burton filmi", "Siyah-beyaz çizgili takım elbise ve dağınık saç", "Biyo-şeytan çıkarıcı", "Yaşayanları evden kovmak için hayaletlere hizmet verir.", "Adı üç kez söylendiğinde ortaya çıkar."),
   curatedMovieCharacter(3500, "Charlie Bucket", "Willy Wonka & the Chocolate Factory", "Mütevazı ceketli, altın bilet taşıyan çocuk", "Çikolata fabrikası turunun kazananı", "Ailesiyle yoksul bir evde yaşar.", "Altın bileti bulunca Willy Wonka'nın fabrikasını gezer."),
 ];
 
@@ -1880,7 +1880,7 @@ m(
     "Uruk-hai",
     ["uruk-hai"],
     ["Fantastik seri", "Orta Dünya askeri"],
-    ["Siyah boyalı yüz", "Demir zırh", "Devasa boy"],
+    ["Yüzünde beyaz el izi", "Demir zırh", "Devasa boy"],
     ["Savaşçı", "Ordu üyesi"],
     ["Saruman'ın askerleridir", "Gündüz de savaşabilirler", "Korkutucudurlar"]
   ),
@@ -2689,11 +2689,11 @@ m(
   m(
     3247,
     "Gülümser",
-    ["gülümser", "gulumser"],
+    ["gülümser", "gulumser", "gülümser kurt"],
     ["Türk komedi filmi", "Aile Arasında", "Düğün hazırlığı hikayesi"],
-    ["Sahne ve eğlence dünyasına yakın tarz", "Renkli kıyafetler", "Neşeli duruş"],
-    ["Aile üyesi", "Düğün taraflarından biri", "Komedi karakteri"],
-    ["Aile Arasında'nın sıcak ve kaotik yan karakterlerindendir", "Düğün düzeninde yanlış anlaşılmaları büyütür", "Enerjik tavrıyla sahneleri hareketlendirir"]
+    ["Düğüne uygun aile kıyafetleri"],
+    ["Damat tarafından", "Kurt ailesinin üyesi"],
+    ["Emirhan'ın ailesindendir", "Haşmet ve Mükerrem ile aynı soyadını taşır", "Devin Özgür Çınar tarafından canlandırılır"]
   ),
 
   m(
@@ -2701,9 +2701,9 @@ m(
     "Behiye",
     ["behiye"],
     ["Türk komedi filmi", "Aile Arasında", "İki ailenin karşılaşması"],
-    ["Sert ve kontrollü duruş", "Klasik aile büyüğü görünümü", "Dikkatli bakışlar"],
-    ["Aile büyüğü", "Anne figürü", "Gerilimi komediye çeviren karakter"],
-    ["Kız isteme ve düğün sürecindeki kaosun önemli taraflarından biridir", "Şüpheci tavrıyla sahneleri komikleştirir", "Haşmet Bey meselesinde atmosferi gerer"]
+    ["Gösterişli ve renkli kıyafetler"],
+    ["Solmaz'ın çevresinden", "Komedi yan karakteri"],
+    ["Gülse Birsel'in yazdığı filmde yer alır", "Ayta Sözeri tarafından canlandırılır"]
   ),
 
   m(
@@ -2788,12 +2788,12 @@ m(
 
   m(
     3257,
-    "Kaaya",
-    ["kaaya", "kaya"],
+    "Cuhara",
+    ["cuhara"],
     ["Türk taş devri komedisi", "A.R.O.G.", "Kabile ve futbol parodisi"],
-    ["İlkel kabile görünümü", "Sade kıyafetler", "Şaşkın yüz ifadeleri"],
-    ["Kabile karakteri", "Yan figür", "Komedi destek karakteri"],
-    ["Taş devri dünyasında modern fikirlerle karşılaşır", "Kabile düzeninin mizahi tarafını taşır", "A.R.O.G. atmosferinin renkli isimlerinden biridir"]
+    ["İlkel kabile görünümü", "Taş devri kıyafetleri"],
+    ["Kabile karakteri", "Komedi destek karakteri"],
+    ["Arif'in bir milyon yıl öncesinde karşılaştığı kişilerdendir", "Hasan Kaçan tarafından canlandırılır"]
   ),
 
   m(
@@ -2848,12 +2848,12 @@ m(
 
   m(
     3263,
-    "Sezai",
-    ["sezai", "vizontele sezai"],
+    "Sezgin",
+    ["sezgin", "vizontele sezgin"],
     ["Türk taşra komedisi", "Vizontele", "Belediye ve kasaba düzeni"],
-    ["Resmi görevli havası", "Ciddi ama komik duruş", "Kasaba kıyafetleri"],
-    ["Kasaba görevlisi", "Yan karakter", "Komedi figürü"],
-    ["Nazmi Doğan'ın çevresindeki yerel düzeni tamamlar", "Ciddiyetle komedi arasında gidip gelir", "Vizontele'nin belediye mizahına katkı verir"]
+    ["1970'ler kasaba kıyafetleri"],
+    ["Kasaba sakini", "Yan karakter"],
+    ["Vizontele Tuuba filminde de yer alır", "Bican Günalan tarafından canlandırılır"]
   ),
 
   m(
@@ -2878,22 +2878,22 @@ m(
 
   m(
     3266,
-    "Geyikli Memo",
-    ["geyikli memo"],
+    "Halil Dede",
+    ["halil dede", "halil"],
     ["Türk komedi serisi", "Eyyvah Eyvah", "Ege kasabası ve müzik"],
-    ["Kasaba esnafı/yerel tip havası", "Komik mimikler", "Sade kıyafetler"],
-    ["Yerel karakter", "Komedi figürü", "Kasaba renklerinden biri"],
-    ["Lakabıyla akılda kalır", "Serinin yerel mizahını güçlendirir", "Eyyvah Eyvah atmosferinin renkli yan karakterlerindendir"]
+    ["Yaşlı kasabalı görünümü", "Sade kıyafetler"],
+    ["Hüseyin'in dedesi", "Aile büyüğü"],
+    ["Eşi Hatice Nine ile torununu büyütür", "Çanakkale'nin Geyikli beldesinde yaşar", "Salih Kalyon tarafından canlandırılır"]
   ),
 
   m(
     3267,
-    "Haydar",
-    ["haydar", "eyvah eyvah haydar"],
-    ["Türk komedi serisi", "Eyyvah Eyvah", "Müzik ve yol hikayesi"],
-    ["Sahne/orkestra çevresi görünümü", "Komik yüz ifadeleri", "Rahat kıyafetler"],
-    ["Müzisyen çevresi karakteri", "Yan karakter", "Komedi desteği"],
-    ["Hüseyin ve Firuzan'ın müzik dünyasını tamamlar", "Sahnelerde sıcak ve yerel mizah yaratır", "Serinin eğlenceli yan kadrosunda yer alır"]
+    "Hatice Nine",
+    ["hatice nine", "hatice"],
+    ["Türk komedi serisi", "Eyyvah Eyvah", "Ege kasabası ve müzik"],
+    ["Yaşlı kasabalı kadın görünümü", "Sade kıyafetler"],
+    ["Hüseyin'in ninesi", "Aile büyüğü"],
+    ["Klarnetçi torununu eşi Halil Dede ile büyütür", "Çanakkale'nin Geyikli beldesinde yaşar", "Tanju Tuncel tarafından canlandırılır"]
   ),
 
   m(
@@ -3023,17 +3023,17 @@ m(
     ["Yeşilçam komedisi", "Davaro", "Köy ve töre parodisi"],
     ["Köylü kıyafetleri", "Saf ve panik yüz", "Komik çaresizlik hali"],
     ["Köylü", "Damat", "Saf komedi kahramanı"],
-    ["Töre ve kan davası mizahının merkezindedir", "Kemal Sunal'ın iyi niyetli karakter çizgisini taşır", "Cano ile karşı karşıya gelmesiyle hatırlanır"]
+    ["Töre ve kan davası mizahının merkezindedir", "Kemal Sunal'ın iyi niyetli karakter çizgisini taşır", "Kan davalısı Sülo'yu öldürmüş gibi yapar"]
   ),
 
   m(
     3281,
     "Davaro Cano",
-    ["davaro cano", "cano"],
+    ["davaro cano", "cano", "canan"],
     ["Yeşilçam komedisi", "Davaro", "Köy ve kan davası parodisi"],
-    ["Köy ağası/sert adam havası", "Bıyık", "Tehditkar ama komik duruş"],
-    ["Rakip", "Köy karakteri", "Komedi antagonisti"],
-    ["Memo'nun korktuğu ve karşılaşmak zorunda kaldığı figürdür", "Davaro'nun köy düzeni parodisini güçlendirir", "Sertliği komediye dönüşür"]
+    ["Köylü kız kıyafetleri", "Genç gelin adayı"],
+    ["Memo'nun sözlüsü", "Köylü kızı"],
+    ["Almanya'dan dönen Memo ile evlenmek ister", "Düğünü kan davası yüzünden yarıda kalır", "Pembe Mutlu tarafından canlandırılır"]
   ),
 
   m(
@@ -3063,7 +3063,7 @@ m(
     ["Yeşilçam hiciv komedisi", "Namuslu", "Dürüstlük ve sistem eleştirisi"],
     ["Memur kıyafeti", "Sade görünüm", "Şaşkın ve dürüst yüz"],
     ["Memur", "Dürüst adam", "Toplumsal hiciv karakteri"],
-    ["Dürüst kalmaya çalıştıkça sistemle çatışır", "Kemal Sunal'ın toplumsal hiciv karakterlerindendir", "Yanlış anlaşılmalar üzerinden komedi doğurur"]
+    ["Dürüst kalmaya çalıştıkça sistemle çatışır", "Şener Şen'in ilk başrolüdür", "Soyguncular maaş parasını çalınca herkes onun çaldığını sanır"]
   ),
 
   m(
@@ -3079,11 +3079,11 @@ m(
   m(
     3286,
     "Rıza Bey",
-    ["rıza bey", "riza bey", "neşeli günler rıza", "neseli gunler riza"],
-    ["Yeşilçam aile komedisi", "Neşeli Günler", "Turşucu aile hikayesi"],
-    ["Baba figürü", "Sert ama komik yüz", "Esnaf havası"],
-    ["Baba", "Turşucu", "Aile reisi"],
-    ["Turşu suyu tartışmasıyla hatırlanır", "Aile içi inatlaşmanın merkezindedir", "Münir Özkul'un babacan ama sert karakterlerindendir"]
+    ["rıza bey", "riza bey", "rıza", "riza"],
+    ["Yeşilçam aile dramı", "Aile Şerefi", "1976 yapımı Arzu Film"],
+    ["Baba figürü", "At arabası süren emekçi"],
+    ["Baba", "Beş çocuklu aile reisi"],
+    ["At arabasıyla maden suyu taşıyarak geçinir", "Küçük oğluna zengin bir gencin arabası çarpar", "Münir Özkul tarafından canlandırılır"]
   ),
 
   m(
@@ -3093,7 +3093,7 @@ m(
     ["Yeşilçam aile komedisi", "Neşeli Günler", "Turşucu aile atmosferi"],
     ["Esnaf görünümü", "Sakin ama inatçı duruş", "Klasik Yeşilçam baba havası"],
     ["Esnaf", "Aile büyüğü", "Komedi figürü"],
-    ["Turşu tartışmasının karşı tarafındaki aile düzenini tamamlar", "Eski Yeşilçam aile sıcaklığını taşır", "İnatçı esnaf karakteri olarak hatırlanır"]
+    ["Turşu suyu kavgası yüzünden eşi Saadet'ten ayrılır", "Münir Özkul tarafından canlandırılır", "İnatçı esnaf karakteri olarak hatırlanır"]
   ),
 
   m(
@@ -3158,12 +3158,12 @@ m(
 
   m(
     3294,
-    "Kaymakam Cafer",
-    ["kaymakam cafer", "cafer"],
+    "Hüsamettin",
+    ["hüsamettin", "husamettin", "hüsamettin bey"],
     ["Yeşilçam komedisi", "Süt Kardeşler", "Konak ve yanlış anlaşılma hikayesi"],
-    ["Resmi kıyafetler", "Ciddi yüz", "Konağa gelen devlet görevlisi havası"],
-    ["Kaymakam", "Yanlış anlaşılma karakteri", "Komedi figürü"],
-    ["Süt Kardeşler'deki karışıklıkların önemli parçasıdır", "Ciddiyeti komediye dönüşür", "Konağın absürt düzeninde otorite gibi durur"]
+    ["Osmanlı subayı üniforması", "Sert ve öfkeli yüz"],
+    ["Melek Hanım'ın sinirli abisi", "Konaktaki asker"],
+    ["Ramazan ona damat Bayram olarak tanıtılır", "Konakta herkes öfkesinden çekinir", "Şener Şen tarafından canlandırılır"]
   ),
 
   m(
@@ -3172,7 +3172,7 @@ m(
     ["ramazan", "süt kardeşler ramazan", "sut kardesler ramazan"],
     ["Yeşilçam komedisi", "Süt Kardeşler", "Konak ve aile komedisi"],
     ["Denizci/asker havası", "Saf ve panik yüz", "Eski dönem kıyafetleri"],
-    ["Asker/denizci", "Yanlış evlilik karışıklığının figürü", "Komedi kahramanı"],
+    ["Asker/denizci", "Emir eri", "Komedi kahramanı"],
     ["Şaban ile karışıklıkların içine düşer", "Konağın yanlış anlaşılma zincirini büyütür", "Süt Kardeşler'in klasik Yeşilçam temposunu taşır"]
   ),
 
@@ -3333,7 +3333,7 @@ m(
   m(3317, "Alex DeLarge", ["alex de large", "alex delarge", "alex"], ["A Clockwork Orange", "Anthony Burgess romanı uyarlaması"], ["Beyaz kıyafet", "Melon şapka", "Tek göz makyajı"], ["Genç suçlu", "Ludovico tedavisine tabi tutulur"], ["Beethoven'ın Dokuzuncu Senfonisi'ne hayrandır", "Arkadaşlarıyla şiddet dolu gecelere çıkar", "Devletin davranışını değiştirme deneyine maruz kalır"]),
   m(3318, "Rick Deckard", ["rick deckard", "deckard"], ["Blade Runner", "Philip K. Dick romanı uyarlaması"], ["Uzun trençkot", "Yorgun yüz", "Gelecekçi Los Angeles"], ["Blade Runner avcısı", "Emekli polis"], ["Kaçak replikantları bulup görevden alır", "Rachael'ın gerçek kimliğini sorgular", "Yağmurlu ve karanlık bir şehirde yaşar"]),
   m(3319, "Roy Batty", ["roy batty", "batty"], ["Blade Runner", "Philip K. Dick romanı uyarlaması"], ["Açık renk saç", "Keskin bakış", "Replikant bedeni"], ["Nexus-6 replikantı", "Dünya dışı işçi"], ["Kısa ömrünü uzatmanın yolunu arar", "Kendi yaratıcısına ulaşmak ister", "Son anlarında yağmur altında unutulmayacak sözler söyler"]),
-  m(3320, "K", ["k blade runner", "blade runner 2049 k", "joe"], ["Blade Runner 2049", "Blade Runner devam filmi"], ["Uzun koyu ceket", "Polis rozeti", "Hologram arkadaşı Joi"], ["Los Angeles polisi", "Replikant avcısı"], ["Bir soruşturma sırasında eski bir sırrı keşfeder", "Anıların kime ait olduğunu araştırır", "Kendi kimliğine dair inancını sorgular"]),
+  m(3320, "K", ["k", "k blade runner", "blade runner 2049 k", "joe"], ["Blade Runner 2049", "Blade Runner devam filmi"], ["Uzun koyu ceket", "Polis rozeti", "Hologram arkadaşı Joi"], ["Los Angeles polisi", "Replikant avcısı"], ["Bir soruşturma sırasında eski bir sırrı keşfeder", "Anıların kime ait olduğunu araştırır", "Kendi kimliğine dair inancını sorgular"]),
   m(3321, "Mia Dolan", ["mia dolan"], ["La La Land", "Damien Chazelle filmi"], ["Sarı elbise", "Oyunculuk seçmeleri", "Kahve dükkânı önlüğü"], ["Oyuncu olmayı isteyen barista", "Los Angeles sakini"], ["Çok sayıda seçmeye katılır", "Sebastian'la caz kulübünde tanışır", "Kendi tek kişilik oyununu sahneye koyar"]),
   m(3322, "Sebastian Wilder", ["sebastian wilder", "sebastian"], ["La La Land", "Damien Chazelle filmi"], ["Klasik takım elbise", "Caz piyanosu", "Eski plaklar"], ["Caz piyanisti", "Kendi kulübünü açmayı düşler"], ["Geleneksel cazı yaşatmak ister", "Mia ile Los Angeles'ta yolları kesişir", "Maddi zorluklar nedeniyle pop grubunda turneye çıkar"]),
   m(3323, "Ferris Bueller", ["ferris bueller", "ferris"], ["John Hughes filmi", "1986 gençlik komedisi"], ["Kırmızı yelek", "Beyaz deri ceket", "Güneş gözlüğü"], ["Lise öğrencisi", "Chicago'da bir günlük kaçamak"], ["Hastaymış gibi yaparak okuldan kaçar", "Arkadaşlarıyla şehirde unutulmaz bir gün geçirir", "Müdür Ed Rooney onu yakalamaya çalışır"]),
@@ -3360,10 +3360,10 @@ m(
   m(3344, "Mia Thermopolis", ["mia thermopolis", "amelia mignonette thermopolis"], ["The Princess Diaries", "Meg Cabot romanı uyarlaması"], ["Kıvırcık saç", "Gözlük", "Prenses tacı"], ["San Francisco'lu lise öğrencisi", "Genovia tahtının varisi"], ["Büyükannesinden kraliyet ailesi üyesi olduğunu öğrenir", "Prenseslik dersleri alır", "Sıradan lise hayatı ile yeni sorumluluğunu dengelemeye çalışır"]),
   m(3345, "Edna Mode", ["edna mode", "edna"], ["The Incredibles", "Pixar animasyon filmi"], ["Kısa siyah saç", "Yuvarlak gözlük", "Siyah kıyafet"], ["Süper kahraman kostüm tasarımcısı", "Moda dehası"], ["Kahramanlar için işlevsel kostümler tasarlar", "Pelerinleri tehlikeli bulur", "Kısa boyuna rağmen otoriter bir duruşu vardır"]),
   m(3346, "Syndrome", ["syndrome", "buddy pine"], ["The Incredibles", "Pixar animasyon filmi"], ["Kızıl saç", "Beyaz-siyah kostüm", "Turuncu eldivenler"], ["Süper kahraman karşıtı", "Teknoloji mucidi"], ["Çocukken Mr. Incredible tarafından reddedilir", "Süper gücü olmamasına rağmen gelişmiş cihazlar üretir", "Planıyla tüm kahramanları ortadan kaldırmayı amaçlar"]),
-  m(3347, "Helen Parr", ["helen parr", "elastigirl", "elastik kız"], ["The Incredibles", "Pixar animasyon filmi"], ["Kırmızı süper kahraman kostümü", "Esneyebilen beden", "Sarı saç"], ["Süper kahraman", "Parr ailesinin annesi"], ["Mr. Incredible ile evlidir", "Gövdesini ve uzuvlarını lastik gibi uzatabilir", "Çocuklarını korumak için gizlice adaya gider"]),
+  m(3347, "Helen Parr", ["helen parr", "elastigirl", "elastik kız"], ["The Incredibles", "Pixar animasyon filmi"], ["Kırmızı süper kahraman kostümü", "Esneyebilen beden", "Kısa kahverengi saç"], ["Süper kahraman", "Parr ailesinin annesi"], ["Mr. Incredible ile evlidir", "Gövdesini ve uzuvlarını lastik gibi uzatabilir", "Çocuklarını korumak için gizlice adaya gider"]),
   m(3348, "Dash Parr", ["dash parr", "dash"], ["The Incredibles", "Pixar animasyon filmi"], ["Kırmızı süper kahraman kostümü", "Sarı saç", "Çocuk"], ["Parr ailesinin oğlu", "Süper hızlı koşucu"], ["Okulda gücünü gizlemek zorunda kalır", "Violet ile birlikte ailesine yardım eder", "Kısa sürede uzun mesafeleri aşabilir"]),
   m(3349, "Jaws", ["jaws", "bruce", "bruce jaws", "jaws köpekbalığı", "great white shark jaws"], ["1975 yapımı Steven Spielberg filmi", "Peter Benchley romanı uyarlaması"], ["Büyük beyaz köpekbalığı", "Gri gövde", "Keskin dişler"], ["Amity Adası açıklarında dolaşır", "Kasaba halkı için tehdit"], ["Plaj sezonunda saldırılar başlar", "Polis şefi Brody onu durdurmaya çalışır", "Filmin müziğindeki iki nota yaklaşan tehlikeyi haber verir"]),
-  m(3350, "Marlin", ["marlin finding nemo", "marlin", "nemo'nun babası"], ["Finding Nemo", "Pixar animasyon filmi"], ["Turuncu-beyaz palyaço balığı", "Yüzgeçlerinden biri küçük"], ["Nemo'nun babası", "Büyük Set Resifi'nde yaşar"], ["Oğlunu bulmak için okyanusta uzun bir yolculuğa çıkar", "Yol boyunca Dory ile arkadaş olur", "Aşırı korumacı tavrını değiştirmeyi öğrenir"])
+  m(3350, "Marlin", ["marlin finding nemo", "marlin", "nemo'nun babası"], ["Finding Nemo", "Pixar animasyon filmi"], ["Turuncu-beyaz palyaço balığı", "Üç beyaz şerit"], ["Nemo'nun babası", "Büyük Set Resifi'nde yaşar"], ["Oğlunu bulmak için okyanusta uzun bir yolculuğa çıkar", "Yol boyunca Dory ile arkadaş olur", "Aşırı korumacı tavrını değiştirmeyi öğrenir"])
   ,m(3351, "Clark Kent", ["clark kent", "kal-el", "kal el"], ["Superman", "Man of Steel", "Superman: The Movie"], ["Gazeteci gözlüğü", "Mavi-kırmızı kostüm", "Göğsünde S harfi"], ["Metropolis'te muhabir", "Gizli kahraman kimliği"], ["Krypton gezegeninden Dünya'ya gönderildi", "Daily Planet gazetesinde çalışır", "Uçabilir ve insanüstü güce sahiptir"]),
   m(3352, "Natasha Romanoff", ["natasha romanoff", "natasha romanova"], ["Black Widow", "The Avengers", "Captain America: The Winter Soldier"], ["Kızıl saç", "Siyah taktik kıyafet", "Bilek silahları"], ["Eski casus", "Avengers üyesi"], ["Rusya'da yetişmiş bir ajan olarak eğitildi", "S.H.I.E.L.D. için çalıştı", "Dövüş ve gizlilik konusunda uzman"]),
   m(3353, "Marge Gunderson", ["marge gunderson", "marge fargo"], ["Fargo", "Coen kardeşler filmi"], ["Minnesota polis üniforması", "Hamile polis şefi"], ["Brainerd'de görevli polis şefi", "Cinayet soruşturmasını yürüten dedektif"], ["Sakin ve nazik tavrıyla sorgu yapar", "Bir araba kaçırma planını araştırır", "Karlı Minnesota yollarında ipuçlarını takip eder"]),
@@ -3378,8 +3378,8 @@ m(
   m(3362, "Sophie Hatter", ["sophie hatter", "sophie", "sophie howls moving castle"], ["Howl's Moving Castle", "Yürüyen Şato"], ["Başlangıçta kahverengi saç", "İleride gümüş saç", "Şapka işçisi kıyafetleri"], ["Genç şapkacı", "Howl'un şatosunda temizlik yapan kişi"], ["Bir lanet yüzünden yaşlı bir kadına dönüşür", "Yürüyen şatoda yeni bir aile kurar", "Kendine güvenini yeniden keşfeder"]),
   m(3363, "Nausicaä", ["nausicaa", "nausicaä", "nausicaa of the valley of the wind"], ["Hayao Miyazaki filmi", "1984 yapımı animasyon"], ["Mavi kıyafet", "Pilot başlığı", "Planör"], ["Rüzgârlı Vadi'nin prensesi", "Doğa araştırmacısı"], ["Toksik Orman'ın canlılarını anlamaya çalışır", "Dev böcek Ohmu ile iletişim kurar", "İnsanlar ile doğa arasında denge arar"]),
   m(3364, "Ponyo", ["ponyo", "brunhilde ponyo"], ["Hayao Miyazaki filmi", "2008 yapımı Studio Ghibli animasyonu"], ["Kızıl saç", "Kırmızı elbise", "Balık benzeri yüzgeçler"], ["Denizden gelen büyülü çocuk", "Sōsuke'nin arkadaşı"], ["Denizdeki yaşamından ayrılıp karaya çıkar", "Sōsuke ile arkadaş olur", "Büyüsü doğanın dengesini etkiler"]),
-  m(3365, "Satsuki Kusakabe", ["satsuki kusakabe", "satsuki totoro"], ["My Neighbor Totoro", "Komşum Totoro"], ["Koyu kısa saç", "Kırmızı etek", "Okul çantası"], ["Büyük kız kardeş", "Kırsal Japonya'da yaşayan öğrenci"], ["Küçük kardeşi Mei'ye göz kulak olur", "Yeni evlerine ve ormana alışmaya çalışır", "Totoro ile karşılaşınca annesini arama yolculuğuna çıkar"]),
-  m(3366, "Mei Kusakabe", ["mei kusakabe", "mei totoro"], ["My Neighbor Totoro", "Komşum Totoro"], ["Kısa saç", "Sarı tulum", "Küçük çocuk"], ["Satsuki'nin küçük kardeşi", "Meraklı okul öncesi çocuk"], ["Ormanda Totoro ile ilk karşılaşan kişidir", "Annesini görmek için tek başına yola çıkar", "Kedi otobüsüyle ablasına kavuşur"]),
+  m(3365, "Satsuki Kusakabe", ["satsuki kusakabe", "satsuki totoro"], ["My Neighbor Totoro", "Komşum Totoro"], ["Koyu kısa saç", "Kırmızı etek", "Okul çantası"], ["Büyük kız kardeş", "Kırsal Japonya'da yaşayan öğrenci"], ["Küçük kardeşi Mei'ye göz kulak olur", "Yeni evlerine ve ormana alışmaya çalışır", "Kaybolan kardeşini bulmak için Totoro'dan yardım ister"]),
+  m(3366, "Mei Kusakabe", ["mei kusakabe", "mei totoro"], ["My Neighbor Totoro", "Komşum Totoro"], ["Kısa saç", "Pembe elbise", "Küçük çocuk"], ["Satsuki'nin küçük kardeşi", "Meraklı okul öncesi çocuk"], ["Ormanda Totoro ile ilk karşılaşan kişidir", "Annesini görmek için tek başına yola çıkar", "Kedi otobüsüyle ablasına kavuşur"]),
   m(3367, "Li Shang", ["li shang", "captain li shang", "li shang mulan"], ["Mulan", "Disney animasyon filmi"], ["Askerî zırh", "Siyah saç", "Kılıç"], ["Çin ordusunda yüzbaşı", "Mulan'ın eğitim biriminin komutanı"], ["Acemi askerleri zorlu eğitime sokar", "Mulan'ın gerçek kimliğini öğrenince karar vermek zorunda kalır", "Hun saldırısına karşı savaşır"]),
   m(3368, "Aladdin", ["aladdin", "aladdin agrabah"], ["Robin Williams'ın Cin'i seslendirdiği film", "Disney animasyon filmi"], ["Mor yelek", "Beyaz pantolon", "Abu adlı maymun"], ["Agrabah'da yaşayan genç", "Sokaklarda hayatta kalır"], ["Sihirli lambayı bulur", "Prenses Jasmine ile tanışır", "Dileklerini kullanarak kendine yeni bir kimlik yaratır"]),
   m(3369, "Genie", ["genie aladdin", "aladdin genie", "cin aladdin", "genie"], ["Aladdin", "Disney animasyon filmi"], ["Mavi ten", "Altın küpeler", "Duman biçiminde alt beden"], ["Lambaya bağlı dilek cini", "Aladdin'in sıra dışı yardımcısı"], ["Lambayı ovana üç dilek hakkı verir", "Müzikal şakaları ve hızlı konuşmasıyla tanınır", "Özgür olmayı en büyük dileği olarak görür"]),

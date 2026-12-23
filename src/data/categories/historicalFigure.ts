@@ -218,7 +218,7 @@ const additionalHistoricalFigures: GuessItem[] = [
   curatedHistoricalFigure(5419, "Jayavarman VII", "Khmer İmparatorluğu", "12. ve 13. yüzyıl", "Khmer kralı", "Angkor Thom ve Bayon tapınakları", "Angkor Thom'u başkent yaptı ve Bayon tapınağını inşa ettirdi.", "leader", ["jayavarman vii", "jayavarman the seventh"]),
   curatedHistoricalFigure(5420, "Stephen the Great", "Moldavya", "15. yüzyıl", "Moldavya voyvodası ve askerî lider", "Osmanlı ve Macar kuvvetlerine karşı seferler", "Moldavya'yı uzun süre yöneterek bölgesel bağımsızlığını korumaya çalıştı.", "leader", ["stephen iii of moldavia", "ştefan cel mare"]),
   curatedHistoricalFigure(5421, "Kamehameha I", "Hawaii", "18. ve 19. yüzyıl", "Hawaii kralı ve birleştirici lider", "Hawaii Adaları'nın birleştirilmesi", "Hawaii adalarını tek bir krallık altında birleştirdi.", "leader", ["kamehameha the great"]),
-  curatedHistoricalFigure(5422, "James I of England", "İskoçya ve İngiltere", "16. ve 17. yüzyıl", "İngiltere ve İskoçya kralı", "İngiltere ve İskoçya taçlarının birleşmesi", "İki krallığın aynı hükümdar altında yönetilmesini sağladı ve Kral James Kitabı'nı destekledi.", "leader", ["james vi and i", "james vi of scotland"]),
+  curatedHistoricalFigure(5422, "James I of England", "İskoçya ve İngiltere", "16. ve 17. yüzyıl", "İngiltere ve İskoçya kralı", "İngiltere ve İskoçya taçlarının birleşmesi", "İki krallığı tek hükümdar altında birleştirdi ve 1611 tarihli İngilizce İncil çevirisini başlattı.", "leader", ["james vi and i", "james vi of scotland"]),
   curatedHistoricalFigure(5423, "Tamar of Georgia", "Gürcistan Krallığı", "12. ve 13. yüzyıl", "Gürcü kraliçesi", "Gürcistan'ın siyasi ve kültürel yükselişi", "1184-1213 yılları arasında hüküm sürdü; dönemi Gürcistan'ın altın çağı olarak anılır.", "leader", ["queen tamar", "tamar the great"]),
 
   // Savaş ve askerî tarih: +16
@@ -241,18 +241,18 @@ const additionalHistoricalFigures: GuessItem[] = [
 
   // Bilim ve teknoloji: +16
   curatedHistoricalFigure(5440, "Barbara McClintock", "ABD", "20. yüzyıl", "Genetikçi", "Mısır bitkisinde hareketli genlerin keşfi", "Genlerin genom içindeki yer değiştirmesini keşfetti ve Nobel Fizyoloji veya Tıp Ödülü aldı.", "science"),
-  curatedHistoricalFigure(5441, "Emmy Noether", "Almanya", "19. ve 20. yüzyıl", "Matematikçi", "Noether teoremi ve soyut cebir", "Fizikte korunum yasalarıyla simetri arasındaki bağı gösteren teoremi geliştirdi.", "science", ["amalia emmy noether"]),
+  curatedHistoricalFigure(5441, "Emmy Noether", "Almanya", "19. ve 20. yüzyıl", "Matematikçi", "Soyut cebir ve halka kuramı", "Fizikte korunum yasalarıyla simetri arasındaki bağı gösteren teoremi geliştirdi.", "science", ["amalia emmy noether"]),
   curatedHistoricalFigure(5442, "Katherine Johnson", "ABD", "20. yüzyıl", "Matematikçi ve NASA çalışanı", "Mercury ve Apollo uzay uçuşları", "NASA'da yaptığı yörünge hesapları ilk insanlı uzay uçuşlarına katkı sağladı.", "science"),
   curatedHistoricalFigure(5443, "Dorothy Hodgkin", "Birleşik Krallık", "20. yüzyıl", "Kimyager ve kristalograf", "Penisilin, B12 vitamini ve insülin yapılarının çözülmesi", "X-ışını kristalografisiyle önemli biyomoleküllerin yapısını belirledi ve Nobel Kimya Ödülü aldı.", "science"),
   curatedHistoricalFigure(5444, "Vera Rubin", "ABD", "20. yüzyıl", "Astronom", "Gökadaların dönme eğrileri", "Gökadaların dönme hızlarına ilişkin gözlemleri karanlık madde kanıtlarını güçlendirdi.", "science"),
   curatedHistoricalFigure(5445, "George Washington Carver", "ABD", "19. ve 20. yüzyıl", "Ziraat bilimci ve mucit", "Güney ABD tarımında toprak iyileştirme", "Yer fıstığı, tatlı patates ve ürün rotasyonu üzerine tarımsal araştırmalar yaptı.", "science"),
   curatedHistoricalFigure(5446, "Jonas Salk", "ABD", "20. yüzyıl", "Tıp araştırmacısı ve virolog", "Çocuk felci aşısının geliştirilmesi", "Çocuk felcine karşı etkili ilk aşıyı geliştiren araştırma ekibine liderlik etti.", "science"),
   curatedHistoricalFigure(5447, "Tu Youyou", "Çin", "20. ve 21. yüzyıl", "Farmakolog ve tıp araştırmacısı", "Artemisinin temelli sıtma tedavisi", "Geleneksel tıp metinlerinden yararlanarak sıtma tedavisinde kullanılan artemisinin'i keşfetti.", "science"),
-  curatedHistoricalFigure(5448, "Chien-Shiung Wu", "Çin ve ABD", "20. yüzyıl", "Deneysel fizikçi", "Zayıf etkileşimde parite ihlalinin ölçülmesi", "Wu deneyiyle fizik yasalarının ayna yansıması simetrisini her zaman korumadığını gösterdi.", "science", ["chien shiung wu"]),
-  curatedHistoricalFigure(5449, "Paul Dirac", "Birleşik Krallık", "20. yüzyıl", "Teorik fizikçi", "Dirac denklemi ve kuantum mekaniği", "Kuantum mekaniği ile özel göreliliği birleştiren denklemi geliştirdi.", "science", ["paul adrien maurice dirac"]),
+  curatedHistoricalFigure(5448, "Chien-Shiung Wu", "Çin ve ABD", "20. yüzyıl", "Deneysel fizikçi", "Zayıf etkileşimde parite ihlalinin ölçülmesi", "Kobalt-60 deneyiyle fizik yasalarının ayna yansıması simetrisini her zaman korumadığını gösterdi.", "science", ["chien shiung wu"]),
+  curatedHistoricalFigure(5449, "Paul Dirac", "Birleşik Krallık", "20. yüzyıl", "Teorik fizikçi", "Kuantum mekaniği ve antimadde öngörüsü", "Kuantum mekaniği ile özel göreliliği birleştiren denklemi geliştirdi.", "science", ["paul adrien maurice dirac"]),
   curatedHistoricalFigure(5450, "Dorothy Vaughan", "ABD", "20. yüzyıl", "Matematikçi ve bilgisayar programcısı", "NACA ve NASA'nın Langley Araştırma Merkezi", "NASA'daki insan bilgisayarlar ekibine yöneticilik yaptı ve FORTRAN programlamayı öğrendi.", "science"),
   curatedHistoricalFigure(5451, "James Watson", "ABD ve Birleşik Krallık", "20. yüzyıl", "Moleküler biyolog", "DNA'nın çift sarmal yapısının modellenmesi", "Francis Crick ve Rosalind Franklin'in verileriyle DNA yapısının açıklanmasına katkı sağladı.", "science"),
-  curatedHistoricalFigure(5452, "Francis Crick", "Birleşik Krallık", "20. yüzyıl", "Moleküler biyolog ve fizikçi", "DNA'nın çift sarmal yapısının açıklanması", "DNA yapısı ve genetik kodun çözülmesi üzerine çalışmaları Nobel Fizyoloji veya Tıp Ödülü aldı.", "science"),
+  curatedHistoricalFigure(5452, "Francis Crick", "Birleşik Krallık", "20. yüzyıl", "Moleküler biyolog ve fizikçi", "DNA'nın çift sarmal yapısının açıklanması", "DNA yapısı üzerine çalışmaları ona 1962 Nobel Fizyoloji veya Tıp Ödülü'nü kazandırdı.", "science"),
   curatedHistoricalFigure(5453, "Lynn Margulis", "ABD", "20. yüzyıl", "Evrimsel biyolog", "Endosimbiyoz kuramı", "Hücrelerdeki mitokondri ve kloroplastların kökenini açıklayan endosimbiyoz kuramını geliştirdi.", "science"),
   curatedHistoricalFigure(5454, "Cecilia Payne-Gaposchkin", "Birleşik Krallık ve ABD", "20. yüzyıl", "Astronom ve astrofizikçi", "Yıldızların kimyasal bileşimi", "Yıldızların büyük ölçüde hidrojen ve helyumdan oluştuğunu gösteren doktora çalışması yaptı.", "science"),
   curatedHistoricalFigure(5455, "Henrietta Lacks", "ABD", "20. yüzyıl", "Hücre örneği tıp araştırmalarında kullanılan hasta", "HeLa hücre hattı", "İzin alınmadan alınan hücreleri laboratuvarda çoğalarak tıp araştırmalarında kullanıldı.", "science"),
@@ -279,7 +279,7 @@ const additionalHistoricalFigures: GuessItem[] = [
   curatedHistoricalFigure(5472, "Hannah Arendt", "Almanya ve ABD", "20. yüzyıl", "Siyasi kuramcı ve filozof", "Totalitarizmin Kökenleri ve Eichmann davası", "Totalitarizm, otorite ve kamusal yaşam üzerine etkili eserler yazdı.", "philosophy"),
   curatedHistoricalFigure(5473, "Søren Kierkegaard", "Danimarka", "19. yüzyıl", "Filozof ve teolog", "Varoluşçuluğun erken dönem düşünceleri", "Bireysel seçim, kaygı ve inanç konularındaki yazıları sonraki varoluşçu düşünürleri etkiledi.", "philosophy", ["soren kierkegaard"]),
   curatedHistoricalFigure(5474, "Ibn Bajja", "Al-Andalus ve Fas", "11. ve 12. yüzyıl", "Filozof, hekim ve müzisyen", "Felsefe, tıp ve müzik üzerine çalışmaları", "Avempace adıyla da tanınır; felsefe ve doğa bilimleri üzerine yazdı, ud çalıp müzik besteledi.", "philosophy", ["ibn bajjah", "avempace", "abu bakr ibn bajjah"]),
-  curatedHistoricalFigure(5475, "Nasir al-Din al-Tusi", "Tus, Maragha ve İran", "13. yüzyıl", "Filozof, matematikçi ve astronom", "Maragha Rasathanesi ve Tusi çifti", "Matematik ve astronomi çalışmalarını Maragha Rasathanesi'nde yürüttü.", "philosophy", ["nasir al-din tusi", "nasiruddin tusi"]),
+  curatedHistoricalFigure(5475, "Nasir al-Din al-Tusi", "Tus, Maragha ve İran", "13. yüzyıl", "Filozof, matematikçi ve astronom", "Maragha Rasathanesi ve trigonometri", "Matematik ve astronomi çalışmalarını Maragha Rasathanesi'nde yürüttü.", "philosophy", ["nasir al-din tusi", "nasiruddin tusi"]),
   curatedHistoricalFigure(5476, "Han Fei", "Antik Çin", "MÖ 3. yüzyıl", "Filozof ve siyaset düşünürü", "Hukukçu düşünce geleneği", "Yönetimde açık yasalar ve güçlü kurumların önemini savundu.", "philosophy", ["han feizi", "han fei zi"]),
   curatedHistoricalFigure(5477, "Jeremy Bentham", "Birleşik Krallık", "18. ve 19. yüzyıl", "Filozof ve hukuk reformcusu", "Faydacılık ve Panoptikon tasarımı", "Eylemlerin değerini sonuçlarına göre değerlendiren faydacılık düşüncesini savundu.", "philosophy"),
   curatedHistoricalFigure(5478, "John Stuart Mill", "Birleşik Krallık", "19. yüzyıl", "Filozof ve siyaset ekonomisti", "Özgürlük Üzerine ve kadınların oy hakkı", "Bireysel özgürlük ve kadınların eşit yurttaşlığı üzerine etkili eserler yazdı.", "philosophy"),
@@ -304,7 +304,7 @@ const additionalHistoricalFigures: GuessItem[] = [
   curatedHistoricalFigure(5495, "Aziz Sancar", "Türkiye ve ABD", "20. ve 21. yüzyıl", "Biyokimyacı ve moleküler biyolog", "DNA onarım mekanizmaları araştırması", "DNA'nın hasar onarım mekanizmaları üzerine çalışmalarıyla 2015 Nobel Kimya Ödülü'nü aldı.", "turkish", ["aziz sancar"]),
   curatedHistoricalFigure(5496, "Yaşar Kemal", "Türkiye", "20. ve 21. yüzyıl", "Romancı ve gazeteci", "İnce Memed romanı", "İnce Memed romanıyla uluslararası tanındı ve Nobel Edebiyat Ödülü'ne aday gösterildi.", "turkish", ["yasar kemal", "kemal sadık gökçeli"]),
   curatedHistoricalFigure(5497, "Afet İnan", "Türkiye", "20. yüzyıl", "Tarihçi, sosyolog ve öğretmen", "Türk Tarih Kurumu ve tarih araştırmaları", "Cumhuriyet dönemi tarih ve toplum araştırmalarında görev aldı.", "turkish"),
-  curatedHistoricalFigure(5498, "Cahit Arf", "Türkiye", "20. yüzyıl", "Matematikçi", "Arf değişmezi ve Arf halkaları", "Cebir alanındaki çalışmalarıyla adını taşıyan matematiksel kavramlar geliştirdi.", "turkish"),
+  curatedHistoricalFigure(5498, "Cahit Arf", "Türkiye", "20. yüzyıl", "Matematikçi", "Cebir ve sayılar kuramı", "Portresi 10 liralık banknotların arkasında yer alır.", "turkish"),
   curatedHistoricalFigure(5499, "Sabiha Sertel", "Osmanlı İmparatorluğu ve Türkiye", "20. yüzyıl", "Gazeteci ve yayıncı", "Resimli Ay dergisi ve Tan gazetesi", "Türkiye'nin ilk kadın profesyonel gazetecilerinden biri olarak basın özgürlüğünü savundu.", "turkish"),
   curatedHistoricalFigure(5500, "Şerife Bacı", "Kastamonu ve Anadolu", "20. yüzyıl başı", "Millî Mücadele destekçisi", "İnebolu-Kastamonu cephane taşıma hattı", "Kış koşullarında kağnısıyla cephane taşırken donarak öldü ve fedakârlık simgesi oldu.", "turkish", ["serife bacı", "şerife bacı"]),
 ];
@@ -395,7 +395,7 @@ export const historicalFigures: GuessItem[] = [
     ["15. yüzyıl", "Orta Çağ sonu", "Osmanlı yükseliş dönemi"],
     ["Padişah", "Komutan", "Devlet adamı"],
     ["İstanbul'un fethi", "Topkapı Sarayı dönemi", "Osmanlı'nın büyümesi"],
-    ["Fatih unvanı", "Genç yaşta büyük fetih", "Askeri ve siyasi vizyon"]
+    ["21 yaşında kazandığı zafer", "Genç yaşta büyük fetih", "Askeri ve siyasi vizyon"]
   ),
 
   h(
@@ -406,7 +406,7 @@ export const historicalFigures: GuessItem[] = [
     ["16. yüzyıl", "Osmanlı klasik çağı", "Erken modern dönem"],
     ["Padişah", "Kanun koyucu", "Devlet adamı"],
     ["Mohaç Savaşı", "Viyana kuşatması", "Akdeniz mücadelesi"],
-    ["Muhteşem Süleyman olarak da bilinir", "Uzun saltanat", "Osmanlı'nın zirve dönemi"]
+    ["Avrupa'da 'Muhteşem' lakabıyla bilinir", "Uzun saltanat", "Osmanlı'nın zirve dönemi"]
   ),
 
   h(
@@ -591,8 +591,8 @@ export const historicalFigures: GuessItem[] = [
     ["selahaddin", "selahaddin eyyubi", "selahattin eyyubi", "saladin", "salahaddin"],
     ["Mısır", "Suriye", "Ortadoğu", "Kudüs"],
     ["12. yüzyıl", "Orta Çağ", "Haçlı Seferleri dönemi"],
-    ["Sultan", "Komutan", "Devlet adamı", "Eyyubi hükümdarı"],
-    ["Kudüs'ün alınması", "Hıttin Savaşı", "Haçlılarla mücadele", "Eyyubi Devleti'nin kuruluşu"],
+    ["Sultan", "Komutan", "Devlet adamı", "Hanedan kurucusu"],
+    ["Kudüs'ün alınması", "Hıttin Savaşı", "Haçlılarla mücadele", "Fatımi Halifeliği'ne son verilmesi"],
     ["Haçlılara karşı direnişiyle bilinir", "Hoşgörüsüyle anılır", "Ortadoğu'nun sembol komutanlarından"]
   ),
 
@@ -724,7 +724,7 @@ export const historicalFigures: GuessItem[] = [
     ["Çin", "Doğu Asya"],
     ["Antik Çağ", "MÖ 6. yüzyıl", "MÖ 5. yüzyıl"],
     ["Filozof", "Öğretmen", "Düşünür"],
-    ["Ahlak ve toplum öğretisi", "Öğrencileriyle diyaloglar", "Konfüçyüsçülüğün doğuşu"],
+    ["Ahlak ve toplum öğretisi", "Öğrencileriyle diyaloglar", "Adını taşıyan düşünce geleneği"],
     ["Ahlak ve erdem öğretisiyle bilinir", "Doğu düşüncesini derinden etkiledi", "Özdeyişleriyle anılır"]
   ),
 
@@ -780,7 +780,7 @@ export const historicalFigures: GuessItem[] = [
     ["14. yüzyıl sonu", "15. yüzyıl başı"],
     ["Padişah", "Komutan"],
     ["Niğbolu Savaşı", "Ankara Savaşı", "Anadolu'da siyasi birlik çabası"],
-    ["Yıldırım lakabıyla bilinir", "Hızlı seferleriyle anılır", "Timur ile mücadelesiyle hatırlanır"]
+    ["Lakabını savaştaki hızından aldı", "Hızlı seferleriyle anılır", "Timur ile mücadelesiyle hatırlanır"]
   ),
 
   h(
@@ -823,7 +823,7 @@ export const historicalFigures: GuessItem[] = [
     ["Osmanlı İmparatorluğu", "Türkiye", "Ankara"],
     ["20. yüzyıl", "Cumhuriyet dönemi", "Kurtuluş Savaşı dönemi"],
     ["Asker", "Devlet adamı", "Cumhurbaşkanı", "Başbakan"],
-    ["İnönü Savaşları", "Lozan Antlaşması", "II. Dünya Savaşı dönemi politikaları"],
+    ["Batı Cephesi komutanlığı", "Lozan Antlaşması", "II. Dünya Savaşı dönemi politikaları"],
     ["Türkiye'nin ikinci cumhurbaşkanı", "Lozan ile anılır", "Milli Mücadele komutanlarından"]
   ),
 
@@ -1428,8 +1428,8 @@ export const historicalFigures: GuessItem[] = [
     ["Birleşik Krallık", "İngiltere", "Bletchley Park"],
     ["20. yüzyıl", "II. Dünya Savaşı dönemi", "Bilgisayar biliminin erken dönemi"],
     ["Matematikçi", "Kriptolog", "Bilgisayar bilimci"],
-    ["Enigma şifre çalışmaları", "Turing makinesi fikri", "Yapay zeka tartışmaları"],
-    ["Modern bilgisayar biliminin öncülerinden", "Turing testiyle bilinir", "Kriptolojiyle anılır"]
+    ["Enigma şifre çalışmaları", "Hesaplamanın kuramsal modeli", "Yapay zeka tartışmaları"],
+    ["Modern bilgisayar biliminin öncülerinden", "Makinelerin düşünüp düşünemeyeceğini sınayan bir test önerdi", "Kriptolojiyle anılır"]
   ),
 
   h(
@@ -1494,7 +1494,7 @@ export const historicalFigures: GuessItem[] = [
     ["Almanya", "Mainz", "Avrupa"],
     ["15. yüzyıl", "Rönesans öncesi dönem"],
     ["Mucit", "Matbaacı"],
-    ["Hareketli harfli matbaa", "Kitap basımının yaygınlaşması", "Gutenberg İncili"],
+    ["Hareketli harfli matbaa", "Kitap basımının yaygınlaşması", "42 satırlı İncil baskısı"],
     ["Matbaanın yaygınlaşmasıyla bilinir", "Bilgi paylaşımını dönüştürdü", "Avrupa kültür tarihini etkiledi"]
   ),
 
@@ -1703,7 +1703,7 @@ export const historicalFigures: GuessItem[] = [
     ["Birleşik Krallık", "Cambridge", "Avrupa"],
     ["20. yüzyıl", "Büyük Buhran dönemi"],
     ["Ekonomist", "Düşünür"],
-    ["Genel Teori", "Keynesyen ekonomi", "Büyük Buhran politikaları"],
+    ["Genel Teori", "Bretton Woods görüşmeleri", "Büyük Buhran politikaları"],
     ["Makroekonomiyi etkiledi", "Devlet müdahalesi tartışmalarıyla bilinir", "20. yüzyıl ekonomisinde merkezi figür"]
   ),
 
@@ -1726,7 +1726,7 @@ export const historicalFigures: GuessItem[] = [
     ["16. yüzyıl", "17. yüzyıl", "Bilimsel Devrim"],
     ["Astronom", "Matematikçi", "Bilim insanı"],
     ["Gezegen hareket yasaları", "Tycho Brahe verileri", "Astronomi çalışmaları"],
-    ["Kepler yasalarıyla bilinir", "Modern astronomiyi etkiledi", "Gezegen hareketlerini açıkladı"]
+    ["Yörüngelerin elips olduğunu gösterdi", "Modern astronomiyi etkiledi", "Gezegen hareketlerini açıkladı"]
   ),
 
   h(
@@ -1736,8 +1736,8 @@ export const historicalFigures: GuessItem[] = [
     ["İngiltere", "Londra", "Britanya"],
     ["19. yüzyıl"],
     ["Bilim insanı", "Fizikçi", "Kimyager"],
-    ["Elektromanyetik indüksiyon", "Elektrik deneyleri", "Faraday kafesi"],
-    ["Elektrik ve manyetizma çalışmalarında öncü", "Deneysel bilimiyle bilinir", "Faraday kafesiyle anılır"]
+    ["Elektromanyetik indüksiyon", "Elektrik deneyleri", "Elektroliz yasaları"],
+    ["Elektrik ve manyetizma çalışmalarında öncü", "Deneysel bilimiyle bilinir", "Kraliyet Enstitüsü'nde Noel konferansları verdi"]
   ),
 
   h(
@@ -1747,8 +1747,8 @@ export const historicalFigures: GuessItem[] = [
     ["İskoçya", "Britanya", "Cambridge"],
     ["19. yüzyıl"],
     ["Fizikçi", "Matematikçi"],
-    ["Maxwell denklemleri", "Elektromanyetizma", "Işık teorisi"],
-    ["Modern fiziğin temel isimlerinden", "Elektromanyetik teoriyi birleştirdi", "Maxwell denklemleriyle bilinir"]
+    ["Gazların kinetik kuramı", "Elektromanyetizma", "Işık teorisi"],
+    ["Modern fiziğin temel isimlerinden", "Elektromanyetik teoriyi birleştirdi", "Işığın elektromanyetik bir dalga olduğunu öngördü"]
   ),
 
   h(
@@ -1792,7 +1792,7 @@ export const historicalFigures: GuessItem[] = [
     ["19. yüzyıl"],
     ["Bilim insanı", "Rahip", "Genetik öncüsü"],
     ["Bezelye deneyleri", "Kalıtım yasaları", "Genetik biliminin temelleri"],
-    ["Genetiğin babası olarak anılır", "Mendel yasalarıyla bilinir", "Kalıtım çalışmalarının öncüsü"]
+    ["Genetiğin babası olarak anılır", "Çalışmasının değeri ölümünden sonra anlaşıldı", "Kalıtım çalışmalarının öncüsü"]
   ),
 
   h(
@@ -1803,7 +1803,7 @@ export const historicalFigures: GuessItem[] = [
     ["19. yüzyıl sonu", "20. yüzyıl başı"],
     ["Bilim insanı", "Fizyolog"],
     ["Koşullanma deneyleri", "Sindirim sistemi çalışmaları", "Nobel ödülü"],
-    ["Klasik koşullanma ile bilinir", "Pavlov'un köpekleri ifadesiyle anılır", "Psikoloji ve fizyolojiyi etkiledi"]
+    ["Klasik koşullanma ile bilinir", "Köpeklerle yaptığı deneylerle tanınır", "Psikoloji ve fizyolojiyi etkiledi"]
   ),
 
   h(
@@ -1813,8 +1813,8 @@ export const historicalFigures: GuessItem[] = [
     ["İsveç", "Avrupa"],
     ["19. yüzyıl"],
     ["Mucit", "Kimyager", "Sanayici"],
-    ["Dinamitin icadı", "Nobel Ödülleri vasiyeti", "Kimya ve mühendislik çalışmaları"],
-    ["Nobel Ödülleri ile bilinir", "Mucit ve sanayici", "Bilim ve barış ödüllerine adını verdi"]
+    ["Dinamitin icadı", "Servetini ödüllere bırakan vasiyeti", "Kimya ve mühendislik çalışmaları"],
+    ["Yüzlerce patent aldı", "Mucit ve sanayici", "Bilim ve barış ödüllerine adını verdi"]
   ),
 
   h(
@@ -1946,7 +1946,7 @@ export const historicalFigures: GuessItem[] = [
     ["20. yüzyıl başı"],
     ["Yazar", "Edebiyat figürü"],
     ["Dönüşüm", "Dava", "Modern edebiyat"],
-    ["Kafkaesk kavramıyla anılır", "Modern yabancılaşma temalarıyla bilinir", "Prag edebiyat çevresiyle bağlantılı"]
+    ["Eserlerinin yakılmasını istedi ama arkadaşı Max Brod yayımladı", "Modern yabancılaşma temalarıyla bilinir", "Prag edebiyat çevresiyle bağlantılı"]
   ),
 
   h(
@@ -2185,7 +2185,7 @@ export const historicalFigures: GuessItem[] = [
     "Queen Victoria",
     ["queen victoria", "kraliçe victoria", "kralice victoria", "victoria"],
     ["Birleşik Krallık", "Londra", "Britanya İmparatorluğu"],
-    ["19. yüzyıl", "Victoria dönemi"],
+    ["19. yüzyıl", "20. yüzyılın ilk günleri"],
     ["Kraliçe", "Monark"],
     ["1851 Büyük Sergisi", "Britanya İmparatorluğu'nun genişlemesi", "Sanayi çağı toplumu"],
     ["Uzun saltanatıyla bilinir", "1837’den 1901’e kadar hüküm sürdü", "Britanya monarşisinin ikonik figürü"]
@@ -2232,7 +2232,7 @@ export const historicalFigures: GuessItem[] = [
     ["20. yüzyıl başı", "Rus Devrimi dönemi"],
     ["Devrimci", "Lider", "Siyasi düşünür"],
     ["1917 Devrimi", "Bolşevik hareket", "Sovyet devletinin kuruluşu"],
-    ["Rus Devrimi'nin liderlerinden", "Leninizm ile bilinir", "20. yüzyıl siyasetini etkiledi"]
+    ["Rus Devrimi'nin liderlerinden", "Naaşı Kızıl Meydan'daki mozolede sergilenir", "20. yüzyıl siyasetini etkiledi"]
   ),
 
   h(
@@ -2394,10 +2394,10 @@ export const historicalFigures: GuessItem[] = [
     "Elizabeth I",
     ["elizabeth i", "1. elizabeth", "birinci elizabeth", "kraliçe elizabeth i"],
     ["İngiltere", "Londra", "Avrupa"],
-    ["16. yüzyıl", "Elizabeth dönemi"],
+    ["16. yüzyıl", "Shakespeare'in çağı"],
     ["Kraliçe", "Monark", "Devlet başkanı"],
     ["İngiliz Rönesansı", "İspanyol Armadası dönemi", "Tudor yönetimi"],
-    ["Elizabeth dönemiyle bilinir", "İngiltere'nin güçlenmesinde etkili oldu", "Tudor hanedanının önemli figürü"]
+    ["Hiç evlenmediği için 'Bakire Kraliçe' diye anılır", "İngiltere'nin güçlenmesinde etkili oldu", "Tudor hanedanının önemli figürü"]
   ),
 
   h(
@@ -2449,9 +2449,9 @@ export const historicalFigures: GuessItem[] = [
     "Eva Perón",
     ["eva peron", "eva perón", "evita"],
     ["Arjantin", "Buenos Aires", "Latin Amerika"],
-    ["20. yüzyıl", "Peron dönemi"],
+    ["20. yüzyıl", "1940'lar ve 1950'lerin başı"],
     ["Siyasi figür", "First Lady", "Toplumsal figür"],
-    ["Arjantin sosyal politikaları", "Peronizm", "Kadınların oy hakkı süreci"],
+    ["Arjantin sosyal politikaları", "Kendi adına kurduğu yardım vakfı", "Kadınların oy hakkı süreci"],
     ["Evita olarak bilinir", "Arjantin siyasetinde sembol isim", "Popüler kültürde de yer aldı"]
   ),
 
@@ -2637,11 +2637,11 @@ export const historicalFigures: GuessItem[] = [
     ["Bizans İmparatorluğu", "Konstantinopolis"],
     ["11. yüzyıl", "12. yüzyıl", "Orta Çağ"],
     ["İmparator", "Siyasetçi"],
-    ["Komnenos Restorasyonu", "Haçlı Seferleri ile temas", "Bizans'ı toparlaması"],
+    ["Bizans'ın yeniden güçlenmesi", "Haçlı Seferleri ile temas", "Bizans'ı toparlaması"],
     [
       "Malazgirt sonrası sarsılan Bizans'ı toparlama çabasıyla bilinir",
       "Birinci Haçlı Seferi'nin başlamasında diplomatik çağrısı etkili oldu",
-      "Komnenos hanedanının yükselişini başlattı",
+      "Hayatını kızı Anna yazdığı tarih kitabında anlattı",
       "Askeri krizleri evlilik ittifakları ve diplomasiyle yönetmeye çalıştı",
     ]
   ),
@@ -2912,7 +2912,7 @@ export const historicalFigures: GuessItem[] = [
       "Çin tarihinin en uzun süre hüküm süren imparatorlarından biridir",
       "Qing yönetimini istikrara kavuşturup imparatorluğu genişletti",
       "Cizvit bilginlerle temas kuran meraklı ve öğrenmeye açık hükümdar olarak bilinir",
-      "Kangxi Sözlüğü gibi kültürel projelerle de anılır",
+      "On binlerce Çince karakteri toplayan büyük bir sözlük hazırlattı",
     ]
   ),
   h(
@@ -2937,9 +2937,9 @@ export const historicalFigures: GuessItem[] = [
     ["Japonya"],
     ["19. yüzyıl", "20. yüzyıl başı"],
     ["İmparator"],
-    ["Modernleşme", "Meiji Restorasyonu", "Japonya'nın dünyayla bütünleşmesi"],
+    ["Modernleşme", "Şogunluğun sona ermesi", "Japonya'nın dünyayla bütünleşmesi"],
     [
-      "Meiji Restorasyonu ile Japonya'nın feodal düzenden modern devlete geçişinin sembolüdür",
+      "Japonya'nın feodal düzenden modern devlete geçişinin sembolüdür",
       "Batı teknolojisi ve kurumlarının hızla uyarlanması onun döneminde gerçekleşti",
       "Japonya'nın sanayileşme ve askeri modernleşme süreciyle anılır",
       "İmparator figürünün modern ulus-devlet kimliğinde merkezileştiği dönemdir",
@@ -2967,9 +2967,9 @@ export const historicalFigures: GuessItem[] = [
     ["Japonya"],
     ["17. yüzyıl başı"],
     ["Şogun", "Hükümdar"],
-    ["Tokugawa Şogunluğu", "Sekigahara Savaşı", "Barış dönemi (Edo)"],
+    ["Edo'nun yönetim merkezi olması", "Sekigahara Savaşı", "Barış dönemi (Edo)"],
     [
-      "Sekigahara zaferiyle Japonya'da Tokugawa düzeninin önünü açtı",
+      "Sekigahara zaferiyle Japonya'da rakiplerini geride bıraktı",
       "Edo döneminin uzun barış ve kapalı ülke sisteminin kurucu figürüdür",
       "Sabırlı ve hesapçı siyasi stratejisiyle bilinir",
       "Şogunluk yönetimini iki buçuk yüzyıldan fazla sürecek biçimde kurdu",
@@ -3002,7 +3002,7 @@ export const historicalFigures: GuessItem[] = [
       "Kamakura Şogunluğu'nu kurarak samuray yönetimini başlattı",
       "Genpei Savaşı sonrası Japon siyasetinde saray dışı askeri otoriteyi kalıcılaştırdı",
       "İlk şogun olarak Japon feodal düzeninin temel figürüdür",
-      "Minamoto-Taira rekabetinin kazanan tarafını temsil eder",
+      "Taira ailesini yenen tarafın lideridir",
     ]
   ),
   h(
@@ -3076,7 +3076,7 @@ export const historicalFigures: GuessItem[] = [
     [
       "Timurlu hanedanından gelen hükümdar, Panipat’ta İbrahim Lodi’yi yendi",
       "Panipat zaferiyle Kuzey Hindistan'da yeni bir hanedan kurdu",
-      "Babürname adlı anılarıyla kendi dönemini canlı biçimde anlattı",
+      "Kendi yazdığı anılarında dönemini canlı biçimde anlattı",
       "Hem savaşçı hem edebi yönü olan kurucu hükümdardır",
     ]
   ),
@@ -3252,11 +3252,11 @@ export const historicalFigures: GuessItem[] = [
     ["Arjantin", "Latin Amerika"],
     ["20. yüzyıl"],
     ["Başkan", "Siyasi lider"],
-    ["Peronizm hareketi", "İşçi sınıfı destekleri", "Siyasi etkileşim"],
+    ["Kendi adıyla anılan siyasi hareket", "İşçi sınıfı destekleri", "Siyasi etkileşim"],
     [
-      "Peronizm hareketiyle Arjantin siyasetinin kalıcı eksenlerinden birini kurdu",
+      "Arjantin siyasetinin kalıcı eksenlerinden birini kurdu",
       "İşçi sınıfı desteği ve sendikal bağlarıyla güç kazandı",
-      "Eva Perón ile birlikte popüler siyasi mitin parçası oldu",
+      "Eşi Evita ile birlikte popüler siyasi mitin parçası oldu",
       "Popülizm, milliyetçilik ve sosyal politika karışımıyla anılır",
     ]
   ),
@@ -3405,7 +3405,7 @@ export const historicalFigures: GuessItem[] = [
     ["Sıkıyönetim dönemi", "Siyasi krizler", "Servet tartışmaları"],
     [
       "Filipinler'de sıkıyönetim ve kişisel iktidar dönemiyle anılır",
-      "Marcos ailesinin servet ve yolsuzluk tartışmaları siyasi mirasının merkezindedir",
+      "Eşi Imelda'nın ayakkabı koleksiyonu dünya basınına konu oldu",
       "People Power hareketiyle iktidardan uzaklaştırıldı",
       "Modern Filipinler tarihinde en tartışmalı liderlerden biridir",
     ]
@@ -3717,9 +3717,9 @@ export const historicalFigures: GuessItem[] = [
     ["İngiltere", "Avrupa"],
     ["14. yüzyıl"],
     ["Filozof", "Mantıkçı"],
-    ["Ockham'ın Usturası", "Nominalizm", "Mantık çalışmaları"],
+    ["Ustura benzetmesiyle anılan ilke", "Nominalizm", "Mantık çalışmaları"],
     [
-      "Ockham'ın Usturası olarak bilinen basitlik ilkesiyle tanınır",
+      "Gereksiz varsayımları eleyen basitlik ilkesiyle tanınır",
       "Nominalizm tartışmalarında Orta Çağ felsefesinin kilit ismidir",
       "Kilise otoritesi ve siyasal güç üzerine sert fikirler geliştirdi",
       "Modern düşüncede yöntemsel sadelik fikrinin sembolü hâline geldi",
@@ -3797,7 +3797,7 @@ export const historicalFigures: GuessItem[] = [
       "Kaos teorisinin öncüllerini sezdiren üç cisim problemi çalışmalarıyla bilinir",
       "Matematik, fizik ve felsefe arasında çok yönlü bir dehadır",
       "Görelilik öncesi uzay-zaman tartışmalarına katkı verdi",
-      "Poincare varsayımı ile adı modern matematikte de yaşamaya devam eder",
+      "Topolojideki ünlü varsayımını 2000'lerde Grigori Perelman kanıtladı",
     ]
   ),
   h(
@@ -3807,9 +3807,9 @@ export const historicalFigures: GuessItem[] = [
     ["Danimarka", "Avrupa"],
     ["20. yüzyıl"],
     ["Fizikçi"],
-    ["Kuantum mekaniği", "Bohr atom modeli", "Atom fiziği"],
+    ["Kuantum mekaniği", "Elektronların enerji düzeyleri", "Atom fiziği"],
     [
-      "Bohr atom modeli kuantum fiziğinin popüler simgelerindendir",
+      "Atomu, elektronların belirli yörüngelerde dolandığı bir modelle açıkladı",
       "Kopenhag yorumu ve tamamlayıcılık ilkesiyle kuantum tartışmalarını şekillendirdi",
       "Einstein ile yaptığı fikir tartışmaları bilim tarihinin klasikleri arasındadır",
       "Danimarka'da güçlü bir fizik okulu kurdu",
@@ -3822,10 +3822,10 @@ export const historicalFigures: GuessItem[] = [
     ["Almanya"],
     ["19. yüzyıl", "20. yüzyıl"],
     ["Fizikçi"],
-    ["Kuantum teorisi", "Planck sabiti", "Enerji kuantumu"],
+    ["Kuantum teorisi", "Kara cisim ışıması", "Enerji kuantumu"],
     [
       "Kuantum teorisinin başlangıç noktasını oluşturan enerji kuantumu fikrini ortaya koydu",
-      "Planck sabiti modern fiziğin temel sabitlerinden biridir",
+      "Adını taşıyan sabit h harfiyle gösterilir",
       "Klasik fizik ile modern fizik arasındaki kırılmanın baş aktörüdür",
       "Kişisel trajedilere rağmen bilimsel otoritesini koruyan bir figürdü",
     ]
@@ -3852,9 +3852,9 @@ export const historicalFigures: GuessItem[] = [
     ["Avusturya", "Almanya"],
     ["20. yüzyıl"],
     ["Fizikçi"],
-    ["Kuantum mekaniği", "Schrodinger'in kedisi", "Dalga denklemleri"],
+    ["Kuantum mekaniği", "Kutudaki kedi deneyi", "Dalga denklemleri"],
     [
-      "Schrödinger denklemi kuantum mekaniğinin temel taşlarındandır",
+      "Adını taşıyan denklem kuantum mekaniğinin temel taşlarındandır",
       "Kedi düşünce deneyiyle kuantum yorumlarını popülerleştirdi",
       "Dalga mekaniği yaklaşımıyla Nobel kazandı",
       "Fizik dışında yaşam ve biyoloji üzerine fikirleriyle de etkili oldu",
@@ -3867,11 +3867,11 @@ export const historicalFigures: GuessItem[] = [
     ["İtalya", "ABD"],
     ["20. yüzyıl"],
     ["Fizikçi"],
-    ["Nükleer enerji çalışmaları", "Fermi paradoksu", "Atom bombası projesi"],
+    ["Nükleer enerji çalışmaları", "Chicago Pile-1 reaktörü", "Atom bombası projesi"],
     [
       "Hem teorik hem deneysel fizikte olağanüstü yetkin nadir isimlerdendir",
       "İlk kontrollü nükleer zincir reaksiyonunu gerçekleştiren ekibe liderlik etti",
-      "Fermi paradoksu uzaylı yaşamı tartışmalarının en meşhur sorularındandır",
+      "Uzaylılar için sorduğu 'Herkes nerede?' sorusu meşhurdur",
       "Nükleer çağın bilimsel mimarlarından biri kabul edilir",
     ]
   ),
@@ -3897,9 +3897,9 @@ export const historicalFigures: GuessItem[] = [
     ["ABD"],
     ["20. yüzyıl"],
     ["Fizikçi"],
-    ["Kuantum elektrodinamiği", "Feynman diyagramları", "Eğitimi"],
+    ["Kuantum elektrodinamiği", "Manhattan Projesi", "Fizik ders notları"],
     [
-      "Feynman diyagramları parçacık fiziğini görsel ve pratik hâle getirdi",
+      "Çizdiği diyagramlar parçacık fiziğini görsel ve pratik hâle getirdi",
       "QED çalışmalarıyla Nobel kazandı",
       "Eğlenceli, sezgisel ve öğretici anlatım tarzıyla bilim iletişiminin ikonudur",
       "Challenger faciası komisyonundaki basit ama çarpıcı gösterisiyle hatırlanır",
@@ -3914,7 +3914,7 @@ export const historicalFigures: GuessItem[] = [
     ["Fizikçi", "Kozmolog"],
     ["Kara delik teorileri", "Zamanın Kısa Tarihi", "Kozmoloji"],
     [
-      "Kara deliklerin Hawking radyasyonu yayabileceği fikriyle kozmolojiyi etkiledi",
+      "Kara deliklerin ışıma yayabileceği fikriyle kozmolojiyi etkiledi",
       "Zamanın Kısa Tarihi ile karmaşık fiziği geniş kitlelere taşıdı",
       "ALS ile yaşarken bilimsel üretimini sürdürmesiyle ikonikleşti",
       "Evrenin başlangıcı ve kara delikler üzerine çalışmalarıyla bilinir",
@@ -3956,7 +3956,7 @@ export const historicalFigures: GuessItem[] = [
     ["gagarin", "yuri gagarin"],
     ["Sovyetler Birliği"],
     ["20. yüzyıl"],
-    ["Astronot", "Pilot"],
+    ["Kozmonot", "Pilot"],
     ["Uzaya çıkan ilk insan", "Vostok 1", "Uzay yarışı"],
     [
       "Uzaya çıkan ilk insan olarak Sovyet uzay programının yüzü oldu",
@@ -4005,7 +4005,7 @@ export const historicalFigures: GuessItem[] = [
     ["İçten yanmalı motor", "Mekanik icatlar"],
     [
       "Dört zamanlı içten yanmalı motor çevrimiyle otomotiv tarihini etkiledi",
-      "Otto çevrimi modern benzinli motorların temel prensiplerinden biridir",
+      "Geliştirdiği çevrim modern benzinli motorların temel prensiplerinden biridir",
       "Sanayi Devrimi sonrası ulaşım ve makineleşme tarihinde kritik bir mucittir",
       "Adı bugün hâlâ motor teknolojisinde teknik bir terim olarak yaşar",
     ]
@@ -4048,7 +4048,7 @@ export const historicalFigures: GuessItem[] = [
     ["Mali", "Batı Afrika", "Mandinka halkı"],
     ["13. yüzyıl", "Orta Çağ"],
     ["Mali İmparatorluğu'nun kurucusu", "Hükümdar"],
-    ["Sosso Krallığı'na karşı Kirina Savaşı", "Mali İmparatorluğu'nun kuruluşu", "Sundiata Destanı"],
+    ["Sosso Krallığı'na karşı Kirina Savaşı", "Mali İmparatorluğu'nun kuruluşu", "Griotların anlattığı destan"],
     ["Mali İmparatorluğu'nun kurucu hükümdarı olarak anılır", "Hayatı sözlü Mandinka anlatılarında destanlaşmıştır", "Batı Afrika tarihinin etkili liderlerindendir"]
   ),
   h(
@@ -4116,7 +4116,7 @@ export const historicalFigures: GuessItem[] = [
   h(5313, "Shivaji", ["shivaji", "chhatrapati shivaji maharaj"], ["Hindistan", "Maratha Krallığı"], ["17. yüzyıl"], ["Hükümdar", "Askerî lider"], ["Maratha devletinin kuruluşu", "Raigad'da taç giymesi"], ["Babür ve Dekkan güçlerine karşı bağımsız bir Maratha devleti kurdu", "Dağ kaleleri ve hareketli birliklerden yararlandı", "Maratha tarihinin kurucu hükümdarı kabul edilir"]),
   h(5314, "Khufu", ["khufu", "kufu", "cheops"], ["Antik Mısır", "Giza"], ["MÖ 26. yüzyıl", "Eski Krallık"], ["Firavun"], ["Giza Büyük Piramidi", "Dördüncü Hanedan"], ["Giza'daki Büyük Piramit onun adına inşa edildi", "Eski Krallık döneminin firavunuydu", "Yunanca kaynaklarda Cheops adıyla anılır"]),
   h(5315, "Hammurabi", ["hammurabi", "hammurapi"], ["Babil", "Mezopotamya"], ["MÖ 18. yüzyıl"], ["Babil kralı", "Kanun koyucu"], ["Babil’in taş stele yazılmış kanunları", "Babil'in genişlemesi"], ["Babil'i güçlü bir krallığa dönüştürdü", "Adını taşıyan kanun steli bugün Louvre'da sergilenir", "Yasaları farklı toplumsal sınıflara farklı cezalar öngörür"]),
-  h(5316, "Scipio Africanus", ["scipio africanus", "publius cornelius scipio africanus", "scipio"], ["Roma Cumhuriyeti", "Kuzey Afrika"], ["MÖ 3. ve 2. yüzyıl"], ["Romalı general", "Devlet adamı"], ["İkinci Pön Savaşı", "Zama Muharebesi"], ["Hannibal'i MÖ 202'de Zama'da yendi", "Roma ordusunu İberya'da yönetti", "Africanus unvanını zaferinden sonra aldı"]),
+  h(5316, "Scipio Africanus", ["scipio africanus", "publius cornelius scipio africanus", "scipio"], ["Roma Cumhuriyeti", "Kuzey Afrika"], ["MÖ 3. ve 2. yüzyıl"], ["Romalı general", "Devlet adamı"], ["İkinci Pön Savaşı", "Zama Muharebesi"], ["Hannibal'i MÖ 202'de Zama'da yendi", "Roma ordusunu İberya'da yönetti", "Zaferinden sonra savaştığı kıtayla anılan bir unvan aldı"]),
   h(5317, "Askia Muhammad", ["askia muhammad", "askia the great", "muhammad turi"], ["Songhai İmparatorluğu", "Batı Afrika"], ["15. ve 16. yüzyıl"], ["Hükümdar", "Askerî ve siyasi lider"], ["Songhai'nin genişlemesi", "Mekke hac yolculuğu", "Timbuktu'da eğitim ve ticaret"], ["Songhai İmparatorluğu'nu Batı Afrika'nın en güçlü devletlerinden biri yaptı", "İdari ve vergi düzenlemeleri gerçekleştirdi", "Hac yolculuğu sırasında Kahire'de diplomatik temaslarda bulundu"]),
   h(5318, "Shaka Zulu", ["shaka zulu", "shaka ka senzangakhona"], ["Güney Afrika", "Zulu Krallığı"], ["19. yüzyıl"], ["Zulu kralı", "Askerî lider"], ["Zulu devletinin yükselişi", "Mfecane dönemi"], ["Zulu Krallığı'nı genişletti ve merkezî yönetimi güçlendirdi", "Askerî örgütlenme ve yakın dövüş taktikleriyle tanınır", "Yönetimi Güney Afrika tarihini derinden etkiledi"]),
   h(5319, "Menelik II", ["menelik ii", "menelik the second"], ["Etiyopya", "Afrika Boynuzu"], ["19. ve 20. yüzyıl"], ["Etiyopya imparatoru", "Devlet kurucu"], ["Adwa Muharebesi", "Etiyopya'nın modernleşmesi"], ["1896'da Adwa'da İtalyan ordusuna karşı zafer kazandı", "Etiyopya'nın bağımsızlığını korudu", "Addis Ababa'nın başkent olarak gelişmesini destekledi"]),
@@ -4133,7 +4133,7 @@ export const historicalFigures: GuessItem[] = [
   h(5330, "Sacagawea", ["sacagawea", "sacajawea", "sacagawea charbonneau"], ["Shoshone halkı", "Kuzey Amerika"], ["18. ve 19. yüzyıl"], ["Rehber", "Tercüman"], ["Lewis ve Clark keşif gezisi", "Pasifik kıyısına ulaşılması"], ["Lewis ve Clark seferine tercüman ve rehber olarak katıldı", "Shoshone topluluklarıyla iletişim kurmaya yardım etti", "Küçük çocuğuyla yolculuğa çıkması seferin simgelerinden oldu"]),
   h(5331, "John Cabot", ["john cabot", "giovanni caboto"], ["Venedik Cumhuriyeti", "İngiltere"], ["15. yüzyıl"], ["Kaşif", "Denizci"], ["1497 Kuzey Atlantik seferi", "İngiliz tacının keşif girişimleri"], ["İngiltere adına Atlantik'i batıya doğru geçti", "1497 seferinde Kuzey Amerika kıyılarına ulaştı", "Giovanni Caboto adıyla da bilinir"]),
   h(5332, "James Cook", ["james cook", "kaptan james cook", "captain cook"], ["Birleşik Krallık", "Pasifik Okyanusu"], ["18. yüzyıl"], ["Deniz subayı", "Kaşif", "Haritacı"], ["Üç büyük Pasifik seferi", "Yeni Zelanda ve Avustralya kıyılarının haritalanması"], ["Pasifik Okyanusu'na üç uzun keşif seferi düzenledi", "Yeni Zelanda'nın kıyılarını ayrıntılı biçimde haritaladı", "Hawaii'de hayatını kaybetti"]),
-  h(5333, "Amina of Zazzau", ["amina of zazzau", "kraliçe amina", "amina zaria"], ["Zazzau", "Hausaland"], ["16. yüzyıl"], ["Hükümdar", "Askerî lider"], ["Zazzau'nun genişlemesi", "Şehir surları"], ["Bugünkü Nijerya'daki Zazzau şehir devletini yönettiği anlatılır", "Bölgedeki ticaret yollarını genişletti", "Kentin savunma surları Amina ile ilişkilendirilir"]),
+  h(5333, "Amina of Zazzau", ["amina of zazzau", "kraliçe amina", "amina zaria"], ["Zazzau", "Hausaland"], ["16. yüzyıl"], ["Hükümdar", "Askerî lider"], ["Zazzau'nun genişlemesi", "Şehir surları"], ["Bugünkü Nijerya'daki Zazzau şehir devletini yönettiği anlatılır", "Bölgedeki ticaret yollarını genişletti", "Kentin savunma surları onunla ilişkilendirilir"]),
   h(5334, "Yaa Asantewaa", ["yaa asantewaa", "yaa asantewa"], ["Ashanti İmparatorluğu", "Gana"], ["19. ve 20. yüzyıl"], ["Kraliçe ana", "Askerî lider"], ["Altın Taht Savaşı", "1900 Ashanti ayaklanması"], ["İngilizlerin Altın Taht'ı teslim etme talebine karşı çıktı", "1900'de Ashanti direnişine önderlik etti", "Gana tarihinin simge kadın liderlerindendir"]),
   h(5335, "Haile Selassie", ["haile selassie", "ras tafari"], ["Etiyopya", "Afrika Boynuzu"], ["20. yüzyıl"], ["Etiyopya imparatoru", "Diplomat"], ["İtalya'nın Etiyopya'yı işgali", "Afrika Birliği Örgütü"], ["1936'da Milletler Cemiyeti'nde İtalya'nın işgaline karşı konuştu", "Sürgünden döndükten sonra ülkesini yeniden yönetti", "Rastafari hareketinin adını aldığı tarihî figürdür"]),
   h(5336, "Kwame Nkrumah", ["kwame nkrumah", "nkrumah"], ["Gana", "Batı Afrika"], ["20. yüzyıl"], ["Bağımsızlık lideri", "Gana başbakanı ve cumhurbaşkanı"], ["Gana'nın 1957 bağımsızlığı", "Pan-Afrikanizm"], ["Gana'nın İngiliz sömürge yönetiminden bağımsızlığına önderlik etti", "Afrika ülkelerinin birliğini savundu", "Gana'nın ilk başbakanı ve ilk cumhurbaşkanı oldu"]),
@@ -4154,8 +4154,8 @@ export const historicalFigures: GuessItem[] = [
   ,h(5351, "Mary Seacole", ["mary seacole", "mary jane seacole"], ["Jamaika", "Birleşik Krallık"], ["19. yüzyıl", "Kırım Savaşı dönemi"], ["Hemşire", "İş insanı"], ["Kırım Savaşı", "Crimean British Hotel"], ["Kırım Savaşı sırasında yaralı askerlere bakım verdi", "Kendi imkânlarıyla cephe yakınında bir bakım ve konaklama yeri kurdu", "Jamaikalı-İskoç kökenliydi"], ["historical:modern", "historical:science"]),
   h(5352, "Maimonides", ["maimonides", "moses maimonides", "musa bin meymun", "rambam"], ["Kurtuba", "Mısır"], ["12. yüzyıl"], ["Hekim", "Filozof", "Yahudi din bilgini"], ["Mişne Tora", "Şaşkınlar İçin Rehber"], ["Kurtuba'da doğdu ve daha sonra Kahire'de yaşadı", "Felsefe ve tıp alanında etkili eserler yazdı", "Mısır'da saray hekimi olarak görev yaptı"], ["historical:philosophy", "historical:science"]),
   h(5353, "Şah İsmail", ["sah ismail", "shah ismail i", "ismail safavi", "şah ismail hatayi"], ["Safevi Devleti", "İran ve Azerbaycan"], ["15. yüzyıl sonu - 16. yüzyıl başı"], ["Hükümdar", "Safevi hanedanının kurucusu", "Şair"], ["Safevi Devleti'nin kuruluşu", "Çaldıran Muharebesi"], ["On dört yaşında Tebriz'de tahta çıktı", "Hatayi mahlasıyla Türkçe ve Farsça şiirler yazdı", "Çaldıran'da Yavuz Sultan Selim'in ordusuyla karşılaştı"], ["historical:leader", "historical:war", "historical:art"]),
-  h(5354, "Jane Goodall", ["jane goodall", "valerie jane goodall"], ["Birleşik Krallık", "Tanzanya"], ["20. ve 21. yüzyıl"], ["Primatolog", "Etolog", "Çevre savunucusu"], ["Gombe Şempanze Araştırma Merkezi", "Şempanze davranışları üzerine saha çalışmaları"], ["Tanzanya'daki Gombe'de uzun süre şempanzeleri gözlemledi", "Şempanzelerin alet kullanabildiğini belgeledi", "Şempanzelerin termit avlamak için alet kullandığını gözlemledi"], ["historical:science"]),
-  h(5355, "Coco Chanel", ["coco chanel", "gabrielle chanel", "gabrielle bonheur chanel"], ["Fransa", "Paris"], ["20. yüzyıl"], ["Moda tasarımcısı", "İş insanı"], ["Chanel No. 5", "Küçük siyah elbise", "Chanel moda evi"], ["Kadın modasında rahat ve sade çizgileri yaygınlaştırdı", "Chanel No. 5 parfümüyle tanındı", "Paris'te kendi moda markasını kurdu"], ["historical:art"]),
+  h(5354, "Jane Goodall", ["jane goodall", "valerie jane goodall"], ["Birleşik Krallık", "Tanzanya"], ["20. ve 21. yüzyıl"], ["Primatolog", "Etolog", "Çevre savunucusu"], ["Gombe Şempanze Araştırma Merkezi", "Şempanze davranışları üzerine saha çalışmaları"], ["Tanzanya'daki Gombe'de uzun süre şempanzeleri gözlemledi", "Şempanzelerin alet kullanabildiğini belgeledi", "Gençleri çevre için harekete geçiren Roots & Shoots programını başlattı"], ["historical:science"]),
+  h(5355, "Coco Chanel", ["coco chanel", "gabrielle chanel", "gabrielle bonheur chanel"], ["Fransa", "Paris"], ["20. yüzyıl"], ["Moda tasarımcısı", "İş insanı"], ["1921 çıkışlı ünlü parfüm", "Küçük siyah elbise", "Tüvit ceketler"], ["Kadın modasında rahat ve sade çizgileri yaygınlaştırdı", "Asıl adı Gabrielle'dir", "Paris'te kendi moda markasını kurdu"], ["historical:art"]),
   h(5356, "Josephine Baker", ["josephine baker", "freda josephine baker"], ["ABD", "Fransa"], ["20. yüzyıl"], ["Dansçı", "Şarkıcı", "Oyuncu", "Direniş gönüllüsü"], ["Paris sahneleri", "Fransız Direnişi", "Sivil haklar hareketi"], ["Paris'te sahne alan ilk siyahi uluslararası yıldızlardan biriydi", "II. Dünya Savaşı sırasında Fransız Direnişi'ne yardım etti", "Sivil haklar için konuşmalar yaptı"], ["historical:art", "historical:modern"]),
   h(5357, "Vercingetorix", ["vercingetorix", "vercingetoriks"], ["Galya", "Günümüz Fransa'sı"], ["MÖ 1. yüzyıl", "Roma Cumhuriyeti dönemi"], ["Arvern kabile lideri", "Galya komutanı"], ["Galya Savaşları", "Alesia Kuşatması"], ["Jül Sezar'a karşı Galya kabilelerini bir araya getirdi", "Alesia'da kuşatıldıktan sonra teslim oldu", "Galya direnişinin simgelerinden biri hâline geldi"], ["historical:ancient", "historical:leader", "historical:war"]),
   h(5358, "Sultan Qaboos", ["sultan qaboos", "qaboos bin said", "qaboos bin said al said"], ["Umman", "Maskat"], ["20. ve 21. yüzyıl"], ["Sultan", "Devlet yöneticisi"], ["1970'te Umman yönetimini devralması", "Umman'ın modernleşme dönemi", "Körfez diplomasisi"], ["1970'ten 2020'deki ölümüne kadar Umman'ı yönetti", "Ülkenin eğitim ve altyapı sistemlerinin gelişmesine öncülük etti", "Umman'ın dış ilişkilerinde tarafsız ve arabulucu bir çizgi izledi"], ["historical:leader", "historical:modern"]),
