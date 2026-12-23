@@ -249,6 +249,14 @@ const createGameCharacterTags = (
   return uniqueTags(tags);
 };
 
+// Klasik beat 'em up kahramanları kendi alt modlarının yanında Dövüş'te de çıkar.
+const ALSO_FIGHTING_NAMES = new Set([
+  "Axel Stone",
+  "Blaze Fielding",
+  "Gilius-Thunderhead",
+  "Ax-Battler",
+]);
+
 const createGameCharacter = (
   id: number,
   name: string,
@@ -268,7 +276,9 @@ const createGameCharacter = (
     name,
     answers,
     tags: curatedSubModeTag
-      ? [curatedSubModeTag]
+      ? ALSO_FIGHTING_NAMES.has(name)
+        ? uniqueTags([curatedSubModeTag, "game:fighting"])
+        : [curatedSubModeTag]
       : createGameCharacterTags(game, appearance, world, features),
     hintGroups: [
       {
@@ -1020,6 +1030,48 @@ const curatedGameCharacterAdditions: CuratedGameCharacterAddition[] = [
   // adventureStory: +2
   curatedGameCharacter("game:adventureStory", "Kate Marsh", "Life is Strange", "Topuz saç ve haç kolye", "Blackwell Akademisi", "Yayılan bir video yüzünden zorbalığa uğrar", "Keman çalar"),
   curatedGameCharacter("game:adventureStory", "Nathan Prescott", "Life is Strange", "Kırmızı okul ceketi", "Blackwell Akademisi", "Kasabanın zengin ailesinin oğludur", "Chloe'yi silahla vurur"),
+  // fighting: +41
+  curatedGameCharacter("game:fighting", "Mike Haggar", "Final Fight", "Kahverengi bıyıklı, çapraz askılı, iri kaslı adam", "Metro City", "Kaçırılan kızı Jessica'yı kurtarmak için sokağa iner", "Belediye başkanı seçilmiş eski bir güreşçidir", ["haggar", "hagar", "mike hagar"]),
+  curatedGameCharacter("game:fighting", "Guy", "Final Fight", "Kırmızı ninja kıyafeti ve spor ayakkabı", "Metro City", "Bushin tarzı ninjutsu ustasıdır", "Cody ve Haggar ile birlikte Mad Gear'a karşı savaşır"),
+  curatedGameCharacter("game:fighting", "Maki Genryusai", "Final Fight 2", "Sarı at kuyruklu, kırmızı kıyafetli kadın ninja", "Metro City", "Tonfa kullanır", "Rena'nın kız kardeşidir", ["maki"]),
+  curatedGameCharacter("game:fighting", "Poison", "Final Fight", "Uzun pembe saç, siyah şapka ve kırbaç", "Metro City", "Eski bir Mad Gear üyesidir", "Güreşçi Hugo'nun menajerliğini yapar"),
+  curatedGameCharacter("game:fighting", "Hugo Andore", "Final Fight ve Street Fighter III", "İki metreyi aşan dev güreşçi", "Metro City", "Tasarımı André the Giant'a saygı duruşudur", "Menajeri pembe saçlı bir eski çete üyesidir", ["hugo", "andore"]),
+  curatedGameCharacter("game:fighting", "Rolento", "Final Fight", "Asker üniforması, kırmızı bere ve sopa", "Metro City", "El bombaları atar", "Kendi askerî ütopyasını kurmak ister"),
+  curatedGameCharacter("game:fighting", "Sodom", "Final Fight", "Samuray miğferi, maske ve mavi kot", "Metro City", "Japon kültürüne hayran bir Amerikalıdır", "İki katana veya jitte ile dövüşür"),
+  curatedGameCharacter("game:fighting", "Belger", "Final Fight", "Kel, sakallı ve takım elbiseli suç patronu", "Metro City", "Mad Gear çetesinin ilk lideridir", "Tekerlekli sandalyede oturup arbaletle ateş eder"),
+  curatedGameCharacter("game:fighting", "Damnd", "Final Fight", "Sarı rasta saç, beyaz yelek ve sürekli sırıtma", "Metro City'nin gecekondu bölgesi", "İlk bölümün sonunda karşına çıkar", "Islık çalıp adamlarını yardıma çağırır", ["thrasher", "thrasher damnd"]),
+  curatedGameCharacter("game:fighting", "Mustapha Cairo", "Cadillacs and Dinosaurs", "Sarı şapka, yeşil gömlek ve sarı pantolon", "Dinozorların geri döndüğü gelecek", "Dört kahramanın en hızlısıdır", "Jack'in mühendis arkadaşıdır", ["mustapha", "mustafa", "moustapha", "mustafa cairo"]),
+  curatedGameCharacter("game:fighting", "Jack Tenrec", "Cadillacs and Dinosaurs", "Beyaz gömlek, koyu pantolon ve kahverengi çizme", "Dinozorların geri döndüğü gelecek", "Eski Cadillac'ları tamir eden tamircidir", "Doğayı korumak için kaçak avcılarla savaşır", ["jack"]),
+  curatedGameCharacter("game:fighting", "Hannah Dundee", "Cadillacs and Dinosaurs", "Siyah saç, düğümlü kırmızı gömlek ve beyaz pantolon", "Dinozorların geri döndüğü gelecek", "Bilim insanı ve kâşif bir diplomattır", "Dört kişilik ekibin tek kadınıdır", ["hannah"]),
+  curatedGameCharacter("game:fighting", "Mess O'Bradovich", "Cadillacs and Dinosaurs", "Turuncu tişörtlü, dev yapılı adam", "Dinozorların geri döndüğü gelecek", "Dört kahramanın en güçlüsüdür", "Nazik bir dev diye tanıtılır", ["mess", "mess obradovich"]),
+  curatedGameCharacter("game:fighting", "Adam Hunter", "Streets of Rage", "Kısa siyah saç ve sarı tişört", "Wood Oak City sokakları", "Axel ve Blaze'in eski polis arkadaşıdır", "İkinci oyunda kaçırılır"),
+  curatedGameCharacter("game:fighting", "Eddie \"Skate\" Hunter", "Streets of Rage 2", "Ters takılmış kırmızı şapka ve patenler", "Wood Oak City sokakları", "Kaçırılan ağabeyi Adam'ı kurtarmaya çalışır", "Ekibin en genç ve en çevik üyesidir", ["skate", "eddie hunter", "skate hunter"]),
+  curatedGameCharacter("game:fighting", "Max Thunder", "Streets of Rage 2", "Üstü çıplak, mavi taytlı iri adam", "Wood Oak City sokakları", "Axel'in eski güreşçi arkadaşıdır", "Yavaştır ama rakibini tutup yere çakar", ["max"]),
+  curatedGameCharacter("game:fighting", "Shiva", "Streets of Rage 2", "Omuza kadar siyah saçlı dövüş ustası", "Wood Oak City sokakları", "Mr. X'in sağ koludur", "Dördüncü oyunda kendi dojosunu işletir"),
+  curatedGameCharacter("game:fighting", "Cherry Hunter", "Streets of Rage 4", "Kızıl saç, yırtık kot ve sırtında gitar", "Wood Oak City sokakları", "Gece kulüplerinde müzik yapar", "Babası Adam eski bir polistir", ["cherry"]),
+  curatedGameCharacter("game:fighting", "Dr. Zan", "Streets of Rage 3", "Kel, beyaz bıyıklı ve metal kollu", "Wood Oak City sokakları", "Bir zamanlar suç örgütü için çalışan bilim insanıdır", "Vücudundan elektrik yayan bir siborgdur", ["zan", "gilbert zan"]),
+  curatedGameCharacter("game:fighting", "Billy Lee", "Double Dragon", "Mavi kıyafetli dövüşçü", "Çetelerin yönettiği şehir", "Kaçırılan sevgilisi Marian'ı kurtarmaya çalışır", "İkiz kardeşi Jimmy ile dojo işletir", ["billy"]),
+  curatedGameCharacter("game:fighting", "Jimmy Lee", "Double Dragon", "Kırmızı kıyafetli dövüşçü", "Çetelerin yönettiği şehir", "İkiz kardeşi Billy ile birlikte savaşır", "İki oyuncu finale varınca kardeşiyle dövüşebilir", ["jimmy"]),
+  curatedGameCharacter("game:fighting", "Abobo", "Double Dragon", "Kel, at nalı bıyıklı, üstü çıplak dev", "Çetelerin yönettiği şehir", "Duvarı yumruğuyla kırıp içeri girer", "Black Warriors çetesindendir"),
+  curatedGameCharacter("game:fighting", "Machine Gun Willy", "Double Dragon", "Deri ceket, kirli sakal ve elinde silah", "Çetelerin yönettiği şehir", "Black Warriors çetesinin lideridir", "İlk oyunun son patronudur", ["willy"]),
+  curatedGameCharacter("game:fighting", "Burnov", "Double Dragon II", "Metal maskeli, şişman güreşçi", "Çetelerin yönettiği şehir", "İlk bölümün sonunda karşına çıkar", "Yenilince gözden kaybolur"),
+  curatedGameCharacter("game:fighting", "Tyris Flare", "Golden Axe", "Kırmızı şeritli beyaz bikini, kızıl çizme ve uzun kılıç", "Yuria", "Ateş büyüsü yapar, ejderha çağırır", "Oyunun iki erkek yoldaşı olan kadın savaşçısıdır", ["tyris"]),
+  curatedGameCharacter("game:fighting", "Death Adder", "Golden Axe", "Boynuzlu kırmızı miğferli dev", "Yuria", "Kralı ve kızını tutsak eder", "Oyuna adını veren silahı taşıyan kötüdür"),
+  curatedGameCharacter("game:fighting", "Captain Commando", "Capcom'un 1991 yapımı gelecekte geçen oyunu", "Mavi zırhlı giysi ve enerji eldivenleri", "2026 yılının Metro City'si", "Eldivenlerinden ateş ve elektrik saçar", "Bir ninja, bir uzaylı ve bir bebeğe liderlik eder"),
+  curatedGameCharacter("game:fighting", "Ginzu", "Captain Commando", "Ninja kıyafeti ve ışıltılı katana", "2026 yılının Metro City'si", "Düşmanını tek darbede ikiye böler", "Bushin okulunun mirasçısıdır"),
+  curatedGameCharacter("game:fighting", "Mack the Knife", "Captain Commando", "Mumya gibi sargılı uzaylı", "2026 yılının Metro City'si", "Dokunduğu düşmanı eriten iki bıçak kullanır", "Genetic gezegeninden gelir", ["mack"]),
+  curatedGameCharacter("game:fighting", "Baby Head", "Captain Commando", "Dev bir robotun içinde oturan küçük çocuk", "2026 yılının Metro City'si", "İki yaşında bir dâhidir", "Silverfist adlı aracını kendisi tasarlamıştır"),
+  curatedGameCharacter("game:fighting", "Rash", "Battletoads", "Güneş gözlüklü yeşil kurbağa", "Ragnarok gezegeni", "Pimple ve Prenses Angelica'yı kurtarmaya gider", "Üçlünün en havalısı ve en kısasıdır"),
+  curatedGameCharacter("game:fighting", "Zitz", "Battletoads", "Siyah eldivenli ve kemerli kurbağa", "Ragnarok gezegeni", "Üç kahramanın lideri ve en zekisidir", "Asıl adı Morgan Ziegler'dır"),
+  curatedGameCharacter("game:fighting", "Pimple", "Battletoads", "Dikenli dizlik takan dev kurbağa", "Ragnarok gezegeni", "Üç kahramanın en iri ve en güçlüsüdür", "İlk oyunda Prenses Angelica ile birlikte kaçırılır"),
+  curatedGameCharacter("game:fighting", "Dark Queen", "Battletoads", "Siyah saç, pelerin ve uzun çizmeler", "Ragnarok gezegeni", "Galaksiyi ele geçirmek ister", "Üç kurbağa kardeşin baş düşmanıdır", ["the dark queen"]),
+  curatedGameCharacter("game:fighting", "Lancelot", "Knights of the Round", "Mavi giysi ve pala", "Garibaldi'nin hükmettiği Britanya", "Üç oynanabilir kahramanın en hızlısıdır", "Hizmet edeceği kralı bulmak için dünyayı gezmiştir"),
+  curatedGameCharacter("game:fighting", "Percival", "Knights of the Round", "İri yapılı, savaş baltalı şövalye", "Garibaldi'nin hükmettiği Britanya", "Kılıç yerine balta kullanır", "Arthur'un iki yakın dostundan biridir", ["perceval"]),
+  curatedGameCharacter("game:fighting", "Kunio", "Technōs'un 1986'da başlayan lise dövüş serisi", "Beyaz okul üniforması", "Nekketsu Lisesi", "Yakar top takımının kaptanıdır", "En iyi dostu ve rakibi Riki'dir", ["kunio-kun", "kunio kun"]),
+  curatedGameCharacter("game:fighting", "Riki Samejima", "Nekketsu Kōha Kunio-kun", "Okul üniforması", "Hanazono Lisesi", "Okulunun kabadayı lideridir", "Mach Punch adlı yumruğuyla tanınır", ["riki"]),
+  curatedGameCharacter("game:fighting", "Linn Kurosawa", "Alien vs. Predator (1994)", "Turuncu kıyafet, omuz zırhı ve katana", "Uzaylıların bastığı San Drad", "Siborg bir teğmendir", "Dutch Schaefer ile birlikte savaşır", ["linn"]),
+  curatedGameCharacter("game:fighting", "Thomas", "Kung-Fu Master (1984)", "Beyaz dövüş kıyafeti", "Beş katlı kule", "Kaçırılan sevgilisi Sylvia'yı kurtarmaya çalışır", "Her katın sonunda bir patronla dövüşür"),
+  curatedGameCharacter("game:fighting", "Neff", "Altered Beast", "Kel kötü tanrı", "Antik Yunan", "Zeus'un kızı Athena'yı kaçırır", "Son bölümde gergedana dönüşür"),
 ];
 
 export const gameCharacters: GuessItem[] = [
