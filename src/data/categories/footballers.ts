@@ -16,6 +16,8 @@ const TURKISH_LEGEND_IDS = new Set<number>([
   432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443,
   444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455,
   456, 457, 458, 459,
+  501, 502, 503, 504, 505, 506, 507, 508, 509, 510,
+  511, 512, 513, 514, 515, 516, 517, 518, 519, 520,
 ]);
 
 const FOREIGN_LEGEND_IDS = new Set<number>([
@@ -5579,6 +5581,27 @@ export const footballers: GuessItem[] = [
     ["1985 doğumlu"],
     ["Japonya ile 2011 Dünya Kupası'nı kazandı", "2011 finalinde ABD'ye karşı gol attı", "Japonya'nın kaptanlığını yaptı", "Sol ayağı ve duran toplarıyla öne çıktı"]
   ),
+  // Türk efsaneleri: +20
+  f(501, "Zeki Rıza Sporel", ["zeki rıza sporel", "zeki rıza", "sporel"], ["Fenerbahçe"], ["Türk"], ["Forvet"], ["1898 doğumlu"], ["Türkiye millî takımının ilk golünü attı", "Fenerbahçe formasıyla 470 gol attığı kaydedilir", "Sonradan Fenerbahçe başkanlığı yaptı", "Soyadını Atatürk'ün verdiği anlatılır"]),
+  f(502, "Fikret Arıcan", ["fikret arıcan", "arıcan"], ["Fenerbahçe"], ["Türk"], ["Forvet"], ["1911 doğumlu"], ["Aralıksız 20 yıl Fenerbahçe forması giydi", "1984-1986 arasında Fenerbahçe başkanlığı yaptı", "Dokuz yıl takım kaptanlığı yaptı"]),
+  f(503, "Ogün Altıparmak", ["ogün altıparmak", "altıparmak"], ["Karşıyaka", "Fenerbahçe", "Washington Whips"], ["Türk"], ["Sağ açık", "Santrfor"], ["1938 doğumlu"], ["1970-71 sezonunda 16 golle gol kralı oldu", "1968'de Manchester City'yi eleyen Fenerbahçe'nin gollerinden birini attı", "1968'de bir sezon ABD'de oynadı"]),
+  f(504, "Basri Dirimlili", ["basri dirimlili", "dirimlili"], ["Eskişehir Demirspor", "Fenerbahçe", "Karşıyaka"], ["Türk"], ["Savunma"], ["1929 doğumlu"], ["Silistre'de doğdu", "Çenesi kırıldığı hâlde sahada kalmasıyla anılır", "1954 Dünya Kupası kadrosundaydı"]),
+  f(505, "Gökmen Özdenak", ["gökmen özdenak", "özdenak"], ["İstanbulspor", "Galatasaray"], ["Türk"], ["Forvet"], ["1947 doğumlu"], ["Kafa vuruşlarıyla tanındı", "Galatasaray'ın Avrupa kupalarındaki 50. golünü attı", "Kaleci Yasin'in ağabeyidir", "Telegol programında yorumculuk yaptı"]),
+  f(506, "Turgay Semercioğlu", ["turgay semercioğlu", "semercioğlu"], ["Trabzonspor"], ["Türk"], ["Savunma"], ["1954 doğumlu"], ["Trabzonspor ile beş lig şampiyonluğu yaşadı", "A Millî Takım'da 35 kez oynadı", "2003-04 sezonunda Trabzonspor'u geçici olarak çalıştırdı"]),
+  f(507, "Cüneyt Tanman", ["cüneyt tanman", "tanman"], ["Galatasaray", "Giresunspor"], ["Türk"], ["Libero", "Sol bek", "Orta saha"], ["1956 doğumlu"], ["Galatasaray'da çok sayıda farklı mevkide oynadı", "Kariyerinin neredeyse tamamını Galatasaray'da geçirip 1991'de futbolu bıraktı", "Futbolculuktan sonra Galatasaray'da yöneticilik yaptı"]),
+  f(508, "Erdal Keser", ["erdal keser", "keser"], ["Borussia Dortmund", "Galatasaray", "Sarıyer"], ["Türk"], ["Forvet"], ["1961 doğumlu"], ["Sivas'ta doğdu, Hagen'de büyüdü", "Gurbetçi futbolcuları millî takıma kazandırmak için çalıştı", "Galatasaray'da Eric Gerets'in yardımcılığını yaptı"]),
+  f(509, "Hayrettin Demirbaş", ["hayrettin demirbaş", "hayrettin"], ["Altay", "Afyonspor", "Galatasaray"], ["Türk"], ["Kaleci"], ["1963 doğumlu"], ["Galatasaray'da Zoran Simoviç'in yedeği olarak başladı", "1990-91 sezonunda birinci kaleci oldu", "Futbolu bıraktıktan sonra kaleci antrenörlüğü yaptı"]),
+  f(510, "Engin İpekoğlu", ["engin ipekoğlu", "ipekoğlu"], ["Sakaryaspor", "Beşiktaş", "Fenerbahçe", "Çanakkale Dardanelspor"], ["Türk"], ["Kaleci"], ["1961 doğumlu"], ["Beşiktaş ve Fenerbahçe ile lig şampiyonluğu yaşadı", "Doğu Almanya maçında oyuna sonradan girip penaltı kurtardı", "A Millî Takım kalesini 32 kez korudu"]),
+  f(511, "Bülent Uygun", ["bülent uygun", "uygun", "asker bülent"], ["Sakaryaspor", "Fenerbahçe", "Trabzonspor", "Sivasspor"], ["Türk"], ["Forvet"], ["1971 doğumlu"], ["Fenerbahçe'deki ilk sezonunda 22 golle gol kralı oldu", "Futbolu bıraktığı Sivasspor'da teknik direktörlük yaptı", "Sakarya doğumludur"]),
+  f(512, "Tayfun Korkut", ["tayfun korkut", "korkut"], ["Stuttgarter Kickers", "Fenerbahçe", "Real Sociedad", "Espanyol", "Beşiktaş", "Gençlerbirliği"], ["Türk"], ["Orta saha"], ["1974 doğumlu"], ["Stuttgart doğumludur", "İspanya La Liga'da forma giydi", "Teknik direktör olarak Stuttgart ve Hertha Berlin'i çalıştırdı"]),
+  f(513, "Yıldıray Baştürk", ["yıldıray baştürk", "baştürk"], ["Wattenscheid", "Bochum", "Bayer Leverkusen", "Hertha Berlin", "Stuttgart", "Blackburn Rovers"], ["Türk"], ["Ofansif orta saha"], ["1978 doğumlu"], ["2002 Şampiyonlar Ligi finalinde oynadı", "2002 Dünya Kupası üçüncülüğü yaşadı", "Almanya'nın Herne kentinde doğdu"]),
+  f(514, "Muzzy Izzet", ["muzzy ızzet", "izzet", "mustafa izzet", "muzzy"], ["Leicester City", "Birmingham City"], ["Türk"], ["Orta saha"], ["1974 doğumlu"], ["Londra doğumludur", "Leicester City ile İngiltere Lig Kupası'nı iki kez kazandı", "2002 Dünya Kupası'nda Türkiye kadrosundaydı", "Babası Kıbrıs Türkü'dür"]),
+  f(515, "Fatih Akyel", ["fatih akyel", "akyel"], ["Galatasaray", "Mallorca", "Fenerbahçe", "PAOK", "Trabzonspor"], ["Türk"], ["Sağ bek"], ["1977 doğumlu"], ["2002 Dünya Kupası üçüncüsü kadronun sağ savunmacısıydı", "Galatasaray ile 2000 UEFA Kupası'nı kazandı", "A Millî Takım'da 64 kez oynadı"]),
+  f(516, "Umut Bulut", ["umut bulut", "bulut"], ["Ankaragücü", "Trabzonspor", "Toulouse", "Galatasaray", "Kayserispor"], ["Türk"], ["Forvet"], ["1983 doğumlu"], ["Süper Lig'de 515 maça çıktı", "Trabzonspor'dan Fransa'ya transfer oldu", "41 yaşında futbolu bıraktı"]),
+  f(517, "Caner Erkin", ["caner erkin", "erkin"], ["Manisaspor", "CSKA Moskova", "Galatasaray", "Fenerbahçe", "Beşiktaş"], ["Türk"], ["Sol bek", "Sol kanat"], ["1988 doğumlu"], ["Üç büyük İstanbul kulübünün üçünde de oynadı", "Genç yaşta Rusya'ya transfer oldu", "Sol ayağıyla yaptığı ortalarla tanındı"]),
+  f(518, "Onur Kıvrak", ["onur kıvrak", "kıvrak", "onur recep kıvrak"], ["Karşıyaka", "Trabzonspor"], ["Türk"], ["Kaleci"], ["1988 doğumlu"], ["17 yaş altı millî takımla Avrupa şampiyonu oldu", "2010'da Türkiye Kupası'nı kazandı", "2019'da sözleşmesini feshedip futbolu bıraktı"]),
+  f(519, "Selçuk Şahin", ["selçuk şahin", "şahin"], ["Hatayspor", "İstanbulspor", "Fenerbahçe"], ["Türk"], ["Defansif orta saha"], ["1981 doğumlu"], ["Tunceli doğumludur", "Memleketinin plakası olan 62 numarayı giydi", "2003'te İstanbulspor'dan Fenerbahçe'ye geçti"]),
+  f(520, "Cemil Usta", ["cemil usta", "dozer cemil"], ["Trabzonspor"], ["Türk"], ["Savunma"], ["1951 doğumlu"], ["İş makinesini andıran bir lakabı vardı", "1976'da Liverpool'a penaltıdan gol attı", "Trabzonspor'un ilk iki şampiyonluğunda kaptandı", "27 yaşında futbolu bıraktı"]),
 ];
 
 restoreNaturalAliases(footballers, {
