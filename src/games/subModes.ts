@@ -11,10 +11,7 @@ export type SubModeKey =
   | "console"
   | "horror"
   | "fpsAction"
-  | "openWorld"
-  | "indie"
   | "fighting"
-  | "strategyMoba"
   | "adventureStory"
   | "legends"
   | "ancientHistory"
@@ -24,10 +21,7 @@ export type SubModeKey =
   | "rapHipHop"
   | "popStars"
   | "turkishMusicians"
-  | "jazzSoul"
-  | "electronicAlternative"
   | "folkCountry"
-  | "classicalWorld"
   | "hollywood"
   | "turkishActors"
   | "hangman"
@@ -86,15 +80,12 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
       { key: "anagram", label: "Anagram", description: "Karakter adı karışık verilir, cevabı çözersin.", enabled: true },
       { key: "hangman", label: "Adam Asmaca", description: "Yanlış harf hakkını tüketmeden karakteri bul.", enabled: true },
       { key: "timeAttack", label: "Zamana Karşı", description: "120 saniyede en çok oyun karakterini bil.", enabled: true },
-      { key: "rpgSoulslike", label: "RPG / Soulslike", description: "RPG, JRPG, CRPG ve Soulslike karakterleri.", enabled: true },
-      { key: "console", label: "Konsol", description: "Konsol nesillerine damga vuran oyun karakterleri.", enabled: true },
+      { key: "adventureStory", label: "Macera & Açık Dünya", description: "Hikaye, macera ve açık dünya oyunlarından karakterler.", enabled: true },
+      { key: "rpgSoulslike", label: "RPG & Strateji", description: "RPG, Soulslike, strateji ve MOBA karakterleri.", enabled: true },
+      { key: "console", label: "Konsol & Indie", description: "Konsol klasikleri ve bağımsız oyunların sevilen karakterleri.", enabled: true },
       { key: "horror", label: "Korku", description: "Korku ve hayatta kalma oyunlarından karakterler.", enabled: true },
-      { key: "fpsAction", label: "FPS / Aksiyon", description: "FPS, aksiyon ve savaş odaklı oyun karakterleri.", enabled: true },
-      { key: "openWorld", label: "Açık Dünya", description: "Açık dünya ve sandbox oyun karakterleri.", enabled: true },
-      { key: "indie", label: "Indie", description: "Bağımsız oyunların sevilen karakterleri.", enabled: true },
-      { key: "fighting", label: "Dövüş", description: "Fighting game karakterleri ve bossları.", enabled: true },
-      { key: "strategyMoba", label: "Strateji / MOBA", description: "Strateji, MOBA ve rekabetçi oyun karakterleri.", enabled: true },
-      { key: "adventureStory", label: "Hikaye / Macera", description: "Hikaye ağırlıklı macera karakterleri.", enabled: true },
+      { key: "fpsAction", label: "FPS & Aksiyon", description: "FPS, aksiyon ve savaş odaklı oyun karakterleri.", enabled: true },
+      { key: "fighting", label: "Dövüş", description: "Dövüş ve beat 'em up oyunlarının karakterleri.", enabled: true },
     ],
   },
   nbaStar: {
@@ -134,15 +125,12 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
       { key: "anagram", label: "Anagram", description: "Müzisyen adı karışık verilir, cevabı çözersin.", enabled: true },
       { key: "hangman", label: "Adam Asmaca", description: "Yanlış harf hakkını tüketmeden müzisyeni bul.", enabled: true },
       { key: "timeAttack", label: "Zamana Karşı", description: "120 saniyede en çok müzisyeni bil.", enabled: true },
-      { key: "rockMetal", label: "Rock / Metal", description: "Rock, metal ve alternatif gitar dünyası.", enabled: true },
-      { key: "rapHipHop", label: "Rap / Hip-Hop", description: "Rap, hip-hop ve trap sahnesi.", enabled: true },
-      { key: "popStars", label: "Pop Yıldızları", description: "Global ve yerel pop yıldızları.", enabled: true },
+      { key: "rockMetal", label: "Rock", description: "Rock, metal ve alternatif gitar dünyası.", enabled: true },
+      { key: "rapHipHop", label: "Rap, R&B & Jazz", description: "Rap, R&B, soul, blues ve jazz isimleri.", enabled: true },
+      { key: "popStars", label: "Pop & Elektronik", description: "Pop yıldızları, elektronik ve alternatif sahne.", enabled: true },
       { key: "turkishMusicians", label: "Türk Müzisyenler", description: "Türk müzik sahnesinden isimler.", enabled: true },
       { key: "legends", label: "Efsaneler", description: "Müzik tarihinin klasikleşmiş isimleri.", enabled: true },
-      { key: "jazzSoul", label: "Jazz / Soul / Blues", description: "Jazz, soul, blues ve R&B etkili isimler.", enabled: true },
-      { key: "electronicAlternative", label: "Elektronik / Alternatif", description: "Elektronik, deneysel ve alternatif sahne.", enabled: true },
-      { key: "folkCountry", label: "Folk / Country", description: "Folk, country ve şarkı yazarı odaklı isimler.", enabled: true },
-      { key: "classicalWorld", label: "Klasik / Dünya Müziği", description: "Klasik, dünya müziği ve geleneksel müzik figürleri.", enabled: true },
+      { key: "folkCountry", label: "Folk & Klasik", description: "Folk, country, klasik ve dünya müziği.", enabled: true },
     ],
   },
   actor: {
@@ -174,15 +162,12 @@ const subModeTags: Partial<
     foreignMovies: ["movie:foreign"],
   },
   gameCharacter: {
-    rpgSoulslike: ["game:rpgSoulslike"],
-    console: ["game:console"],
+    rpgSoulslike: ["game:rpgSoulslike", "game:strategyMoba"],
+    console: ["game:console", "game:indie"],
     horror: ["game:horror"],
     fpsAction: ["game:fpsAction"],
-    openWorld: ["game:openWorld"],
-    indie: ["game:indie"],
     fighting: ["game:fighting"],
-    strategyMoba: ["game:strategyMoba"],
-    adventureStory: ["game:adventureStory"],
+    adventureStory: ["game:adventureStory", "game:openWorld"],
   },
   nbaStar: {
     legends: ["nba:legend"],
@@ -199,14 +184,11 @@ const subModeTags: Partial<
   },
   musician: {
     rockMetal: ["musician:rockMetal"],
-    rapHipHop: ["musician:rapHipHop"],
-    popStars: ["musician:pop"],
+    rapHipHop: ["musician:rapHipHop", "musician:jazzSoul"],
+    popStars: ["musician:pop", "musician:electronicAlternative"],
     turkishMusicians: ["musician:turkish"],
     legends: ["musician:legend"],
-    jazzSoul: ["musician:jazzSoul"],
-    electronicAlternative: ["musician:electronicAlternative"],
-    folkCountry: ["musician:folkCountry"],
-    classicalWorld: ["musician:classicalWorld"],
+    folkCountry: ["musician:folkCountry", "musician:classicalWorld"],
   },
   actor: {
     hollywood: ["actor:hollywood"],

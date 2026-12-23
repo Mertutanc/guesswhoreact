@@ -5,7 +5,16 @@ const cardFiles = import.meta.glob<string>("../assets/category-cards/*.jpg", {
   eager: true,
   import: "default",
 });
-const subModeFiles = import.meta.glob<string>("../assets/submode-cards/*.jpg", {
+// Birleşen alt modların kullanılmayan görselleri siteye konmaz.
+const subModeFiles = import.meta.glob<string>([
+  "../assets/submode-cards/*.jpg",
+  "!**/game-open-world.jpg",
+  "!**/game-indie.jpg",
+  "!**/game-strategy-moba.jpg",
+  "!**/musician-electronic-alternative.jpg",
+  "!**/musician-jazz-soul-blues.jpg",
+  "!**/musician-classical-world.jpg",
+], {
   eager: true,
   import: "default",
 });
@@ -42,10 +51,7 @@ const subModeFileNames: Record<GuessMode, Partial<Record<SubModeKey, string>>> =
     console: "game-console",
     horror: "game-horror",
     fpsAction: "game-fps-action",
-    openWorld: "game-open-world",
-    indie: "game-indie",
     fighting: "game-fighting",
-    strategyMoba: "game-strategy-moba",
     adventureStory: "game-adventure-story",
   },
   nbaStar: {
@@ -63,10 +69,7 @@ const subModeFileNames: Record<GuessMode, Partial<Record<SubModeKey, string>>> =
     popStars: "musician-pop-stars",
     turkishMusicians: "musician-turkish",
     legends: "musician-legends",
-    jazzSoul: "musician-jazz-soul-blues",
-    electronicAlternative: "musician-electronic-alternative",
     folkCountry: "musician-folk-country",
-    classicalWorld: "musician-classical-world",
   },
   actor: {
     hollywood: "actor-hollywood",
