@@ -26,8 +26,12 @@
     var(--page-color);
 }
 
+@media (max-aspect-ratio: 3/2) {
+  .page:not([class*="mode-"]) { background-image: url("./assets/brand/home-background-square.png"); }
+}
+
 @media (max-aspect-ratio: 1/1) {
-  .page:not([class*="mode-"]) { background-image: url("./assets/brand/home-background-portrait.png"); }
+  .page:not([class*="mode-"]) { background-image: url("./assets/brand/home-background-portrait.png"); background-position: center top; }
 }
 
 .mode-footballer { --accent: #22c55e; --card: rgba(22, 101, 52, 0.92); --page-color: #06200f; }
