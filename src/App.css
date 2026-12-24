@@ -206,15 +206,15 @@
 /* ---------- Ana ekran ---------- */
 
 .home-logo img {
-  /* Logo 121 piksellik ızgarada çizildi: 2 ve 3 kat boyda pikseller keskin kalır. */
-  width: 242px;
+  /* Logo 111 piksellik ızgarada çizildi: 2 ve 3 kat boyda pikseller keskin kalır. */
+  width: 222px;
   max-width: 100%;
   height: auto;
   margin: 0 auto;
 }
 
 @media (min-width: 700px) {
-  .home-logo img { width: 363px; }
+  .home-logo img { width: 333px; }
 }
 
 .resume-button {
