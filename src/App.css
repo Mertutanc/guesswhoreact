@@ -19,6 +19,17 @@
   padding: 24px 18px 56px;
 }
 
+/* Kategori seçilmemiş ekranların (ana menü, ayarlar vb.) piksel arka planı. */
+.page:not([class*="mode-"]) {
+  background:
+    url("./assets/brand/home-background.png") center / cover no-repeat fixed,
+    var(--page-color);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .page:not([class*="mode-"]) { background-image: url("./assets/brand/home-background-portrait.png"); }
+}
+
 .mode-footballer { --accent: #22c55e; --card: rgba(22, 101, 52, 0.92); --page-color: #06200f; }
 .mode-movieCharacter { --accent: #f87171; --card: rgba(127, 29, 29, 0.92); --page-color: #250a0c; }
 .mode-gameCharacter { --accent: #c084fc; --card: rgba(88, 28, 135, 0.92); --page-color: #190a2b; }
