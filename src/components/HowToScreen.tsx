@@ -50,7 +50,7 @@ const scoreTables = [
     rows: [
       ["Futbolcu, Film, Aktör", "x1"],
       ["Oyun", "x1.1"],
-      ["NBA, Müzik", "x1.2"],
+      ["Basketbol, Müzik", "x1.2"],
       ["Tarih", "x1.5"],
     ],
   },

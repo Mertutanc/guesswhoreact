@@ -89,16 +89,16 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     ],
   },
   nbaStar: {
-    menuTitle: "NBA Alt Modları",
-    heroTitle: "NBA",
-    heroSubtitle: "Efsaneler, aktif oyuncular, anagram ve 120 saniyelik Time Attack.",
+    menuTitle: "Basketbol Alt Modları",
+    heroTitle: "Basketbol Yıldızları",
+    heroSubtitle: "Efsaneler, aktif yıldızlar, anagram ve 120 saniyelik Time Attack.",
     cards: [
-      { key: "classic", label: "Klasik Mod", description: "Tüm NBA yıldızları karışık gelir.", enabled: true },
+      { key: "classic", label: "Klasik Mod", description: "Tüm basketbol yıldızları karışık gelir.", enabled: true },
       { key: "anagram", label: "Anagram", description: "Oyuncu adı karışık verilir, cevabı çözersin.", enabled: true },
       { key: "hangman", label: "Adam Asmaca", description: "Yanlış harf hakkını tüketmeden oyuncuyu bul.", enabled: true },
-      { key: "timeAttack", label: "Zamana Karşı", description: "120 saniyede en çok NBA yıldızını bil.", enabled: true },
-      { key: "legends", label: "NBA Efsaneleri", description: "Basketbol tarihinin unutulmaz yıldızları.", enabled: true },
-      { key: "activePlayers", label: "Aktif Oyuncular", description: "Güncel dönemin NBA yıldızları.", enabled: true },
+      { key: "timeAttack", label: "Zamana Karşı", description: "120 saniyede en çok basketbol yıldızını bil.", enabled: true },
+      { key: "legends", label: "Efsaneler", description: "Basketbol tarihinin unutulmaz yıldızları.", enabled: true },
+      { key: "activePlayers", label: "Aktif Yıldızlar", description: "Güncel dönemin basketbol yıldızları.", enabled: true },
     ],
   },
   historicalFigure: {

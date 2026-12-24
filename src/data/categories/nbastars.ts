@@ -14,7 +14,7 @@ const createNbaStar = (
   return {
     id,
     mode: "nbaStar",
-    modeLabel: "NBA Yıldızı",
+    modeLabel: "Basketbol Yıldızları",
     name,
     answers,
     tags,

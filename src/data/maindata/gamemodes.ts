@@ -28,7 +28,7 @@ export const gameModes: GameModeCard[] = [
   },
   {
     key: "nbaStar",
-    label: "NBA Yıldızı",
+    label: "Basketbol Yıldızları",
     emoji: "🏀",
     description: "Takım, pozisyon ve dönem bilgilerinden yıldızı bul.",
   },

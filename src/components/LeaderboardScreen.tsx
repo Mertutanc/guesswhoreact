@@ -19,7 +19,7 @@ const categoryFilters: { key: "all" | GuessMode; label: string }[] = [
   { key: "footballer", label: "⚽ Futbol" },
   { key: "movieCharacter", label: "🎬 Film" },
   { key: "gameCharacter", label: "🎮 Oyun" },
-  { key: "nbaStar", label: "🏀 NBA" },
+  { key: "nbaStar", label: "🏀 Basketbol" },
   { key: "historicalFigure", label: "🏛️ Tarih" },
   { key: "musician", label: "🎤 Müzik" },
   { key: "actor", label: "🎭 Aktör" },
