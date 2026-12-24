@@ -47,7 +47,7 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     menuTitle: "Futbolcu Alt Modları",
     heroTitle: "Futbolcu",
     heroSubtitle:
-      "Efsaneler, aktif yıldızlar, anagram ve 120 saniyelik Time Attack burada.",
+      "Efsaneler, aktif yıldızlar, anagram ve 120 saniyelik Zamana Karşı burada.",
     cards: [
       { key: "classic", label: "Klasik Mod", description: "Tüm futbolcular karışık gelir.", enabled: true },
       { key: "anagram", label: "Anagram", description: "İsim karışık verilir, futbolcuyu çözersin.", enabled: true },
@@ -61,7 +61,7 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
   movieCharacter: {
     menuTitle: "Film Alt Modları",
     heroTitle: "Film Karakteri",
-    heroSubtitle: "Türk filmi, yabancı film, anagram ve 120 saniyelik Time Attack.",
+    heroSubtitle: "Türk filmi, yabancı film, anagram ve 120 saniyelik Zamana Karşı.",
     cards: [
       { key: "classic", label: "Klasik Mod", description: "Tüm film karakterleri karışık gelir.", enabled: true },
       { key: "anagram", label: "Anagram", description: "Karakter adı karışık verilir, cevabı çözersin.", enabled: true },
@@ -74,7 +74,7 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
   gameCharacter: {
     menuTitle: "Oyun Karakteri Alt Modları",
     heroTitle: "Oyun Karakteri",
-    heroSubtitle: "Klasik tahmin, anagram ya da 120 saniyelik Time Attack.",
+    heroSubtitle: "Klasik tahmin, anagram ya da 120 saniyelik Zamana Karşı.",
     cards: [
       { key: "classic", label: "Klasik Mod", description: "Tüm oyun karakterleri karışık gelir.", enabled: true },
       { key: "anagram", label: "Anagram", description: "Karakter adı karışık verilir, cevabı çözersin.", enabled: true },
@@ -91,7 +91,7 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
   nbaStar: {
     menuTitle: "Basketbol Alt Modları",
     heroTitle: "Basketbol Yıldızları",
-    heroSubtitle: "Efsaneler, aktif yıldızlar, anagram ve 120 saniyelik Time Attack.",
+    heroSubtitle: "Efsaneler, aktif yıldızlar, anagram ve 120 saniyelik Zamana Karşı.",
     cards: [
       { key: "classic", label: "Klasik Mod", description: "Tüm basketbol yıldızları karışık gelir.", enabled: true },
       { key: "anagram", label: "Anagram", description: "Oyuncu adı karışık verilir, cevabı çözersin.", enabled: true },
@@ -104,7 +104,7 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
   historicalFigure: {
     menuTitle: "Tarihi Kişi Alt Modları",
     heroTitle: "Tarihi Kişi",
-    heroSubtitle: "Antik çağ, liderler/savaşlar, bilim/sanat/düşünce ve Time Attack.",
+    heroSubtitle: "Antik çağ, liderler/savaşlar, bilim/sanat/düşünce ve Zamana Karşı.",
     cards: [
       { key: "classic", label: "Klasik Mod", description: "Tüm tarihi kişiler karışık gelir.", enabled: true },
       { key: "anagram", label: "Anagram", description: "Tarihi kişinin adı karışık verilir, cevabı çözersin.", enabled: true },
@@ -119,7 +119,7 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     menuTitle: "Müzisyen Alt Modları",
     heroTitle: "Müzisyen",
     heroSubtitle:
-      "Rock, rap, pop, Türk müziği, efsaneler, anagram, adam asmaca ve Time Attack.",
+      "Rock, rap, pop, Türk müziği, efsaneler, anagram, adam asmaca ve Zamana Karşı.",
     cards: [
       { key: "classic", label: "Klasik Mod", description: "Tüm müzisyenler karışık gelir.", enabled: true },
       { key: "anagram", label: "Anagram", description: "Müzisyen adı karışık verilir, cevabı çözersin.", enabled: true },
@@ -137,7 +137,7 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     menuTitle: "Aktör / Aktris Alt Modları",
     heroTitle: "Aktör / Aktris",
     heroSubtitle:
-      "Hollywood, Türk oyuncular, anagram, adam asmaca ve 120 saniyelik Time Attack.",
+      "Hollywood, Türk oyuncular, anagram, adam asmaca ve 120 saniyelik Zamana Karşı.",
     cards: [
       { key: "classic", label: "Klasik Mod", description: "Tüm aktör ve aktrisler karışık gelir.", enabled: true },
       { key: "anagram", label: "Anagram", description: "Oyuncu adı karışık verilir, cevabı çözersin.", enabled: true },
