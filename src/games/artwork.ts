@@ -38,15 +38,18 @@ const sharedSubModeFileNames: Partial<Record<SubModeKey, string>> = {
 
 const subModeFileNames: Record<GuessMode, Partial<Record<SubModeKey, string>>> = {
   footballer: {
+    classic: "classic-footballer",
     turkishLegends: "footballer-turkish-legends",
     foreignLegends: "footballer-foreign-legends",
     activePlayers: "footballer-active",
   },
   movieCharacter: {
+    classic: "classic-movie-character",
     turkishMovies: "movie-turkish",
     foreignMovies: "movie-foreign",
   },
   gameCharacter: {
+    classic: "classic-game-character",
     rpgSoulslike: "game-rpg-soulslike",
     console: "game-console",
     horror: "game-horror",
@@ -55,15 +58,18 @@ const subModeFileNames: Record<GuessMode, Partial<Record<SubModeKey, string>>> =
     adventureStory: "game-adventure-story",
   },
   nbaStar: {
+    classic: "classic-nba-star",
     legends: "nba-legends",
     activePlayers: "nba-active",
   },
   historicalFigure: {
+    classic: "classic-historical-figure",
     ancientHistory: "history-ancient",
     modernHistory: "history-leaders-wars",
     scienceArtThought: "history-science-art-thought",
   },
   musician: {
+    classic: "classic-musician",
     rockMetal: "musician-rock-metal",
     rapHipHop: "musician-rap-hiphop",
     popStars: "musician-pop-stars",
@@ -72,6 +78,7 @@ const subModeFileNames: Record<GuessMode, Partial<Record<SubModeKey, string>>> =
     folkCountry: "musician-folk-country",
   },
   actor: {
+    classic: "classic-actor",
     hollywood: "actor-hollywood",
     turkishActors: "actor-turkish",
   },
