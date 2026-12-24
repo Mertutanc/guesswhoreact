@@ -33,7 +33,7 @@ export function HomeScreen({
   return (
     <section className="screen home-screen">
       <h1 className="home-logo">
-        <img src={logo} width={512} height={512} alt="Hint Raider" />
+        <img src={logo} width={774} height={348} alt="Hint Raider" />
       </h1>
       <p className="subtitle">Bir kategori seç ve tahmin etmeye başla.</p>
 
