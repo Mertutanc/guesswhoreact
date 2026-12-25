@@ -30,3 +30,7 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Bildir formu
+
+Site ve mobil uygulamadaki Bildir notları `api/report.ts` üzerinden Resend ile e-posta olarak iletilir. Vercel'de Production ortamında `RESEND_API_KEY` tanımlı olmalıdır; değişken değişince yeni bir yayın gerekir. Anahtarı koda veya depoya yazma.
