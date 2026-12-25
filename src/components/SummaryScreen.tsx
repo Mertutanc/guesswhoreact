@@ -1,30 +1,42 @@
 import { useState } from "react";
 
 import { normalizeInitials } from "../games/leaderboard";
+import { CLASSIC_TOUR_LENGTH } from "../games/round";
 import { getAverageScore, type Session } from "../games/session";
+
+const titles = {
+  manual: "🏁 Oyun Bitti",
+  timeUp: "⏱️ Süre Bitti",
+  tourComplete: "🏁 Tur Tamamlandı",
+};
 
 export function SummaryScreen({
   session,
-  isTimeUp,
+  reason,
   isSaved,
+  rank,
   onSave,
   onContinue,
+  onNewTour,
   onReset,
   onOpenLeaderboard,
 }: {
   session: Session;
-  isTimeUp: boolean;
+  reason: "manual" | "timeUp" | "tourComplete";
   isSaved: boolean;
+  rank: number;
   onSave: (initials: string) => void;
   onContinue: () => void;
+  onNewTour: () => void;
   onReset: () => void;
   onOpenLeaderboard: () => void;
 }) {
   const [initials, setInitials] = useState("");
+  const isTourComplete = reason === "tourComplete";
   const canSave = session.gamesPlayed > 0;
   const stats = [
     ["Ortalama Skor", getAverageScore(session)],
-    ["Oynanan Tur", session.gamesPlayed],
+    ["Oynanan Soru", session.gamesPlayed],
     ["Doğru Cevap", session.correctAnswers],
     ["Pas Geçilen", session.passedAnswers],
     ["En İyi Combo", session.bestStreak],
@@ -35,12 +47,19 @@ export function SummaryScreen({
 
   return (
     <section className="screen narrow-screen">
-      <h1 className="title">{isTimeUp ? "⏱️ Süre Bitti" : "🏁 Oyun Bitti"}</h1>
-      <p className="subtitle">Bu seride topladığın skor ve oyun özeti aşağıda.</p>
+      <h1 className="title">{titles[reason]}</h1>
+      <p className="subtitle">{isTourComplete
+          ? `${session.classicQuestions} soruyu tamamladın. Skorunu kaydet ya da aynı seriyle devam et.`
+          : "Bu seride topladığın skor ve oyun özeti aşağıda."}</p>
 
       <div className="panel summary-score">
         <small>TOPLAM SKOR</small>
         <strong>{session.totalScore}</strong>
+        {canSave && (
+          <p>
+            {isSaved ? `Skor tablosunda ${rank}. sıradasın` : `Kaydedersen tabloda ${rank}. sıradasın`}
+          </p>
+        )}
       </div>
 
       {canSave && (
@@ -86,16 +105,25 @@ export function SummaryScreen({
       )}
 
       <div className="actions">
-        {canSave && !isSaved && !isTimeUp && (
+        {canSave && !isSaved && reason !== "timeUp" && (
           <button className="button button-secondary" onClick={onContinue}>
-            Seriye Devam Et
+            {isTourComplete ? `Devam Et (+${CLASSIC_TOUR_LENGTH} soru)` : "Seriye Devam Et"}
+          </button>
+        )}
+        {isTourComplete && isSaved && (
+          <button className="button button-primary" onClick={onNewTour}>
+            Yeni Tur Başlat
           </button>
         )}
         <button className="button button-secondary" onClick={onOpenLeaderboard}>
           🏆 Skor Tablosu
         </button>
         <button
-          className={`button ${canSave && !isSaved ? "button-danger" : "button-primary"}`}
+          className={`button ${canSave && !isSaved
+              ? "button-danger"
+              : isTourComplete
+                ? "button-secondary"
+                : "button-primary"}`}
           onClick={onReset}
         >
           {canSave && !isSaved ? "Kaydetmeden Bitir" : "Ana Menüye Dön"}

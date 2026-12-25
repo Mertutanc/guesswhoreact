@@ -11,6 +11,8 @@ export type Settings = {
 
 const SETTINGS_STORAGE_KEY = "hintraider-web-settings-v1";
 const SOUND_VOLUME = 0.32;
+// Kalın buzzer aynı seviyede diğer seslerden belirgin yüksek duyuluyor.
+const WRONG_SOUND_VOLUME = 0.12;
 
 const soundUrls: Partial<Record<FeedbackKind, string>> = {
   correct: correctSound,
@@ -44,7 +46,7 @@ export const playSound = (kind: FeedbackKind, settings: Settings) => {
 
   if (!player) {
     player = new Audio(url);
-    player.volume = SOUND_VOLUME;
+    player.volume = url === wrongSound ? WRONG_SOUND_VOLUME : SOUND_VOLUME;
     players.set(url, player);
   }
 

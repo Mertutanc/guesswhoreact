@@ -93,7 +93,7 @@ export function ReportDialog({ session, onClose }: { session: Session; onClose: 
               <input value={contact} maxLength={200} onChange={(event) => setContact(event.target.value)} />
             </label>
 
-            <p>Notun, oynadığın tur sayısı ve toplam skorunla birlikte doğrudan bize gönderilir.</p>
+            <p>Notun, oynadığın soru sayısı ve toplam skorunla birlikte doğrudan bize gönderilir.</p>
 
             {status === "failed" && (
               <p role="alert">

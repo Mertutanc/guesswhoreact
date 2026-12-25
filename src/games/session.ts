@@ -14,6 +14,8 @@ export type RoundHistoryItem = {
 export type Session = {
   totalScore: number;
   gamesPlayed: number;
+  // Klasik Mod turunun ilerleyişi; temalı kategoriler de sayılır.
+  classicQuestions: number;
   correctAnswers: number;
   passedAnswers: number;
   currentStreak: number;
@@ -32,6 +34,7 @@ const HISTORY_LIMIT = 8;
 export const emptySession: Session = {
   totalScore: 0,
   gamesPlayed: 0,
+  classicQuestions: 0,
   correctAnswers: 0,
   passedAnswers: 0,
   currentStreak: 0,
@@ -64,6 +67,8 @@ export const addFinishedRound = (
     ...session,
     totalScore: session.totalScore + score,
     gamesPlayed: session.gamesPlayed + 1,
+    classicQuestions:
+      session.classicQuestions + (toPlayMode(round.subMode) === "classic" ? 1 : 0),
     correctAnswers: session.correctAnswers + (isCorrect ? 1 : 0),
     passedAnswers: session.passedAnswers + (isCorrect ? 0 : 1),
     currentStreak,

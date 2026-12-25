@@ -7,6 +7,9 @@ import { isHangmanSubMode, type SubModeKey } from "./subModes";
 
 export const TIME_ATTACK_SECONDS = 120;
 export const NO_HINT_BONUS = 20;
+export const CLASSIC_TOUR_LENGTH = 15;
+export const WRONG_GUESSES_BEFORE_NUDGE = 3;
+export const FULL_ANAGRAM_MAX_LETTERS = 10;
 export const HANGMAN_MAX_WRONG_GUESSES = 6;
 export const HANGMAN_WRONG_LETTER_COST = 5;
 export const HANGMAN_KEYBOARD_ROWS = ["ABCDEFG", "HIJKLMN", "OPQRSTU", "VWXYZ"];
@@ -24,6 +27,8 @@ export type Round = {
   anagram: string;
   guessedLetters: string[];
   wrongLetters: string[];
+  // Son açılan ipucundan beri yapılan yanlışlar; ipuçlarını parlatmak için.
+  wrongSinceHint: number;
   earnedScore: number;
 };
 
@@ -96,8 +101,18 @@ const shuffleLetters = (letters: string[]) => {
   return shuffled;
 };
 
-// Harfler kendi kelimesi içinde karışır.
+// Kısa isimlerde soyadı tek başına çözülüp cevabı ele vermesin diye tüm harfler
+// birlikte karışır. Uzun isimlerde bu çok zor olur; harfler kendi kelimesinde kalır.
+export const isFullAnagram = (name: string) =>
+  name.trim().includes(" ") && getNameLetters(name).length <= FULL_ANAGRAM_MAX_LETTERS;
+
+const getNameLetters = (name: string) =>
+  Array.from(name.toLocaleUpperCase("tr-TR")).filter((letter) => /[\p{L}\p{N}]/u.test(letter));
+
 export const createAnagramText = (name: string) =>
+  isFullAnagram(name) ? shuffleLetters(getNameLetters(name)).join("") : shuffleWords(name);
+
+const shuffleWords = (name: string) =>
   name
     .split(" ")
     .filter(Boolean)

@@ -108,6 +108,10 @@ export const sortLeaderboard = (records: LeaderboardRecord[]) => {
     });
 };
 
+// Eşit skorda önce kaydedilen üstte kalır.
+export const getLeaderboardRank = (records: LeaderboardRecord[], totalScore: number) =>
+  records.filter((record) => record.totalScore >= totalScore).length + 1;
+
 export const loadLeaderboard = (): LeaderboardRecord[] => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);

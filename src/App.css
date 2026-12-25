@@ -103,6 +103,20 @@
 
 .top-bar-actions { display: flex; gap: 8px; }
 .top-bar .button { min-height: 40px; padding: 8px 14px; }
+.top-bar-title { margin-left: auto; }
+.top-bar .back-arrow { display: none; width: 40px; padding: 0; font-size: 20px; line-height: 1; }
+
+.tour-counter {
+  flex: none;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--cyan);
+  font-family: var(--font-arcade);
+  font-size: 12px;
+  font-weight: 400;
+}
 
 .button {
   min-height: 46px;
@@ -403,6 +417,30 @@
 
 .submode-card strong { display: block; font-size: 17px; line-height: 1.25; }
 .submode-card small { display: block; margin-top: 4px; color: #dbeafe; font-size: 13px; line-height: 1.35; }
+.submode-card em {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.45);
+  color: #f1f5f9;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.submode-heading {
+  margin: 22px 0 10px;
+  font-family: var(--font-arcade);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-shadow: 0 2px 4px #000;
+}
+
+.submode-grid-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.submode-grid-modes .submode-card { flex-direction: column; gap: 8px; padding: 12px 10px; text-align: center; }
 .submode-card:active { transform: translateY(2px); }
 
 @media (hover: hover) {
@@ -526,6 +564,8 @@
   white-space: pre-wrap;
 }
 
+.anagram-note { margin: -6px 0 12px; color: var(--text-soft); font-size: 13px; }
+
 .hangman-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px; margin: 14px 0; }
 .hangman-word { display: flex; gap: 4px; }
 
@@ -605,6 +645,43 @@
 .hint-card-empty { display: flex; align-items: center; justify-content: center; gap: 10px; color: #dbeafe; font-size: 13px; font-weight: 600; }
 .hint-card-empty b { font-family: var(--font-arcade); font-size: 22px; font-weight: 400; }
 
+/* Üç yanlıştan sonra kapalı ipuçları dikkat çeker; kendiliğinden açılmaz. */
+.hint-card.is-nudging,
+.hint-row.is-nudging { border-color: var(--gold); animation: hint-nudge 1.5s ease-in-out infinite alternate; }
+.hint-header span.is-nudging { color: var(--gold); font-weight: 700; }
+
+@keyframes hint-nudge {
+  from { box-shadow: 0 0 4px -1px var(--gold); }
+  to { box-shadow: 0 0 16px 1px color-mix(in srgb, var(--gold) 75%, transparent); }
+}
+
+.hint-list { display: grid; gap: 7px; }
+.hint-row { border: 1.5px solid var(--accent); border-radius: 12px; background: var(--shine) border-box, var(--card); }
+.hint-row.has-hints { background: var(--surface); }
+
+.hint-row-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.hint-row-header:disabled { opacity: 0.6; }
+.hint-row-header strong { flex: none; max-width: 60%; font-size: 14px; line-height: 1.25; }
+.hint-row-header small,
+.hint-row-body small { flex: none; color: #fde68a; font-size: 12px; font-weight: 700; }
+.hint-row-summary { flex: 1; min-width: 0; overflow: hidden; color: #dbeafe; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.hint-row-count { flex: none; color: #dbeafe; font-size: 12px; }
+.hint-row-header i { flex: none; width: 14px; font-size: 20px; font-style: normal; line-height: 1; text-align: center; }
+.hint-row-body { padding: 0 12px 10px; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.hint-row-body p + p { margin-top: 5px; }
+.hint-row-body button { margin-top: 8px; min-height: 36px; padding: 5px 12px; border: 1px solid var(--accent); border-radius: 10px; background: var(--card); font-size: 13px; font-weight: 700; }
+
 .big-hint { margin-top: 14px; padding: 14px 16px; border: 1px solid #c084fc; border-radius: 16px; background: var(--surface); }
 .big-hint p { overflow-wrap: anywhere; }
 
@@ -662,6 +739,8 @@
 
 .summary-score { text-align: center; }
 .summary-score strong { display: block; color: var(--cyan); font-family: var(--font-arcade); font-size: 38px; font-weight: 400; line-height: 1.5; }
+
+.summary-score p { color: var(--gold); font-weight: 700; }
 
 .initials-form { margin-top: 12px; border-color: var(--gold); text-align: center; }
 .initials-form label { font-weight: 600; }
@@ -733,6 +812,8 @@
 .report-dialog input,
 .report-dialog textarea { display: block; margin-top: 6px; font-weight: 400; resize: vertical; }
 
+.exit-dialog { width: min(420px, calc(100% - 28px)); text-align: center; }
+
 /* ---------- Dar ekranlar ---------- */
 
 @media (max-width: 1100px) {
@@ -749,18 +830,26 @@
   .mode-card { flex-basis: 100%; }
   .menu-dock button { font-size: 11px; }
   .submode-hero { min-height: 104px; }
-  .hint-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .hint-card { min-height: 78px; }
+  .submode-grid-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .submode-grid-modes .submode-card { padding: 9px 8px; }
+  .submode-grid-modes .submode-card img { width: 72px; height: 72px; }
+  .submode-grid-modes .submode-card small { font-size: 12px; }
+  .top-bar { margin-bottom: 10px; }
+  .top-bar .wide-only { display: none; }
+  .top-bar .back-arrow { display: block; }
+  .top-bar-title { min-width: 0; margin-left: 0; margin-right: auto; text-align: left; }
+  .hint-header { margin-bottom: 8px; }
   .score-panel { flex-wrap: wrap; gap: 6px 12px; }
   .score-stats { display: none; }
   .combo-badge { margin-left: auto; font-size: 12px; }
-  .guess-form { flex-direction: column; }
+  .guess-form { align-items: flex-end; gap: 8px; margin-top: 12px; }
+  .guess-form .button { min-height: 54px; padding-inline: 14px; }
   /* Telefonda ekran klavyesi listeyi kapatmasın: öneriler kutunun üstünde kayar. */
   .guess-field { display: flex; flex-direction: column-reverse; gap: 8px; }
   .suggestions { position: static; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .suggestions button { flex: none; width: auto; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #1e293b; font-size: 14px; }
   .actions .button { flex: 1 1 140px; padding-inline: 10px; }
-  .round-score { flex-wrap: wrap; gap: 4px 12px; }
+  .round-score { flex-wrap: wrap; gap: 2px 12px; margin-bottom: 10px; padding: 7px 14px; }
   .round-score span { font-size: 12px; }
   .hangman-keyboard > div { gap: 4px; }
   .summary-grid { grid-template-columns: repeat(2, 1fr); }

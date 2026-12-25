@@ -53,7 +53,7 @@ export function HomeScreen({
       {session.gamesPlayed > 0 && (
         <div className="session-strip">
           <span>
-            Seri Skoru: <b>{session.totalScore}</b> / Oynanan Tur: <b>{session.gamesPlayed}</b> /
+            Seri Skoru: <b>{session.totalScore}</b> / Oynanan Soru: <b>{session.gamesPlayed}</b> /
             Combo: <b>{session.currentStreak}</b>
           </span>
           <button className="button button-danger" onClick={onEndSession}>

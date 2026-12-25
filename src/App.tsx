@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
+import { ExitDialog } from "./components/ExitDialog";
 import { HomeScreen } from "./components/HomeScreen";
 import { HowToScreen } from "./components/HowToScreen";
 import { LeaderboardScreen } from "./components/LeaderboardScreen";
@@ -20,13 +21,16 @@ import {
 } from "./games/feedback";
 import {
   createId,
+  getLeaderboardRank,
   getScoreType,
   loadLeaderboard,
   saveLeaderboard,
   sortLeaderboard,
+  toPlayMode,
 } from "./games/leaderboard";
 import { normalizeAnswer } from "./games/normalizeText";
 import {
+  CLASSIC_TOUR_LENGTH,
   HANGMAN_MAX_WRONG_GUESSES,
   HANGMAN_WRONG_LETTER_COST,
   TIME_ATTACK_SECONDS,
@@ -52,7 +56,14 @@ import {
 import type { GuessMode } from "./types/game";
 
 type Panel = "howTo" | "leaderboard" | "settings" | "report" | null;
-type Summary = { reason: "manual" | "timeUp"; isSaved: boolean } | null;
+type Tour = { mode: GuessMode; subMode: SubModeKey };
+type Summary = {
+  reason: "manual" | "timeUp" | "tourComplete";
+  // Kayıttan sonra tablodaki sıra; kaydedilmediyse null.
+  savedRank: number | null;
+  // Yalnızca tamamlanan Klasik Mod turunda: aynı yerden devam etmek için.
+  tour?: Tour;
+} | null;
 
 const TOAST_DURATION_MS = 850;
 
@@ -67,6 +78,7 @@ function App() {
   const [resumableRound, setResumableRound] = useState<Round | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [session, setSession] = useState(emptySession);
+  const [exitTarget, setExitTarget] = useState<"home" | "menu" | null>(null);
   const [message, setMessage] = useState("");
   const [toast, setToast] = useState<{ id: string; kind: FeedbackKind; text: string } | null>(null);
   const [leaderboard, setLeaderboard] = useState(loadLeaderboard);
@@ -77,8 +89,15 @@ function App() {
   // Cevaplanmadan bırakılan soru; aynı alt moda dönünce kaldığı yerden sürer.
   const pendingRoundsRef = useRef(new Map<string, Round>());
   const timeAttackEndsAtRef = useRef<number | null>(null);
+  const lastScreenKeyRef = useRef("");
 
   const visibleMode = panel || summary ? null : (round?.item.mode ?? menuMode);
+  const isTourComplete =
+    round !== null &&
+    round.status !== "playing" &&
+    toPlayMode(round.subMode) === "classic" &&
+    session.classicQuestions % CLASSIC_TOUR_LENGTH === 0;
+  const isExitDialogOpen = exitTarget !== null && round !== null && !panel && !summary;
   const screenKey = panel
     ? panel
     : summary
@@ -86,7 +105,7 @@ function App() {
       : isLoading
         ? "loading"
         : round
-          ? `play-${round.item.id}`
+          ? `play-${round.item.id}${isExitDialogOpen ? "-exit" : ""}`
           : menuMode
             ? `menu-${menuMode}`
             : "home";
@@ -194,6 +213,7 @@ function App() {
       anagram: isAnagramSubMode(subMode) ? createAnagramText(item.name) : "",
       guessedLetters: [],
       wrongLetters: [],
+      wrongSinceHint: 0,
       earnedScore: 0,
     });
   };
@@ -223,6 +243,44 @@ function App() {
     setMenuMode(null);
   };
 
+  // Oyuncu yanlışlıkla turdan düşmesin; bitmiş turdan çıkış ise skora götürür.
+  const requestExit = (target: "home" | "menu") => {
+    if (isTourComplete) {
+      showTourSummary();
+    } else {
+      setExitTarget(target);
+    }
+  };
+
+  const confirmExit = () => {
+    const mode = round?.item.mode ?? menuMode;
+    leaveRound();
+    setMenuMode(exitTarget === "home" ? null : mode);
+    setExitTarget(null);
+  };
+
+  const showTourSummary = () => {
+    if (!round) {
+      return;
+    }
+
+    const { mode } = round.item;
+    setSummary({
+      reason: "tourComplete",
+      savedRank: null,
+      tour: { mode, subMode: round.subMode },
+    });
+    setRound(null);
+    setMenuMode(mode);
+    setMessage("");
+  };
+
+  const startTour = ({ mode, subMode }: Tour) => {
+    setSummary(null);
+    setMenuMode(mode);
+    void startRound(mode, subMode);
+  };
+
   const resetSession = () => {
     loadRequestRef.current += 1;
     askedIdsRef.current.clear();
@@ -239,20 +297,26 @@ function App() {
   };
 
   const endSession = () => {
+    if (isTourComplete) {
+      showTourSummary();
+      return;
+    }
+
     goHome();
-    setSummary({ reason: "manual", isSaved: false });
+    setSummary({ reason: "manual", savedRank: null });
   };
 
   const finishTimeAttack = () => {
+    setExitTarget(null);
     setRound(null);
     setMenuMode(null);
     setMessage("");
-    setSummary({ reason: "timeUp", isSaved: false });
+    setSummary({ reason: "timeUp", savedRank: null });
   };
 
   // Kaydedilmemiş skor geri tuşuyla kaybolmaz; kaydedilen seri ise kapanır.
   const leaveSummary = () => {
-    if (summary?.isSaved || session.gamesPlayed === 0) {
+    if ((summary && summary.savedRank !== null) || session.gamesPlayed === 0) {
       resetSession();
       return;
     }
@@ -261,11 +325,17 @@ function App() {
   };
 
   const saveScore = (initials: string) => {
-    if (!summary || summary.isSaved || session.gamesPlayed === 0) {
+    if (!summary || summary.savedRank !== null || session.gamesPlayed === 0) {
       return;
     }
 
-    const { history: _history, currentStreak: _currentStreak, ...stats } = session;
+    const {
+      history: _history,
+      currentStreak: _currentStreak,
+      classicQuestions: _classicQuestions,
+      ...stats
+    } = session;
+    const savedRank = getLeaderboardRank(leaderboard, session.totalScore);
     const updatedLeaderboard = sortLeaderboard([
       ...leaderboard,
       {
@@ -280,7 +350,7 @@ function App() {
 
     setLeaderboard(updatedLeaderboard);
     saveLeaderboard(updatedLeaderboard);
-    setSummary({ ...summary, isSaved: true });
+    setSummary({ ...summary, savedRank });
   };
 
   const revealHint = (groupKey: string) => {
@@ -299,6 +369,7 @@ function App() {
     setRound({
       ...round,
       revealedHints: { ...round.revealedHints, [groupKey]: [...openedHints, nextHint] },
+      wrongSinceHint: 0,
     });
     setSession({ ...session, normalHintsUsed: session.normalHintsUsed + 1 });
     playSound("hint", settings);
@@ -310,7 +381,7 @@ function App() {
       return;
     }
 
-    setRound({ ...round, isBigHintUsed: true });
+    setRound({ ...round, isBigHintUsed: true, wrongSinceHint: 0 });
     setSession({ ...session, bigHintsUsed: session.bigHintsUsed + 1 });
     showFeedback("hint", `BÜYÜK İPUCU -${BIG_HINT_COST}`);
     setMessage("");
@@ -374,6 +445,7 @@ function App() {
       return;
     }
 
+    setRound({ ...round, wrongSinceHint: round.wrongSinceHint + 1 });
     setSession({ ...session, currentStreak: 0 });
     showFeedback("wrong", "YANLIŞ");
     setMessage("Yanlış tahmin. Combo sıfırlandı. Bir ipucu daha alıp tekrar dene.");
@@ -405,7 +477,11 @@ function App() {
       return;
     }
 
-    const nextRound = { ...round, wrongLetters: [...round.wrongLetters, letter] };
+    const nextRound = {
+      ...round,
+      wrongLetters: [...round.wrongLetters, letter],
+      wrongSinceHint: round.wrongSinceHint + 1,
+    };
 
     if (nextRound.wrongLetters.length >= HANGMAN_MAX_WRONG_GUESSES) {
       showFeedback("wrong", "HAK BİTTİ");
@@ -426,10 +502,12 @@ function App() {
       setPanel(null);
     } else if (summary) {
       leaveSummary();
-    } else if (round || isLoading) {
-      const mode = round?.item.mode ?? menuMode;
+    } else if (isExitDialogOpen) {
+      setExitTarget(null);
+    } else if (round) {
+      requestExit("menu");
+    } else if (isLoading) {
       leaveRound();
-      setMenuMode(mode);
     } else {
       setMenuMode(null);
       setMessage("");
@@ -459,8 +537,12 @@ function App() {
   // Tarayıcının geri tuşu siteden çıkmak yerine bir önceki ekrana döner.
   // Ana ekranda bekçi kayıt eklenmez; oradan geri basınca siteden çıkılır.
   useEffect(() => {
-    if (screenKey !== "report") {
+    // Pencereler ekranın üstüne açılır; kaydırma konumu yalnızca ekran değişince sıfırlanır.
+    const baseScreenKey = screenKey.replace(/-exit$/, "");
+
+    if (screenKey !== "report" && baseScreenKey !== lastScreenKeyRef.current) {
       window.scrollTo(0, 0);
+      lastScreenKeyRef.current = baseScreenKey;
     }
 
     if (screenKey !== "home" && !window.history.state?.isGuard) {
@@ -503,10 +585,17 @@ function App() {
       return (
         <SummaryScreen
           session={session}
-          isTimeUp={summary.reason === "timeUp"}
-          isSaved={summary.isSaved}
+          reason={summary.reason}
+          isSaved={summary.savedRank !== null}
+          rank={summary.savedRank ?? getLeaderboardRank(leaderboard, session.totalScore)}
           onSave={saveScore}
-          onContinue={leaveSummary}
+          onContinue={() => (summary.tour ? startTour(summary.tour) : leaveSummary())}
+          onNewTour={() => {
+            if (summary.tour) {
+              resetSession();
+              startTour(summary.tour);
+            }
+          }}
           onReset={resetSession}
           onOpenLeaderboard={() => openPanel("leaderboard")}
         />
@@ -541,9 +630,14 @@ function App() {
           onSubmitGuess={submitGuess}
           onPass={passRound}
           onShowAllHints={() => setRound({ ...round, areAllHintsShown: true })}
-          onNextRound={() => void startRound(round.item.mode, round.subMode, true)}
-          onGoHome={goHome}
-          onGoToMenu={goBack}
+          isTourComplete={isTourComplete}
+          onNextRound={() =>
+            isTourComplete
+              ? showTourSummary()
+              : void startRound(round.item.mode, round.subMode, true)
+          }
+          onGoHome={() => requestExit("home")}
+          onGoToMenu={() => requestExit("menu")}
           onEndSession={endSession}
           openedHintCount={countOpenedHints(round)}
         />
@@ -577,6 +671,13 @@ function App() {
     <main className={`page ${visibleMode ? `mode-${visibleMode}` : ""}`}>
       {renderScreen()}
       {panel === "report" && <ReportDialog session={session} onClose={goBack} />}
+      {isExitDialogOpen && round && (
+        <ExitDialog
+          isTimeAttack={isTimeAttackSubMode(round.subMode)}
+          onStay={() => setExitTarget(null)}
+          onExit={confirmExit}
+        />
+      )}
       <div className="toast-area" aria-live="polite">
         {toast && (
           <div key={toast.id} className={`toast toast-${toast.kind}`}>

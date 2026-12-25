@@ -36,7 +36,6 @@ export type SubModeCard = {
 };
 
 export type SubModeMenuConfig = {
-  menuTitle: string;
   heroTitle: string;
   heroSubtitle: string;
   cards: readonly SubModeCard[];
@@ -44,7 +43,6 @@ export type SubModeMenuConfig = {
 
 export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
   footballer: {
-    menuTitle: "Futbolcu Alt Modları",
     heroTitle: "Futbolcu",
     heroSubtitle:
       "Efsaneler, aktif yıldızlar, anagram ve 120 saniyelik Zamana Karşı burada.",
@@ -59,7 +57,6 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     ],
   },
   movieCharacter: {
-    menuTitle: "Film Alt Modları",
     heroTitle: "Film Karakteri",
     heroSubtitle: "Türk filmi, yabancı film, anagram ve 120 saniyelik Zamana Karşı.",
     cards: [
@@ -72,7 +69,6 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     ],
   },
   gameCharacter: {
-    menuTitle: "Oyun Karakteri Alt Modları",
     heroTitle: "Oyun Karakteri",
     heroSubtitle: "Klasik tahmin, anagram ya da 120 saniyelik Zamana Karşı.",
     cards: [
@@ -89,7 +85,6 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     ],
   },
   nbaStar: {
-    menuTitle: "Basketbol Alt Modları",
     heroTitle: "Basketbol Yıldızları",
     heroSubtitle: "Efsaneler, aktif yıldızlar, anagram ve 120 saniyelik Zamana Karşı.",
     cards: [
@@ -102,7 +97,6 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     ],
   },
   historicalFigure: {
-    menuTitle: "Tarihi Kişi Alt Modları",
     heroTitle: "Tarihi Kişi",
     heroSubtitle: "Antik çağ, liderler/savaşlar, bilim/sanat/düşünce ve Zamana Karşı.",
     cards: [
@@ -116,7 +110,6 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     ],
   },
   musician: {
-    menuTitle: "Müzisyen Alt Modları",
     heroTitle: "Müzisyen",
     heroSubtitle:
       "Rock, rap, pop, Türk müziği, efsaneler, anagram, adam asmaca ve Zamana Karşı.",
@@ -134,7 +127,6 @@ export const subModeMenuConfigs: Record<GuessMode, SubModeMenuConfig> = {
     ],
   },
   actor: {
-    menuTitle: "Aktör / Aktris Alt Modları",
     heroTitle: "Aktör / Aktris",
     heroSubtitle:
       "Hollywood, Türk oyuncular, anagram, adam asmaca ve 120 saniyelik Zamana Karşı.",

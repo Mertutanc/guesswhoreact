@@ -1,11 +1,19 @@
 const cards = [
   {
     title: "🧠 Klasik Mod",
-    text: "Her turda bir kişi veya karakter gelir. İpuçlarını sırayla açıp tahmin kutusuna cevabı yazarsın.",
+    text: "Her soruda bir kişi veya karakter gelir. İpuçlarını açıp cevabı yazarsın. Bir tur 15 sorudur ve kaçıncı soruda olduğun üstte 7/15 gibi görünür. Tur bitince skorunu ve tablodaki sıranı görürsün; istersen aynı seriyle 15 soru daha oynarsın.",
+  },
+  {
+    title: "🗂️ Kategoriler",
+    text: "Kategori kartları, Klasik Mod'u tek bir temayla oynatır. Sorular 15 soruluk aynı tura sayılır.",
+  },
+  {
+    title: "💡 İpuçları",
+    text: "Açtığın her ipucu puan düşürür. Üç yanlıştan sonra kalan ipuçları parlar ama kendiliğinden açılmaz. Telefonda açık bir satıra dokunmak onu yalnızca katlar, puan düşürmez.",
   },
   {
     title: "🔤 Anagram",
-    text: "Cevabın harfleri karışık verilir. İpuçlarıyla birlikte ismi çözmeye çalışırsın.",
+    text: "Cevabın harfleri karışık verilir. En çok 10 harfli isimlerde ad ve soyadın harfleri birlikte karışır, daha uzunlarda her kelime kendi içinde karışır.",
   },
   {
     title: "🪢 Adam Asmaca",
@@ -17,7 +25,7 @@ const cards = [
   },
   {
     title: "🏁 Seri ve Skor Kaydı",
-    text: "Puanların, Oyunu Bitir diyene kadar aynı seride toplanır. Menüye çıkarsan yarım kalan sorun açtığın ipuçlarıyla seni bekler. Skorunu kaydettiğinde seri biter ve yenisi sıfırdan başlar.",
+    text: "Puanların, skorunu kaydedene kadar aynı seride toplanır. Klasik Mod'da 15 soruda bir, Zamana Karşı'da süre dolunca, istediğin an da Oyunu Bitir deyince skor ekranı gelir. Oyundan çıkarken onay istenir; yarım kalan sorun açtığın ipuçlarıyla seni bekler. Skorunu kaydettiğinde seri biter ve yenisi sıfırdan başlar.",
   },
   {
     title: "⌨️ Kısayollar",

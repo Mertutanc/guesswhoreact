@@ -3,17 +3,22 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObjec
 import mascot from "../assets/brand/raccoon-mascot.png";
 import { normalizeForSearch } from "../games/normalizeText";
 import {
+  CLASSIC_TOUR_LENGTH,
   HANGMAN_MAX_WRONG_GUESSES,
+  WRONG_GUESSES_BEFORE_NUDGE,
   createBigHintText,
   formatComboMultiplier,
   getComboMultiplier,
   getRoundScore,
+  isFullAnagram,
   type Round,
 } from "../games/round";
-import { BIG_HINT_COST, getHintCost } from "../games/scoring";
+import { toPlayMode } from "../games/leaderboard";
+import { BIG_HINT_COST } from "../games/scoring";
 import type { Session } from "../games/session";
 import { getSubModeLabel, isHangmanSubMode, isTimeAttackSubMode } from "../games/subModes";
 import { HangmanCard } from "./HangmanCard";
+import { HintGroups } from "./HintGroups";
 import { TimeAttackClock } from "./TimeAttackClock";
 
 const MAX_SUGGESTIONS = 6;
@@ -27,6 +32,7 @@ export function PlayScreen({
   session,
   message,
   openedHintCount,
+  isTourComplete,
   timeAttackEndsAtRef,
   onTimeUp,
   onRevealHint,
@@ -45,6 +51,7 @@ export function PlayScreen({
   session: Session;
   message: string;
   openedHintCount: number;
+  isTourComplete: boolean;
   timeAttackEndsAtRef: RefObject<number | null>;
   onTimeUp: () => void;
   onRevealHint: (groupKey: string) => void;
@@ -70,6 +77,11 @@ export function PlayScreen({
   const isPlaying = status === "playing";
   const isHangman = isHangmanSubMode(subMode);
   const subModeLabel = getSubModeLabel(item.mode, subMode);
+  const isClassic = toPlayMode(subMode) === "classic";
+  // Cevaplanan soru sayıya eklenmiştir; oynanan soru ise bir sonrakidir.
+  const questionNumber = session.classicQuestions + (isPlaying ? 1 : 0);
+  const tourEnd = Math.ceil(questionNumber / CLASSIC_TOUR_LENGTH) * CLASSIC_TOUR_LENGTH;
+  const isNudging = isPlaying && round.wrongSinceHint >= WRONG_GUESSES_BEFORE_NUDGE;
   const score = getRoundScore(round, session.currentStreak);
   const scoreDetails = [
     `Combo ${formatComboMultiplier(score.comboMultiplier)}`,
@@ -154,16 +166,24 @@ export function PlayScreen({
     <section className="screen play-screen">
       <div className="top-bar">
         <div className="top-bar-actions">
-          <button className="button button-secondary" onClick={onGoHome}>
+          <button className="button button-secondary back-arrow" aria-label="Geri" onClick={onGoToMenu}>
+            {"←"}
+          </button>
+          <button className="button button-secondary wide-only" onClick={onGoHome}>
             Ana Menü
           </button>
-          <button className="button button-secondary" onClick={onGoToMenu}>
+          <button className="button button-secondary wide-only" onClick={onGoToMenu}>
             Üst Menü
           </button>
         </div>
-        <span>
+        <span className="top-bar-title">
           {item.modeLabel} • {subModeLabel}
         </span>
+        {isClassic && (
+          <span className="tour-counter" aria-label={`Soru ${questionNumber}, tur sonu ${tourEnd}`}>
+            {questionNumber}/{tourEnd}
+          </span>
+        )}
       </div>
 
       <div className="play-layout">
@@ -175,7 +195,7 @@ export function PlayScreen({
           </div>
           <dl className="score-stats">
             <div>
-              <dt>Tur</dt>
+              <dt>Soru</dt>
               <dd>{session.gamesPlayed}</dd>
             </div>
             <div>
@@ -204,7 +224,7 @@ export function PlayScreen({
 
           {isPlaying && (
             <div className="round-score">
-              <small>TUR PUANI</small>
+              <small>SORU PUANI</small>
               <strong>+{score.earned} P</strong>
               <span>{scoreDetails.join(" • ")}</span>
             </div>
@@ -214,6 +234,11 @@ export function PlayScreen({
             <div className="puzzle-card">
               <h2>Anagram</h2>
               <p className="anagram-text">{round.anagram}</p>
+              {isFullAnagram(item.name) && (
+                <p className="anagram-note">
+                  {item.name.trim().split(/\s+/).length} kelimenin harfleri birlikte karıştı
+                </p>
+              )}
               <button
                 className="button button-secondary button-small"
                 onClick={onShuffleAnagram}
@@ -228,46 +253,12 @@ export function PlayScreen({
 
           <div className="hint-header">
             <h2>İpucu Seç</h2>
-            <span>{openedHintCount} ipucu açıldı</span>
+            <span className={isNudging ? "is-nudging" : ""}>
+              {isNudging ? "Takıldın mı? Bir ipucu aç" : `${openedHintCount} ipucu açıldı`}
+            </span>
           </div>
 
-          <div className="hint-grid">
-            {item.hintGroups
-              .filter((group) => group.hints.length > 0)
-              .map((group) => {
-                const hints = round.areAllHintsShown
-                  ? group.hints
-                  : (round.revealedHints[group.key] ?? []);
-                const isCompleted = hints.length === group.hints.length;
-
-                return (
-                  <button
-                    key={group.key}
-                    className={`hint-card ${isCompleted ? "is-completed" : ""}`}
-                    onClick={() => onRevealHint(group.key)}
-                    disabled={isCompleted || !isPlaying}
-                  >
-                    <span className="hint-card-title">
-                      <strong>{group.label}</strong>
-                      <span>
-                        {hints.length}/{group.hints.length}
-                      </span>
-                      <small>-{getHintCost(item.mode, group.key, item.hintGroups)} P / İPUCU</small>
-                    </span>
-                    <span className="hint-card-body">
-                      {hints.length > 0 ? (
-                        hints.map((hint) => <span key={hint}>{hint}</span>)
-                      ) : (
-                        <span className="hint-card-empty">
-                          <b>?</b>
-                          {isPlaying ? "Açmak için tıkla" : "Açılmadı"}
-                        </span>
-                      )}
-                    </span>
-                  </button>
-                );
-              })}
-          </div>
+          <HintGroups round={round} isNudging={isNudging} onRevealHint={onRevealHint} />
 
           {(round.isBigHintUsed || round.areAllHintsShown) && (
             <div className="big-hint">
@@ -375,7 +366,11 @@ export function PlayScreen({
 
               <div className="actions">
                 <button ref={nextButtonRef} className="button button-primary" onClick={onNextRound}>
-                  {round.anagram ? "Sonraki Anagram" : "Sonraki Soru"}
+                  {isTourComplete
+                    ? "Tur Sonucunu Gör"
+                    : round.anagram
+                      ? "Sonraki Anagram"
+                      : "Sonraki Soru"}
                 </button>
                 {!round.areAllHintsShown && (
                   <button className="button button-secondary" onClick={onShowAllHints}>
@@ -391,7 +386,7 @@ export function PlayScreen({
         </div>
 
         <aside className="panel history-panel">
-          <h2>Son Turlar</h2>
+          <h2>Son Sorular</h2>
           {session.history.length > 0 ? (
             <ul>
               {session.history.map((entry) => (
@@ -403,7 +398,7 @@ export function PlayScreen({
               ))}
             </ul>
           ) : (
-            <p>Henüz tur yok.</p>
+            <p>Henüz soru yok.</p>
           )}
         </aside>
       </div>
