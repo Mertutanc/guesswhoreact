@@ -28,6 +28,7 @@ import {
   sortLeaderboard,
   toPlayMode,
 } from "./games/leaderboard";
+import { createAnagramText, judgeAnagramAnswer } from "./games/anagram";
 import { normalizeAnswer } from "./games/normalizeText";
 import {
   CLASSIC_TOUR_LENGTH,
@@ -35,14 +36,12 @@ import {
   HANGMAN_WRONG_LETTER_COST,
   TIME_ATTACK_SECONDS,
   countOpenedHints,
-  createAnagramText,
   formatComboMultiplier,
   getRoundScore,
   getUniqueHangmanLetters,
   isHangmanCharacter,
   isHangmanSolved,
   normalizeGuessLetter,
-  reshuffleAnagram,
   type Round,
 } from "./games/round";
 import { BIG_HINT_COST } from "./games/scoring";
@@ -436,9 +435,21 @@ function App() {
       return;
     }
 
-    const isCorrect = [round.item.name, ...round.item.answers].some(
-      (answer) => normalizeAnswer(answer) === normalizedGuess
-    );
+    const verdict = round.anagram ? judgeAnagramAnswer(round.item, guess) : null;
+
+    if (verdict === "surname" || verdict === "partial") {
+      showFeedback("hint", "YAKLAŞTIN");
+      setMessage(
+        `${verdict === "surname" ? "Soyadı doğru" : "Doğru yoldasın"}, tam ismi yaz. Combon bozulmadı.`
+      );
+      return;
+    }
+
+    const isCorrect = verdict
+      ? verdict === "correct"
+      : [round.item.name, ...round.item.answers].some(
+          (answer) => normalizeAnswer(answer) === normalizedGuess
+        );
 
     if (isCorrect) {
       finishRound(round, true);
@@ -624,7 +635,7 @@ function App() {
           onRevealHint={revealHint}
           onUseBigHint={openBigHint}
           onShuffleAnagram={() =>
-            setRound({ ...round, anagram: reshuffleAnagram(round.item.name, round.anagram) })
+            setRound({ ...round, anagram: createAnagramText(round.item.name, round.anagram) })
           }
           onSubmitLetter={submitLetter}
           onSubmitGuess={submitGuess}

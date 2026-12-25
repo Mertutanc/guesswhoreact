@@ -9,7 +9,6 @@ export const TIME_ATTACK_SECONDS = 120;
 export const NO_HINT_BONUS = 20;
 export const CLASSIC_TOUR_LENGTH = 15;
 export const WRONG_GUESSES_BEFORE_NUDGE = 3;
-export const FULL_ANAGRAM_MAX_LETTERS = 10;
 export const HANGMAN_MAX_WRONG_GUESSES = 6;
 export const HANGMAN_WRONG_LETTER_COST = 5;
 export const HANGMAN_KEYBOARD_ROWS = ["ABCDEFG", "HIJKLMN", "OPQRSTU", "VWXYZ"];
@@ -88,60 +87,6 @@ export const createBigHintText = (name: string) => {
     .join(" ");
 
   return `Cevap ${words.length} kelime. Baş harfleri: ${initials} / Harf yapısı: ${pattern}`;
-};
-
-const shuffleLetters = (letters: string[]) => {
-  const shuffled = [...letters];
-
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const randomIndex = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
-  }
-
-  return shuffled;
-};
-
-// Kısa isimlerde soyadı tek başına çözülüp cevabı ele vermesin diye tüm harfler
-// birlikte karışır. Uzun isimlerde bu çok zor olur; harfler kendi kelimesinde kalır.
-export const isFullAnagram = (name: string) =>
-  name.trim().includes(" ") && getNameLetters(name).length <= FULL_ANAGRAM_MAX_LETTERS;
-
-const getNameLetters = (name: string) =>
-  Array.from(name.toLocaleUpperCase("tr-TR")).filter((letter) => /[\p{L}\p{N}]/u.test(letter));
-
-export const createAnagramText = (name: string) =>
-  isFullAnagram(name) ? shuffleLetters(getNameLetters(name)).join("") : shuffleWords(name);
-
-const shuffleWords = (name: string) =>
-  name
-    .split(" ")
-    .filter(Boolean)
-    .map((word) => {
-      const letters = Array.from(word.toLocaleUpperCase("tr-TR"));
-      const originalWord = letters.join("");
-
-      if (letters.length <= 2) {
-        return originalWord;
-      }
-
-      let shuffledWord = originalWord;
-
-      for (let attempt = 0; attempt < 8 && shuffledWord === originalWord; attempt += 1) {
-        shuffledWord = shuffleLetters(letters).join("");
-      }
-
-      return shuffledWord;
-    })
-    .join("   ");
-
-export const reshuffleAnagram = (name: string, previousAnagram: string) => {
-  let nextAnagram = previousAnagram;
-
-  for (let attempt = 0; attempt < 8 && nextAnagram === previousAnagram; attempt += 1) {
-    nextAnagram = createAnagramText(name);
-  }
-
-  return nextAnagram;
 };
 
 export const normalizeGuessLetter = (value: string) => {

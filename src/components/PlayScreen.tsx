@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 
 import mascot from "../assets/brand/raccoon-mascot.png";
+import { getAnagramLetterCounts } from "../games/anagram";
 import { normalizeForSearch } from "../games/normalizeText";
 import {
   CLASSIC_TOUR_LENGTH,
@@ -10,7 +11,6 @@ import {
   formatComboMultiplier,
   getComboMultiplier,
   getRoundScore,
-  isFullAnagram,
   type Round,
 } from "../games/round";
 import { toPlayMode } from "../games/leaderboard";
@@ -92,7 +92,8 @@ export function PlayScreen({
   const suggestions = useMemo(() => {
     const query = normalizeForSearch(guess);
 
-    if (areSuggestionsHidden || query.length < 2) {
+    // Anagramda öneri listesi, bulunan soyadından tam ismi ele verirdi.
+    if (round.anagram || areSuggestionsHidden || query.length < 2) {
       return [];
     }
 
@@ -107,7 +108,7 @@ export function PlayScreen({
         );
       })
       .slice(0, MAX_SUGGESTIONS);
-  }, [areSuggestionsHidden, guess, round.pool]);
+  }, [areSuggestionsHidden, guess, round.anagram, round.pool]);
 
   useEffect(() => {
     if (isPlaying) {
@@ -234,11 +235,7 @@ export function PlayScreen({
             <div className="puzzle-card">
               <h2>Anagram</h2>
               <p className="anagram-text">{round.anagram}</p>
-              {isFullAnagram(item.name) && (
-                <p className="anagram-note">
-                  {item.name.trim().split(/\s+/).length} kelimenin harfleri birlikte karıştı
-                </p>
-              )}
+              <p className="anagram-note">{getAnagramLetterCounts(item.name)}</p>
               <button
                 className="button button-secondary button-small"
                 onClick={onShuffleAnagram}
@@ -288,7 +285,13 @@ export function PlayScreen({
                     type="text"
                     value={guess}
                     aria-label="Tahminin"
-                    placeholder={isHangman ? "Cevabı biliyorsan yaz..." : "Cevabı tahmin et..."}
+                    placeholder={
+                      isHangman
+                        ? "Cevabı biliyorsan yaz..."
+                        : round.anagram
+                          ? "Tam ismi yaz..."
+                          : "Cevabı tahmin et..."
+                    }
                     autoComplete="off"
                     autoCapitalize="none"
                     autoCorrect="off"
