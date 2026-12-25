@@ -31,8 +31,7 @@ export function SubModeScreen({
       <img src={getSubModeArtwork(mode, card.key)} width={384} height={384} alt="" />
       <span>
         <strong>{card.label}</strong>
-        <small>{card.description}</small>
-        {isCategoryCard(card) && <em>Klasik Mod</em>}
+        {!isCategoryCard(card) && <small>{card.description}</small>}
       </span>
     </button>
   );
@@ -62,7 +61,9 @@ export function SubModeScreen({
       <h2 className="submode-heading">Oyun Modları</h2>
       <div className="submode-grid submode-grid-modes">{modeCards.map(renderCard)}</div>
 
-      <h2 className="submode-heading">Kategoriler</h2>
+      <h2 className="submode-heading">
+        Kategoriler <small>Klasik Mod ile oynanır</small>
+      </h2>
       <div className="submode-grid">{categoryCards.map(renderCard)}</div>
     </section>
   );
