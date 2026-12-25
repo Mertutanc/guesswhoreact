@@ -13,7 +13,7 @@ const cards = [
   },
   {
     title: "🔤 Anagram",
-    text: 'Ad ve soyadın harfleri tek blokta karışır, altında "5 + 5 harf" gibi kelime uzunlukları yazar. Anagramda isim önerisi çıkmaz ve tam isim istenir. Yalnızca soyadını yazarsan uyarı alırsın ama combon bozulmaz. Takılırsan Büyük İpucu baş harfleri gösterir.',
+    text: 'Ad ve soyadın harfleri tek blokta karışır, altında "5 + 5 harf" gibi kelime uzunlukları yazar. Anagramda isim önerisi çıkmaz ve tam isim istenir. Yalnızca soyadını yazarsan uyarı alırsın ama combon bozulmaz. Uzun isimlerde bir iki harflik yazım hatası kabul edilir. Takılırsan Büyük İpucu baş harfleri gösterir.',
   },
   {
     title: "🪢 Adam Asmaca",

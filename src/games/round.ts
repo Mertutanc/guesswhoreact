@@ -29,6 +29,8 @@ export type Round = {
   // Son açılan ipucundan beri yapılan yanlışlar; ipuçlarını parlatmak için.
   wrongSinceHint: number;
   earnedScore: number;
+  // Anagramda küçük yazım hatasıyla bilindi; sonuçta doğru yazılış belirtilir.
+  hasTypo: boolean;
 };
 
 export const getComboMultiplier = (streak: number) => {

@@ -47,30 +47,118 @@ const countWords = (text: string) => normalizeForSearch(text).split(" ").length;
 
 const characterModes: GuessMode[] = ["movieCharacter", "gameCharacter"];
 
-export type AnagramVerdict = "correct" | "surname" | "partial" | "wrong";
+// "typo": küçük yazım hatasıyla ama doğru yazılmış tam isim.
+export type AnagramVerdict = "correct" | "typo" | "surname" | "partial" | "wrong";
+
+// Kısa isimlerde tek harf başka bir isme götürebilir; tolerans uzunlukla artar.
+const getTypoLimit = (length: number) => (length < 5 ? 0 : length < 8 ? 1 : 2);
+
+// Eksik, fazla, yanlış ya da yan yana yer değiştirmiş harf birer hata sayılır.
+// Uzunluk farkı sınırı aşıyorsa hesap yapılmaz.
+const getTypoCount = (first: string, second: string, limit: number) => {
+  if (Math.abs(first.length - second.length) > limit) {
+    return Infinity;
+  }
+
+  let beforePrevious: number[] = [];
+  let previous = Array.from({ length: second.length + 1 }, (_, index) => index);
+
+  for (let row = 1; row <= first.length; row += 1) {
+    const current = [row];
+
+    for (let column = 1; column <= second.length; column += 1) {
+      const isSame = first[row - 1] === second[column - 1];
+      current[column] = Math.min(
+        previous[column] + 1,
+        current[column - 1] + 1,
+        previous[column - 1] + (isSame ? 0 : 1)
+      );
+
+      if (
+        row > 1 &&
+        column > 1 &&
+        first[row - 1] === second[column - 2] &&
+        first[row - 2] === second[column - 1]
+      ) {
+        current[column] = Math.min(current[column], beforePrevious[column - 2] + 1);
+      }
+    }
+
+    beforePrevious = previous;
+    previous = current;
+  }
+
+  return previous[second.length];
+};
+
+// "II. Philip" ile "III. Philip" yazım hatası değil, ayrı kişilerdir.
+const getNumerals = (text: string) =>
+  normalizeForSearch(text)
+    .split(" ")
+    .filter((word) => /^(\d+|[ivx]+)$/.test(word))
+    .join(" ");
+
+const getNameEndings = (name: string) => {
+  const words = name.split(/\s+/);
+
+  return words.slice(1).map((_, index) => words.slice(index + 1).join(" "));
+};
 
 // Anagramda tam isim istenir. Kartın diğer cevaplarından ("Cassius Clay" gibi)
 // en az isim kadar uzun olanlar tam sayılır; kısa olanlar yalnızca yol gösterir.
 export const judgeAnagramAnswer = (
-  { name, answers, mode }: GuessItem,
-  guess: string
+  item: GuessItem,
+  guess: string,
+  pool: GuessItem[]
 ): AnagramVerdict => {
+  const { name, answers, mode } = item;
   const normalizedGuess = normalizeAnswer(guess);
   const matches = (text: string) => normalizeAnswer(text) === normalizedGuess;
+  const isFullAnswer = (answer: string) => countWords(answer) >= countWords(name);
+  const fullAnswers = [name, ...answers.filter(isFullAnswer)];
+  const partialAnswers = answers.filter((answer) => !isFullAnswer(answer));
+  const endings = getNameEndings(name);
+  const endingVerdict = characterModes.includes(mode) ? "partial" : "surname";
 
-  if (
-    matches(name) ||
-    answers.some((answer) => matches(answer) && countWords(answer) >= countWords(name))
-  ) {
-    return "correct";
+  if (fullAnswers.some(matches)) return "correct";
+  if (endings.some(matches)) return endingVerdict;
+  if (partialAnswers.some(matches)) return "partial";
+
+  const limit = getTypoLimit(normalizedGuess.length);
+
+  if (limit === 0) {
+    return "wrong";
   }
 
-  const words = name.split(/\s+/);
-  const isNameEnding = words.some((_, index) => index > 0 && matches(words.slice(index).join(" ")));
+  const countTypos = (text: string) => {
+    const answer = normalizeAnswer(text);
+    const answerLimit = Math.min(limit, getTypoLimit(answer.length));
+    const typos = getTypoCount(normalizedGuess, answer, answerLimit);
 
-  if (isNameEnding && !characterModes.includes(mode)) {
-    return "surname";
+    return typos <= answerLimit && getNumerals(text) === getNumerals(guess) ? typos : Infinity;
+  };
+  const getFewestTypos = (texts: string[]) => Math.min(Infinity, ...texts.map(countTypos));
+
+  const candidates: { verdict: AnagramVerdict; texts: string[] }[] = [
+    { verdict: "typo", texts: fullAnswers },
+    { verdict: endingVerdict, texts: endings },
+    { verdict: "partial", texts: partialAnswers },
+  ];
+
+  for (const { verdict, texts } of candidates) {
+    const typos = getFewestTypos(texts);
+
+    if (typos < Infinity) {
+      // Yazılan, başka bir karta daha yakınsa oyuncu o kişiyi kastetmiştir.
+      const isCloserToAnother = pool.some(
+        (other) =>
+          other.id !== item.id &&
+          getFewestTypos([other.name, ...other.answers, ...getNameEndings(other.name)]) < typos
+      );
+
+      return isCloserToAnother ? "wrong" : verdict;
+    }
   }
 
-  return isNameEnding || answers.some(matches) ? "partial" : "wrong";
+  return "wrong";
 };

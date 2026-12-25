@@ -214,6 +214,7 @@ function App() {
       wrongLetters: [],
       wrongSinceHint: 0,
       earnedScore: 0,
+      hasTypo: false,
     });
   };
 
@@ -435,7 +436,7 @@ function App() {
       return;
     }
 
-    const verdict = round.anagram ? judgeAnagramAnswer(round.item, guess) : null;
+    const verdict = round.anagram ? judgeAnagramAnswer(round.item, guess, round.pool) : null;
 
     if (verdict === "surname" || verdict === "partial") {
       showFeedback("hint", "YAKLAŞTIN");
@@ -446,13 +447,13 @@ function App() {
     }
 
     const isCorrect = verdict
-      ? verdict === "correct"
+      ? verdict === "correct" || verdict === "typo"
       : [round.item.name, ...round.item.answers].some(
           (answer) => normalizeAnswer(answer) === normalizedGuess
         );
 
     if (isCorrect) {
-      finishRound(round, true);
+      finishRound({ ...round, hasTypo: verdict === "typo" }, true);
       return;
     }
 

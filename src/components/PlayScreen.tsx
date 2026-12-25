@@ -355,6 +355,7 @@ export function PlayScreen({
                     : "PAS GEÇTİN"}
               </small>
               <h2>{item.name}</h2>
+              {round.hasTypo && <p>Yazım hatan kabul edildi, doğru yazılışı bu.</p>}
               <p className="result-score">+{round.earnedScore}</p>
               <p>
                 Toplam Seri Skoru: <b>{session.totalScore}</b>
