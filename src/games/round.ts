@@ -19,6 +19,8 @@ export type Round = {
   subMode: SubModeKey;
   // Öneri listesinin kaynağı: seçili alt moddaki tüm kartlar.
   pool: GuessItem[];
+  // Benzer isimleri ayırmak için kategorinin bütün kartları.
+  categoryCards: GuessItem[];
   status: GameStatus;
   revealedHints: Record<string, string[]>;
   isBigHintUsed: boolean;
@@ -29,7 +31,7 @@ export type Round = {
   // Son açılan ipucundan beri yapılan yanlışlar; ipuçlarını parlatmak için.
   wrongSinceHint: number;
   earnedScore: number;
-  // Anagramda küçük yazım hatasıyla bilindi; sonuçta doğru yazılış belirtilir.
+  // Küçük yazım hatasıyla bilindi; sonuçta doğru yazılış belirtilir.
   hasTypo: boolean;
 };
 

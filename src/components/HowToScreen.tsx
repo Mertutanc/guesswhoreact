@@ -1,7 +1,7 @@
 const cards = [
   {
     title: "🧠 Klasik Mod",
-    text: "Her soruda bir kişi veya karakter gelir. İpuçlarını açıp cevabı yazarsın. Bir tur 15 sorudur ve kaçıncı soruda olduğun üstte 7/15 gibi görünür. Tur bitince skorunu ve tablodaki sıranı görürsün; istersen aynı seriyle 15 soru daha oynarsın.",
+    text: "Her soruda bir kişi veya karakter gelir. İpuçlarını açıp cevabı yazarsın. Bir tur 15 sorudur ve kaçıncı soruda olduğun üstte 7/15 gibi görünür. Uzun isimlerde bir iki harflik yazım hatası kabul edilir. Tur bitince skorunu ve tablodaki sıranı görürsün; istersen aynı seriyle 15 soru daha oynarsın.",
   },
   {
     title: "🗂️ Kategoriler",

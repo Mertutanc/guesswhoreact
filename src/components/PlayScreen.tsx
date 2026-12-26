@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 
 import mascot from "../assets/brand/raccoon-mascot.png";
-import { getAnagramLetterCounts, getAnagramSuggestions } from "../games/anagram";
+import { getAnagramLetterCounts } from "../games/anagram";
+import { getNameSuggestions } from "../games/answers";
 import { normalizeForSearch } from "../games/normalizeText";
 import {
   CLASSIC_TOUR_LENGTH,
@@ -97,10 +98,10 @@ export function PlayScreen({
     }
 
     if (round.anagram) {
-      return getAnagramSuggestions(round.pool, guess, MAX_SUGGESTIONS);
+      return getNameSuggestions(round.pool, guess, MAX_SUGGESTIONS);
     }
 
-    return round.pool
+    const matchingCards = round.pool
       .filter((candidate) => {
         const name = normalizeForSearch(candidate.name);
 
@@ -111,6 +112,11 @@ export function PlayScreen({
         );
       })
       .slice(0, MAX_SUGGESTIONS);
+
+    // Hiçbir isim tutmuyorsa yazım hatası olabilir: "casilas" → Iker Casillas.
+    return matchingCards.length > 0
+      ? matchingCards
+      : getNameSuggestions(round.pool, guess, MAX_SUGGESTIONS);
   }, [areSuggestionsHidden, guess, round.anagram, round.pool]);
 
   useEffect(() => {

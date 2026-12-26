@@ -29,6 +29,14 @@ import {
   toPlayMode,
 } from "./games/leaderboard";
 import { createAnagramText, judgeAnagramAnswer } from "./games/anagram";
+import { judgeAnswer } from "./games/answers";
+import {
+  ASKED_CARDS_STORAGE_KEY,
+  markCardAsked,
+  parseAskedCards,
+  pickCard,
+  type AskedCards,
+} from "./games/askedCards";
 import { normalizeAnswer } from "./games/normalizeText";
 import {
   CLASSIC_TOUR_LENGTH,
@@ -64,6 +72,23 @@ type Summary = {
   tour?: Tour;
 } | null;
 
+// Hangi kartların geldiği tarayıcıda saklanır; site kapansa da kartlar hemen tekrarlanmaz.
+const loadAskedCards = (): AskedCards => {
+  try {
+    return parseAskedCards(localStorage.getItem(ASKED_CARDS_STORAGE_KEY));
+  } catch {
+    return {};
+  }
+};
+
+const saveAskedCards = (askedCards: AskedCards) => {
+  try {
+    localStorage.setItem(ASKED_CARDS_STORAGE_KEY, JSON.stringify(askedCards));
+  } catch {
+    // Gizli sekmede kayıt kapalı olabilir; oyun yine de devam etsin.
+  }
+};
+
 const TOAST_DURATION_MS = 850;
 
 const getPoolKey = (mode: GuessMode, subMode: SubModeKey) => `${mode}:${subMode}`;
@@ -84,7 +109,8 @@ function App() {
   const [settings, setSettings] = useState(loadSettings);
 
   const loadRequestRef = useRef(0);
-  const askedIdsRef = useRef(new Map<string, Set<number>>());
+  const [initialAskedCards] = useState(loadAskedCards);
+  const askedCardsRef = useRef(initialAskedCards);
   // Cevaplanmadan bırakılan soru; aynı alt moda dönünce kaldığı yerden sürer.
   const pendingRoundsRef = useRef(new Map<string, Round>());
   const timeAttackEndsAtRef = useRef<number | null>(null);
@@ -144,10 +170,10 @@ function App() {
       setIsLoading(true);
     }
 
-    let pool;
+    let categoryCards;
 
     try {
-      pool = getItemsByModeAndSubMode(await loadGuessItems(mode), mode, subMode);
+      categoryCards = await loadGuessItems(mode);
     } catch {
       if (loadRequestRef.current === requestId) {
         setIsLoading(false);
@@ -162,15 +188,9 @@ function App() {
 
     setIsLoading(false);
 
-    if (pool.length === 0) {
-      setMessage("Bu alt mod için henüz yeterli içerik yok.");
-      return;
-    }
+    const pool = getItemsByModeAndSubMode(categoryCards, mode, subMode);
 
     const poolKey = getPoolKey(mode, subMode);
-    const askedIds = askedIdsRef.current.get(poolKey) ?? new Set<number>();
-    askedIdsRef.current.set(poolKey, askedIds);
-
     const pendingRound = pendingRoundsRef.current.get(poolKey);
     pendingRoundsRef.current.delete(poolKey);
     updateResumableRound();
@@ -191,20 +211,21 @@ function App() {
       return;
     }
 
-    let candidates = pool.filter((item) => !askedIds.has(item.id));
+    const item = pickCard(pool, askedCardsRef.current);
 
-    if (candidates.length === 0) {
-      askedIds.clear();
-      candidates = pool.length > 1 ? pool.filter((item) => item.id !== round?.item.id) : pool;
+    if (!item) {
+      setMessage("Bu alt mod için henüz yeterli içerik yok.");
+      return;
     }
 
-    const item = candidates[Math.floor(Math.random() * candidates.length)];
-    askedIds.add(item.id);
+    askedCardsRef.current = markCardAsked(askedCardsRef.current, item);
+    saveAskedCards(askedCardsRef.current);
 
     setRound({
       item,
       subMode,
       pool,
+      categoryCards,
       status: "playing",
       revealedHints: {},
       isBigHintUsed: false,
@@ -283,7 +304,6 @@ function App() {
 
   const resetSession = () => {
     loadRequestRef.current += 1;
-    askedIdsRef.current.clear();
     pendingRoundsRef.current.clear();
     setResumableRound(null);
     timeAttackEndsAtRef.current = null;
@@ -429,14 +449,14 @@ function App() {
       return;
     }
 
-    const normalizedGuess = normalizeAnswer(guess);
-
-    if (!normalizedGuess) {
+    if (!normalizeAnswer(guess)) {
       setMessage("Önce bir tahmin yazmalısın.");
       return;
     }
 
-    const verdict = round.anagram ? judgeAnagramAnswer(round.item, guess, round.pool) : null;
+    const verdict = round.anagram
+      ? judgeAnagramAnswer(round.item, guess, round.categoryCards)
+      : judgeAnswer(round.item, guess, round.categoryCards);
 
     if (verdict === "surname" || verdict === "partial") {
       showFeedback("hint", "YAKLAŞTIN");
@@ -446,13 +466,7 @@ function App() {
       return;
     }
 
-    const isCorrect = verdict
-      ? verdict === "correct" || verdict === "typo"
-      : [round.item.name, ...round.item.answers].some(
-          (answer) => normalizeAnswer(answer) === normalizedGuess
-        );
-
-    if (isCorrect) {
+    if (verdict === "correct" || verdict === "typo") {
       finishRound({ ...round, hasTypo: verdict === "typo" }, true);
       return;
     }
