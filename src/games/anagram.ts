@@ -98,6 +98,11 @@ const getNumerals = (text: string) =>
     .filter((word) => /^(\d+|[ivx]+)$/.test(word))
     .join(" ");
 
+// Tek başına kimseyi anlatmayan kelimeler ad ya da soyad yerine geçmez.
+const particles = ["the", "van", "von", "der", "den", "del", "dos", "bin", "ibn", "and"];
+
+const isNameWord = (word: string) => word.length >= 3 && !particles.includes(word);
+
 const getNameEndings = (name: string) => {
   const words = name.split(/\s+/);
 
@@ -118,6 +123,13 @@ export const judgeAnagramAnswer = (
   const fullAnswers = [name, ...answers.filter(isFullAnswer)];
   const partialAnswers = answers.filter((answer) => !isFullAnswer(answer));
   const endings = getNameEndings(name);
+  const firstWord = name.split(/\s+/)[0];
+
+  // Yalnızca adını yazan da doğru kişiyi bulmuş sayılır; combosu bozulmaz.
+  if (isNameWord(normalizeAnswer(firstWord)) && !isFullAnswer(firstWord)) {
+    partialAnswers.push(firstWord);
+  }
+
   const endingVerdict = characterModes.includes(mode) ? "partial" : "surname";
 
   if (fullAnswers.some(matches)) return "correct";
@@ -161,4 +173,62 @@ export const judgeAnagramAnswer = (
   }
 
   return "wrong";
+};
+
+const getWordTypos = (typed: string, word: string) => {
+  const limit = Math.min(getTypoLimit(typed.length), getTypoLimit(word.length));
+  const typos = typed === word ? 0 : getTypoCount(typed, word, limit);
+
+  return typos <= limit ? typos : Infinity;
+};
+
+// Yazılan kelimelerin hepsi isimde karşılık bulmalı ve en az biri tam yazılmış
+// bir ad ya da soyad olmalı. Son kelime yarım kalabilir: "sergio r" → Sergio Ramos.
+const getSuggestionTypos = (typedWords: string[], nameWords: string[]) => {
+  const unusedWords = [...nameWords];
+  let totalTypos = 0;
+  let hasWholeWord = false;
+
+  for (const [index, typed] of typedWords.entries()) {
+    const typos = unusedWords.map((word) => getWordTypos(typed, word));
+    const fewestTypos = Math.min(Infinity, ...typos);
+    let matchIndex = typos.indexOf(fewestTypos);
+
+    if (fewestTypos < Infinity) {
+      totalTypos += fewestTypos;
+      hasWholeWord ||= isNameWord(unusedWords[matchIndex]);
+    } else {
+      matchIndex =
+        index === typedWords.length - 1
+          ? unusedWords.findIndex((word) => word.startsWith(typed))
+          : -1;
+    }
+
+    if (matchIndex === -1) {
+      return Infinity;
+    }
+
+    unusedWords.splice(matchIndex, 1);
+  }
+
+  return hasWholeWord ? totalTypos : Infinity;
+};
+
+// Anagramda öneri, birkaç harften değil ad ya da soyad tam yazılınca çıkar.
+export const getAnagramSuggestions = (pool: GuessItem[], guess: string, maxCount: number) => {
+  const typedWords = normalizeForSearch(guess).split(" ").filter(Boolean);
+
+  if (typedWords.length === 0) {
+    return [];
+  }
+
+  return pool
+    .map((item) => ({
+      item,
+      typos: getSuggestionTypos(typedWords, normalizeForSearch(item.name).split(" ")),
+    }))
+    .filter(({ typos }) => typos < Infinity)
+    .sort((first, second) => first.typos - second.typos)
+    .slice(0, maxCount)
+    .map(({ item }) => item);
 };

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 
 import mascot from "../assets/brand/raccoon-mascot.png";
-import { getAnagramLetterCounts } from "../games/anagram";
+import { getAnagramLetterCounts, getAnagramSuggestions } from "../games/anagram";
 import { normalizeForSearch } from "../games/normalizeText";
 import {
   CLASSIC_TOUR_LENGTH,
@@ -92,9 +92,12 @@ export function PlayScreen({
   const suggestions = useMemo(() => {
     const query = normalizeForSearch(guess);
 
-    // Anagramda öneri listesi, bulunan soyadından tam ismi ele verirdi.
-    if (round.anagram || areSuggestionsHidden || query.length < 2) {
+    if (areSuggestionsHidden || query.length < 2) {
       return [];
+    }
+
+    if (round.anagram) {
+      return getAnagramSuggestions(round.pool, guess, MAX_SUGGESTIONS);
     }
 
     return round.pool
