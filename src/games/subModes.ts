@@ -191,6 +191,7 @@ const subModeTags: Partial<
 // Alt modun adından zaten belli olan ipucu grupları; o alt modda gösterilmez.
 const redundantHintGroups: Partial<Record<SubModeKey, string[]>> = {
   turkishActors: ["origin"],
+  turkishMusicians: ["origin"],
 };
 
 export const createInitialSubModes = (): Record<GuessMode, SubModeKey> => ({

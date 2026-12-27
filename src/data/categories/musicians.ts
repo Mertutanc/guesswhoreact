@@ -12,6 +12,20 @@ type MusicianTag =
   | "musician:folkCountry"
   | "musician:classicalWorld";
 
+// Kart verisinde ülke ve dönem birlikte yazılır ("Türkiye; 1990'lar ve sonrası");
+// oyunda iki ayrı ipucu olsun diye burada ayrılır. Dönem, yıl ya da yüzyıl içeren kısımdır.
+const isPeriod = (text: string) => /\d|yüzyıl/.test(text);
+
+const splitOrigin = (origin: string[]) => {
+  const parts = origin.flatMap((text) => text.split(/;\s*/));
+
+  return {
+    countries: parts.filter((part) => !isPeriod(part)),
+    // Eski kartlardaki "1990lar" yazımı "1990'lar" olur.
+    periods: parts.filter(isPeriod).map((part) => part.replace(/(\d{4})(l[ae]r)/g, "$1'$2")),
+  };
+};
+
 const createMusician = (
   id: number,
   name: string,
@@ -23,6 +37,8 @@ const createMusician = (
   features: string[],
   tags: MusicianTag[]
 ): GuessItem => {
+  const { countries, periods } = splitOrigin(origin);
+
   return {
     id,
     mode: "musician",
@@ -32,7 +48,8 @@ const createMusician = (
     tags,
     hintGroups: [
       { key: "style", label: "Tarz", hints: style },
-      { key: "origin", label: "Ülke / Dönem", hints: origin },
+      { key: "origin", label: "Ülke", hints: countries },
+      { key: "period", label: "Dönem", hints: periods },
       { key: "role", label: "Rol / Enstrüman", hints: role },
       { key: "features", label: "Özellik", hints: features },
     ],
