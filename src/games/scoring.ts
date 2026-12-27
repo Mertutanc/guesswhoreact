@@ -70,7 +70,8 @@ export const hintCosts: Record<GuessMode, Record<string, number>> = {
   },
 
   actor: {
-    origin: 10,
+    origin: 5,
+    period: 5,
     roleStyle: 10,
     works: 20,
     features: 25,

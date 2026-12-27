@@ -188,6 +188,11 @@ const subModeTags: Partial<
   },
 };
 
+// Alt modun adından zaten belli olan ipucu grupları; o alt modda gösterilmez.
+const redundantHintGroups: Partial<Record<SubModeKey, string[]>> = {
+  turkishActors: ["origin"],
+};
+
 export const createInitialSubModes = (): Record<GuessMode, SubModeKey> => ({
   footballer: "classic",
   movieCharacter: "classic",
@@ -214,9 +219,19 @@ export const getItemsByModeAndSubMode = (
     return itemsInMode;
   }
 
-  return itemsInMode.filter((item) =>
+  const taggedItems = itemsInMode.filter((item) =>
     tags.some((tag) => item.tags?.includes(tag)),
   );
+  const hiddenGroups = redundantHintGroups[subMode];
+
+  if (!hiddenGroups) {
+    return taggedItems;
+  }
+
+  return taggedItems.map((item) => ({
+    ...item,
+    hintGroups: item.hintGroups.filter((group) => !hiddenGroups.includes(group.key)),
+  }));
 };
 
 export const isAnagramSubMode = (subMode: SubModeKey) => subMode === "anagram";
