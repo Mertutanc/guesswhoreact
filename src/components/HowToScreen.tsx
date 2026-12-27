@@ -35,10 +35,9 @@ const cards = [
 
 const scoreTables = [
   {
-    title: "Bonus ve ceza",
+    title: "Soru puanı",
     rows: [
       ["Başlangıç puanı", "100"],
-      ["İpucusuz doğru", "+20"],
       ["Büyük İpucu", "-40"],
       ["En düşük doğru cevap", "10"],
       ["Pas", "0"],
@@ -54,12 +53,13 @@ const scoreTables = [
     ],
   },
   {
-    title: "Kategori çarpanı",
+    title: "Futbolcu ipuçları (toplam)",
     rows: [
-      ["Futbolcu, Film, Aktör", "x1"],
-      ["Oyun", "x1.1"],
-      ["Basketbol, Müzik", "x1.2"],
-      ["Tarih", "x1.5"],
+      ["Takımlar", "-10"],
+      ["Mevki", "-10"],
+      ["Uyruk", "-10"],
+      ["Doğum tarihi", "-10"],
+      ["Özellik", "-20"],
     ],
   },
 ];
@@ -104,7 +104,7 @@ export function HowToScreen({ onBack }: { onBack: () => void }) {
           </article>
         ))}
       </div>
-      <p className="subtitle">Her ipucunun kaç puan düşürdüğü ipucu kartının üzerinde yazar.</p>
+      <p className="subtitle">Bir gruptaki ipuçları toplam puanı paylaşır: iki mevki 5'er, tek mevki 10 puan düşürür. Sıradaki ipucunun kaç puan düşüreceği kartın üzerinde yazar.</p>
     </section>
   );
 }

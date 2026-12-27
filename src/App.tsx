@@ -408,7 +408,7 @@ function App() {
   };
 
   const finishRound = (finishedRound: Round, isCorrect: boolean) => {
-    const { earned, comboMultiplier, noHintBonus } = getRoundScore(
+    const { earned, comboMultiplier } = getRoundScore(
       finishedRound,
       session.currentStreak
     );
@@ -418,7 +418,8 @@ function App() {
       addFinishedRound(session, finishedRound, {
         isCorrect,
         score,
-        isWithoutHints: isCorrect && noHintBonus > 0,
+        isWithoutHints:
+          isCorrect && countOpenedHints(finishedRound) === 0 && !finishedRound.isBigHintUsed,
       })
     );
 

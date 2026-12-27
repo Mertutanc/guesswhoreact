@@ -1,108 +1,83 @@
 import type { GuessMode, HintGroup } from "../types/game";
+import { getTeamRank } from "./clubSizes";
 
-const categoryMultipliers: Record<GuessMode, number> = {
-  footballer: 1.0,
-  movieCharacter: 1.0,
-  actor: 1.0,
-  gameCharacter: 1.1,
-  nbaStar: 1.2,
-  musician: 1.2,
-  historicalFigure: 1.5,
-};
-
-// Her tur 100 puanla baslar. Dogru cevap asagidaki tabanin altina dusmez; pas 0 puandir.
+// Her soru 100 puanla başlar: 40'ı Büyük İpucu'na, 60'ı kartın ipuçlarına aittir.
+// Doğru cevap aşağıdaki tabanın altına düşmez; pas 0 puandır.
+export const START_SCORE = 100;
 export const MIN_CORRECT_SCORE = 10;
 export const BIG_HINT_COST = 40;
 
-// Bir kartta tum ipuclari acildiginda dusulecek toplam ceza.
-// Boylece kartin ipucu sayisi ne olursa olsun dogru cevap taban puanin ustunde kalir.
-const FULL_REVEAL_PENALTY = 80;
-const DEFAULT_GROUP_WEIGHT = 10;
+const HINTS_TOTAL = START_SCORE - BIG_HINT_COST;
 
-// Grup agirliklari: bir grubun tum ipuclari acildiginda cezadan alacagi payi belirler.
-// Grup butcesi = FULL_REVEAL_PENALTY * agirlik / kartin gruplarinin agirlik toplami.
-// Ipucu basina maliyet = grup butcesi / gruptaki ipucu sayisi.
-export const hintCosts: Record<GuessMode, Record<string, number>> = {
-  footballer: {
-    identity: 8,
-    nationality: 5,
-    positions: 5,
-    birthDate: 10,
-    teams: 15,
-    skills: 25,
-  },
-
-  gameCharacter: {
-    game: 10,
-    appearance: 15,
-    world: 20,
-    features: 25,
-  },
-
-  historicalFigure: {
-    period: 5,
-    region: 10,
-    role: 10,
-    events: 20,
-    features: 25,
-  },
-
-  movieCharacter: {
-    role: 10,
-    appearance: 15,
-    movie: 20,
-    features: 25,
-  },
-
-  nbaStar: {
-    positions: 5,
-    nationality: 10,
-    teams: 15,
-    skills: 25,
-  },
-
-  musician: {
-    style: 5,
-    origin: 5,
-    period: 5,
-    role: 10,
-    projects: 15,
-    features: 25,
-  },
-
-  actor: {
-    origin: 5,
-    period: 5,
-    roleStyle: 10,
-    works: 20,
-    features: 25,
-  },
+// Bir grubun bütün ipuçları açılınca düşen toplam puan. Tabloda olmayan grup
+// (Özellik) 60'tan artanı alır; bir alt modda grup gizlenirse onun payı da ona geçer.
+const groupTotals: Record<GuessMode, Record<string, number>> = {
+  footballer: { teams: 10, positions: 10, identity: 20 }, // Özellik 20
+  nbaStar: { teams: 10, positions: 10, nationality: 10 }, // Özellik 30
+  gameCharacter: { game: 20, appearance: 10, world: 10 }, // Özellik 20
+  movieCharacter: { movie: 20, appearance: 10, role: 10 }, // Özellik 20
+  historicalFigure: { region: 10, period: 10, role: 10, events: 15 }, // Özellik 15
+  musician: { style: 10, origin: 10, period: 10, role: 10 }, // Özellik 20
+  actor: { works: 20, origin: 10, period: 10, roleStyle: 5 }, // Özellik 15
 };
 
-const getGroupWeight = (mode: GuessMode, groupKey: string) =>
-  hintCosts[mode]?.[groupKey] ?? DEFAULT_GROUP_WEIGHT;
+// Toplamı tam sayılara böler; artan puanlar öncelik sırasıyla birer birer dağıtılır.
+const splitPoints = (total: number, count: number, priority: number[]) => {
+  const costs = Array.from({ length: count }, () => Math.floor(total / count));
 
-// Bir grubun ipucu basina maliyeti (kartin kendi ipucu sayilarina gore).
-export const getHintCost = (
+  priority.slice(0, total % count).forEach((index) => {
+    costs[index] += 1;
+  });
+
+  // Çok kalabalık gruplarda (10'dan fazla takım) her ipucu yine en az 1 puandır.
+  return costs.map((cost) => Math.max(1, cost));
+};
+
+const getGroupTotal = (mode: GuessMode, groupKey: string, hintGroups: HintGroup[]) => {
+  const totals = groupTotals[mode];
+
+  if (groupKey in totals) {
+    return totals[groupKey];
+  }
+
+  return hintGroups
+    .filter((group) => group.hints.length > 0)
+    .reduce((rest, group) => rest - (totals[group.key] ?? 0), HINTS_TOTAL);
+};
+
+// Bir gruptaki ipuçlarının açılış sırasına göre tek tek maliyeti.
+export const getHintCosts = (
   mode: GuessMode,
   groupKey: string,
   hintGroups: HintGroup[]
-) => {
-  const activeGroups = hintGroups.filter((group) => group.hints.length > 0);
-  const group = activeGroups.find((candidate) => candidate.key === groupKey);
+): number[] => {
+  const hints = hintGroups.find((group) => group.key === groupKey)?.hints ?? [];
 
-  if (!group) {
-    return 0;
+  if (hints.length === 0) {
+    return [];
   }
 
-  const totalWeight = activeGroups.reduce(
-    (sum, candidate) => sum + getGroupWeight(mode, candidate.key),
-    0
-  );
-  const groupBudget =
-    (FULL_REVEAL_PENALTY * getGroupWeight(mode, groupKey)) / totalWeight;
+  const total = getGroupTotal(mode, groupKey, hintGroups);
+  const indexes = hints.map((_, index) => index);
 
-  return Math.max(1, Math.round(groupBudget / group.hints.length));
+  // Doğum tarihi hep sondadır ve 10 puandır; birden fazla uyruk kalan 10'u paylaşır.
+  if (groupKey === "identity" && hints.length > 1) {
+    const birthCost = total / 2;
+    const nationalityCount = hints.length - 1;
+
+    return [...splitPoints(total - birthCost, nationalityCount, indexes), birthCost];
+  }
+
+  // Artan puan takımlarda en büyük kulübe, diğer gruplarda son ipuçlarına yazılır.
+  const priority =
+    groupKey === "teams"
+      ? indexes.sort(
+          (first, second) =>
+            getTeamRank(mode, hints[first]) - getTeamRank(mode, hints[second])
+        )
+      : indexes.reverse();
+
+  return splitPoints(total, hints.length, priority);
 };
 
 export const calculateScore = (
@@ -110,19 +85,15 @@ export const calculateScore = (
   openedHintKeys: string[],
   hintGroups: HintGroup[]
 ) => {
-  let totalPenalty = 0;
+  const bigHintPenalty = openedHintKeys.includes("bigHint") ? BIG_HINT_COST : 0;
+  const hintPenalty = hintGroups.reduce((sum, group) => {
+    // İpuçları sırayla açılır; açılan sayısı kadar baştaki maliyetler düşer.
+    const openedCount = openedHintKeys.filter((key) => key === group.key).length;
 
-  openedHintKeys.forEach((key) => {
-    if (key === "bigHint") {
-      totalPenalty += BIG_HINT_COST;
-      return;
-    }
+    return getHintCosts(mode, group.key, hintGroups)
+      .slice(0, openedCount)
+      .reduce((groupSum, cost) => groupSum + cost, sum);
+  }, 0);
 
-    totalPenalty += getHintCost(mode, key, hintGroups);
-  });
-
-  const baseScore = Math.max(100 - totalPenalty, MIN_CORRECT_SCORE);
-  const multiplier = categoryMultipliers[mode] || 1.0;
-
-  return Math.round(baseScore * multiplier);
+  return Math.max(START_SCORE - bigHintPenalty - hintPenalty, MIN_CORRECT_SCORE);
 };

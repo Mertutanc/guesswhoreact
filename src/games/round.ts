@@ -6,7 +6,6 @@ import { isHangmanSubMode, type SubModeKey } from "./subModes";
 // Bu dosyadaki kurallar mobil uygulamadaki App.tsx ile aynı tutulur.
 
 export const TIME_ATTACK_SECONDS = 120;
-export const NO_HINT_BONUS = 20;
 export const CLASSIC_TOUR_LENGTH = 15;
 export const WRONG_GUESSES_BEFORE_NUDGE = 3;
 export const HANGMAN_MAX_WRONG_GUESSES = 6;
@@ -64,18 +63,15 @@ export const getRoundScore = (round: Round, currentStreak: number) => {
     round.isBigHintUsed ? [...openedHintKeys, "bigHint"] : openedHintKeys,
     round.item.hintGroups
   );
-  // Yanlış harf cezası kategori çarpanından sonra düşer.
   const scoreAfterLetters = isHangmanSubMode(round.subMode)
     ? Math.max(MIN_CORRECT_SCORE, cardScore - round.wrongLetters.length * HANGMAN_WRONG_LETTER_COST)
     : cardScore;
-  const noHintBonus = openedHintKeys.length === 0 && !round.isBigHintUsed ? NO_HINT_BONUS : 0;
   const comboMultiplier = getComboMultiplier(currentStreak + 1);
 
   return {
     letterPenalty: cardScore - scoreAfterLetters,
-    noHintBonus,
     comboMultiplier,
-    earned: Math.round((scoreAfterLetters + noHintBonus) * comboMultiplier),
+    earned: Math.round(scoreAfterLetters * comboMultiplier),
   };
 };
 

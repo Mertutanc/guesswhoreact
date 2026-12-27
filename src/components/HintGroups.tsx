@@ -1,7 +1,7 @@
 import { useState, useSyncExternalStore } from "react";
 
 import type { Round } from "../games/round";
-import { getHintCost } from "../games/scoring";
+import { getHintCosts } from "../games/scoring";
 
 const phoneQuery = window.matchMedia("(max-width: 680px)");
 
@@ -38,7 +38,8 @@ export function HintGroups({
         ...group,
         openedHints: hints,
         isCompleted: hints.length === group.hints.length,
-        cost: getHintCost(item.mode, group.key, item.hintGroups),
+        // Sıradaki ipucunun maliyeti; aynı gruptaki ipuçları farklı puan düşürebilir.
+        cost: getHintCosts(item.mode, group.key, item.hintGroups)[hints.length],
       };
     });
 
@@ -113,7 +114,7 @@ export function HintGroups({
             <span>
               {group.openedHints.length}/{group.hints.length}
             </span>
-            <small>-{group.cost} P / İPUCU</small>
+            {!group.isCompleted && <small>-{group.cost} P</small>}
           </span>
           <span className="hint-card-body">
             {group.openedHints.length > 0 ? (

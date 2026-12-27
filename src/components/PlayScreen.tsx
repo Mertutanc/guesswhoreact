@@ -86,7 +86,6 @@ export function PlayScreen({
   const score = getRoundScore(round, session.currentStreak);
   const scoreDetails = [
     `Combo ${formatComboMultiplier(score.comboMultiplier)}`,
-    score.noHintBonus > 0 && `İpucusuz +${score.noHintBonus}`,
     score.letterPenalty > 0 && `Harf −${score.letterPenalty}`,
   ].filter(Boolean);
 
