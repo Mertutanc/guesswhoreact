@@ -1,13 +1,13 @@
 import type { GuessMode, HintGroup } from "../types/game";
 import { getTeamRank } from "./clubSizes";
 
-// Her soru 100 puanla başlar: 40'ı Büyük İpucu'na, 60'ı kartın ipuçlarına aittir.
-// Doğru cevap aşağıdaki tabanın altına düşmez; pas 0 puandır.
+// Her soru 100 puanla başlar: 30'u Büyük İpucu'na, 60'ı kartın ipuçlarına aittir.
+// Hepsi açılınca 10 puan kalır; doğru cevap bunun altına düşmez, pas 0 puandır.
 export const START_SCORE = 100;
 export const MIN_CORRECT_SCORE = 10;
-export const BIG_HINT_COST = 40;
+export const BIG_HINT_COST = 30;
 
-const HINTS_TOTAL = START_SCORE - BIG_HINT_COST;
+const HINTS_TOTAL = START_SCORE - BIG_HINT_COST - MIN_CORRECT_SCORE;
 
 // Bir grubun bütün ipuçları açılınca düşen toplam puan. Tabloda olmayan grup
 // (Özellik) 60'tan artanı alır; bir alt modda grup gizlenirse onun payı da ona geçer.

@@ -38,7 +38,7 @@ const scoreTables = [
     title: "Soru puanı",
     rows: [
       ["Başlangıç puanı", "100"],
-      ["Büyük İpucu", "-40"],
+      ["Büyük İpucu", "-30"],
       ["En düşük doğru cevap", "10"],
       ["Pas", "0"],
     ],
