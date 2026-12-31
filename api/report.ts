@@ -66,6 +66,8 @@ export async function POST(request: Request) {
   const platform = data.source === "mobile" ? "Mobil" : "Web";
   const contact = toText(data.contact, MAX_CONTACT_LENGTH);
   const screen = toText(data.screen, 100);
+  // Perfect Circle aynı adresi kullanır ve ekran adını kendi adıyla başlatır.
+  const game = screen.startsWith("Perfect Circle") ? "Perfect Circle" : "Hint Raider";
   const body = [
     text,
     "",
@@ -82,9 +84,9 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: "Hint Raider <onboarding@resend.dev>",
+        from: `${game} <onboarding@resend.dev>`,
         to: [REPORT_EMAIL],
-        subject: `Hint Raider ${platform} Bildirim`,
+        subject: `${game} ${platform} Bildirim`,
         text: body,
         ...(/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(contact) ? { reply_to: contact } : {}),
       }),
